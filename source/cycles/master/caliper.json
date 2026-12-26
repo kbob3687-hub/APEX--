@@ -1,0 +1,182 @@
+{
+  "asset": "caliper",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        1024,
+        640
+      ],
+      "samples": 1,
+      "seconds": 1.418,
+      "selected_to_active": true,
+      "high": 1146332,
+      "low": 2,
+      "margin": 1,
+      "min": 0.010201887227594852,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50003,
+        0.50031,
+        0.98561,
+        1.0
+      ],
+      "std": [
+        0.07317,
+        0.08629,
+        0.03733,
+        0.0
+      ],
+      "extrusion": 0.011,
+      "distance": 0.02
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        1024,
+        640
+      ],
+      "samples": 1,
+      "seconds": 3.599,
+      "selected_to_active": true,
+      "high": 1146332,
+      "low": 2,
+      "margin": 1,
+      "min": 0.0005422130925580859,
+      "peak": 0.9552086591720581,
+      "mean": [
+        0.71597,
+        0.28457,
+        0.01613,
+        1.0
+      ],
+      "std": [
+        0.11301,
+        0.04522,
+        0.01551,
+        0.0
+      ],
+      "extrusion": 0.011,
+      "distance": 0.02
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        1024,
+        640
+      ],
+      "samples": 1,
+      "seconds": 1.454,
+      "selected_to_active": true,
+      "high": 1146332,
+      "low": 2,
+      "margin": 1,
+      "min": 0.20513494312763214,
+      "peak": 0.7213618755340576,
+      "mean": [
+        0.40725,
+        0.40725,
+        0.40725,
+        1.0
+      ],
+      "std": [
+        0.03908,
+        0.03908,
+        0.03908,
+        0.0
+      ],
+      "extrusion": 0.011,
+      "distance": 0.02
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        1024,
+        640
+      ],
+      "samples": 3,
+      "seconds": 6.156,
+      "selected_to_active": true,
+      "high": 1146332,
+      "low": 2,
+      "margin": 1,
+      "min": 0.13333334028720856,
+      "peak": 1.0,
+      "mean": [
+        0.96235,
+        0.96235,
+        0.96235,
+        1.0
+      ],
+      "std": [
+        0.06942,
+        0.06942,
+        0.06942,
+        0.0
+      ],
+      "extrusion": 0.011,
+      "distance": 0.02,
+      "distance_ao": 0.011,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/caliper_base.png",
+      "bytes": 692720,
+      "sha256": "46170fc38dd9e82db79f570cee90485d3b19bef925ab485abbd04a4613486df5",
+      "size": [
+        1024,
+        640
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/caliper_nra.png",
+      "bytes": 1669343,
+      "sha256": "c71f961d961cf6274ec0206c1298e906987122962a0adb718e5353b8e8b4797e",
+      "size": [
+        1024,
+        640
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/caliper_base.png",
+      "bytes": 156368,
+      "sha256": "9c1dbb34f4d4d19e10abfddb9968697303bc55588867e429c1a8bfb282583a68",
+      "size": [
+        512,
+        320
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/caliper_nra.png",
+      "bytes": 418303,
+      "sha256": "a81c8cacea6b9fea1ca29353b9a01c20ec9612f0139b4c2a4b9a7fa7e6f68db1",
+      "size": [
+        512,
+        320
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "arc_metres": 0.224,
+  "height_metres": 0.14,
+  "inner_radius": 0.111,
+  "reference_radius": 0.193
+}

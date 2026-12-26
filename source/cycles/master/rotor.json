@@ -1,0 +1,182 @@
+{
+  "asset": "rotor",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 2.014,
+      "selected_to_active": true,
+      "high": 1460064,
+      "low": 2,
+      "margin": 4,
+      "min": 0.013921425677835941,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50007,
+        0.50007,
+        0.98697,
+        1.0
+      ],
+      "std": [
+        0.07131,
+        0.07131,
+        0.05191,
+        0.0
+      ],
+      "extrusion": 0.003,
+      "distance": 0.015
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 6.867,
+      "selected_to_active": true,
+      "high": 1460064,
+      "low": 2,
+      "margin": 4,
+      "min": 0.0,
+      "peak": 0.48284414410591125,
+      "mean": [
+        0.15581,
+        0.15155,
+        0.15183,
+        0.70982
+      ],
+      "std": [
+        0.12553,
+        0.12165,
+        0.12177,
+        0.45385
+      ],
+      "extrusion": 0.003,
+      "distance": 0.015
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 3.153,
+      "selected_to_active": true,
+      "high": 1460064,
+      "low": 2,
+      "margin": 4,
+      "min": 0.0,
+      "peak": 0.8822823762893677,
+      "mean": [
+        0.31926,
+        0.31926,
+        0.31926,
+        0.70982
+      ],
+      "std": [
+        0.21264,
+        0.21264,
+        0.21264,
+        0.45385
+      ],
+      "extrusion": 0.003,
+      "distance": 0.015
+    },
+    {
+      "name": "AO",
+      "type": "AO",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 32,
+      "seconds": 14.693,
+      "selected_to_active": true,
+      "high": 1460064,
+      "low": 2,
+      "margin": 4,
+      "min": 0.0,
+      "peak": 1.0,
+      "mean": [
+        0.67566,
+        0.67566,
+        0.67566,
+        0.70982
+      ],
+      "std": [
+        0.44887,
+        0.44887,
+        0.44887,
+        0.45385
+      ],
+      "extrusion": 0.003,
+      "distance": 0.015
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/rotor_base.png",
+      "bytes": 1077125,
+      "sha256": "1410c45cd89699419024bcb8ca5fb953c05bb99b7391c2505d3c51f57c44f221",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/rotor_nra.png",
+      "bytes": 1713525,
+      "sha256": "dd9fb79b6cb9fe8d6d50869950c7bca6ff23ea83c43523fb1b62503060acdefb",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/rotor_base.png",
+      "bytes": 272353,
+      "sha256": "60a5e302699f1eae5a7c0e24cae37a96d4232de35e7b7476e4fd3fbe3a05453d",
+      "size": [
+        512,
+        512
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/rotor_nra.png",
+      "bytes": 440962,
+      "sha256": "bf6b890dd4fe97af81555f6b255e49d4509b05cf12ea9d1e527b88612d807474",
+      "size": [
+        512,
+        512
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "disc_diameter": 0.436,
+  "geometry": {
+    "pitch_count": 24,
+    "rows": 5,
+    "flange_pins": 12
+  }
+}
