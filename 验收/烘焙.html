@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>烘焙分层 · APEX IV</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#101416;color:#ecf0ef;--line:#364145;--gold:#f2b371;--teal:#87d9cb}
+body{margin:0 auto;width:min(1280px,100% - 46px);padding:16px 0 32px}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:white}
+header,nav,.bar,.details,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:5px 0 16px;border-bottom:1px solid var(--line)}
+header b{font:italic 900 21px/1.1 Arial,sans-serif;letter-spacing:.13em}
+header h1{margin:0 auto 0 0;font-size:17px;font-weight:570}
+header a{font-size:13px;text-decoration:none}
+nav{padding:12px 0 14px;gap:7px}
+button,select{font:inherit;color:#e2e8e7;border:1px solid var(--line);border-radius:5px;background:#1c2427;padding:6px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#758184}
+button:focus-visible,a:focus-visible,select:focus-visible,#plate:focus-visible{outline:2px solid white;outline-offset:3px}
+nav button{flex:1;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#151619;font-weight:700}
+nav button span{font:11px Consolas,monospace;opacity:.70;margin-right:8px}
+.bar button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#20312f}
+.bar{gap:6px;padding:0 0 12px}
+.bar label{color:#bbc4c5;margin-right:3px}
+#mode{margin-right:auto}
+#plate{width:min(100%,max(660px,calc((100vh - 297px)*16/9)));margin:auto;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;touch-action:none;background:#060708;user-select:none;cursor:ew-resize;--edge:50%;--zoom:1;--x:50%;--y:50%}
+#pair,#pair div,img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#pair{isolation:isolate}
+img{transform-origin:var(--x) var(--y);transform:scale(var(--zoom))}
+#ref{clip-path:inset(0 0 0 var(--edge))}
+#plate[data-view=diff] #pair{filter:brightness(6)}
+#plate[data-view=diff] #ref{clip-path:none;mix-blend-mode:difference}
+#plate[data-view=full] #ref{clip-path:none}
+#plate[data-view=off] #ref{visibility:hidden}
+#plate:not([data-view=split]){cursor:crosshair}
+#plate:not([data-view=split]) #rule,#plate:not([data-view=split]) #right{display:none}
+#plate[data-view=full] #right{display:block}
+#plate[data-view=full] #left{display:none}
+#rule{position:absolute;left:var(--edge);top:0;bottom:0;width:2px;transform:translateX(-1px);background:white;box-shadow:0 0 5px #0008}
+#rule::after{content:'‹  ›';white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#121415;font:700 18px/30px Arial;width:32px;text-align:center;border-radius:50%}
+#left,#right,#loading{position:absolute;top:12px;padding:4px 10px;border-radius:3px;background:#0c0f11cf;font-weight:600;font-size:13px}
+#left{left:12px;color:var(--gold)}
+#right{right:12px;color:var(--teal)}
+#loading{left:50%;transform:translateX(-50%)}
+#plate[data-busy=yes] #pair,#plate[data-busy=yes] #rule,#plate[data-busy=yes] #left,#plate[data-busy=yes] #right{visibility:hidden}
+#plate[data-busy=no] #loading{display:none}
+.details{justify-content:space-between;margin-top:13px;padding:10px 0;border-block:1px solid var(--line)}
+#scene{font-size:17px;margin-right:auto}
+#count{font:600 18px Consolas,monospace;color:var(--gold);letter-spacing:.03em}
+small{color:#aebdc1;font-size:13px}
+#note{color:#dbe3e4;padding-top:10px;margin:0}
+aside{margin-top:6px;justify-content:space-between}
+aside div{display:flex;gap:16px}
+details{color:#a8b6b9;margin-top:15px;max-width:900px}
+summary{cursor:pointer;color:#b6c4c4}
+@media(max-width:860px){
+body{width:calc(100% - 24px);padding-top:8px}
+header{gap:8px}header h1{font-size:15px}header b{font-size:17px}header a{font-size:12px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+nav button span{display:none}button,select{padding:5px 8px;font-size:13px}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bar label{grid-column:1;justify-self:center}
+#mode{grid-column:2/-1;margin:0;width:100%;min-width:0}.bar button{white-space:nowrap;padding:6px 1px;font-size:12px}#left,#right{font-size:11px;top:6px;padding:3px 6px}#left{left:6px}#right{right:6px}
+#scene{flex-basis:100%}#count{font-size:15px}.details{gap:6px;justify-content:flex-start}small{font-size:12px}#rule::after{width:23px;line-height:23px;font-size:14px}}
+</style>
+<header><b>APEX IV</b><h1>烘焙分层</h1><a href="对比.html">整版对照</a><a href="帧率.html">帧率曲线</a></header>
+<nav id="spots" aria-label="实机镜头"></nav>
+<div class="bar"><label for="mode">左图</label><select id="mode"></select>
+<button data-show="split">对照</button><button data-show="off">左图</button><button data-show="full">完整</button>
+<button data-show="diff">差值 ×6</button><button id="zoom" aria-pressed="false">放大</button></div>
+<div id="plate" tabindex="0" role="slider" aria-label="拖动对照分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-view="split" data-busy="yes">
+<div id="pair"><div><img alt="关闭选中通道" id="a"></div><div id="ref"><img alt="全通道" id="b"></div></div>
+<div id="rule"></div><span id="left"></span><span id="right">完整材质</span><span id="loading" role="status">正在读取实机原图…</span>
+</div>
+<div class="details"><strong id="scene"></strong><small>变化像素</small><span id="count"></span><small id="delta"></small></div>
+<p id="note" aria-live="polite"></p>
+<aside><small>拖动或用方向键移动分界线　·　按住空格看左图　·　放大后移动指针查看局部</small>
+<div><a id="rawA" target="_blank" rel="noopener">左图 PNG</a><a id="rawB" target="_blank" rel="noopener">完整 PNG</a><a href="分层/index.json">测量数据</a></div></aside>
+<details><summary>这些图说明什么？</summary>
+<p>同一份 APEX IV，在 1280 × 720 的 Three.js 画布中停住相机和时钟，改变选中物体的材质参数后重新绘制。右图使用完整的烘焙通道。左图用常量代替所选基色、粗糙度，或将凹凸、遮蔽、固定照明的贡献置为中性。其他照明和反射保持原样。隧道项可以单独关掉一部分灯光图。</p>
+<p>这里使用开启材质检查的构建路径。完整图、左图与恢复图在同一帧生成，比较前后均校验画面没有漂移。对比的是单项视觉贡献，灯光项也保留灯具本身和动态照明。要看第三版至第四版的整体变化，请打开整版对照。</p>
+<p>变化像素统计 8 位 RGB 至少一个分量不同的像素。差值视图显示两图按通道取绝对差后放大六倍，仅帮助定位，不是实际驾驶画面。微小差异不一定肉眼可见。统计使用未缩放 PNG。放大只改变网页中的显示尺寸。</p></details>
+<script>
+const data={"sha256":"22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db","gpu":"ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)","browser":"159.0.8154.113","q":1,"size":[1280,720],"shots":{"brake":{"title":"轮组","name":"刹车盘、胎壁和卡钳","hint":"观察沉孔边缘的高光、胎侧文字和弧形拉丝。","items":["rotor","caliper","sidewall"],"pose":[104,15,0,0,4,1.62,0.674,0.24,2.24,50],"state":{"state":"photo","mode":"free","view":4,"s":104,"x":1.62,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":15,"wet":0,"nitro":1,"fps":30,"draws":122,"tris":311184},"original":{"file":"brake-original.png","sha256":"b86fe7c8a0be0ebd4321dc7709b14ed439eb84eb88317a24e48e095cb7e57c8a"},"options":{"neutral":{"file":"brake-neutral.png","sha256":"b19f18d7d79c6863c3d54eb75429917e1556e64ef1b3142710c00c34d65f4ae9","changes":[["rotor",[0,0,0,0],1],["caliper",[0,0,0,0],1],["sidewall",[0,0,0,0],1]],"changed":238366,"delta3":210486,"peak":137,"mae":2.167633},"base":{"file":"brake-base.png","sha256":"19ddaff09f68e3c72bbfc8a0f2e0786c45daedc84bbb199d19ebb4106d8e6bc5","changes":[["rotor",[0,1,1,1],1],["caliper",[0,1,1,1],1],["sidewall",[0,1,1,1],1]],"changed":238089,"delta3":207316,"peak":101,"mae":1.878138},"normal":{"file":"brake-normal.png","sha256":"eeb9310d68ae1a971b5698c3b97ccf01a1f926d8ab01cb9d1c02bea3ee607e82","changes":[["rotor",[1,0,1,1],1],["caliper",[1,0,1,1],1],["sidewall",[1,0,1,1],1]],"changed":152999,"delta3":59514,"peak":157,"mae":0.510411},"roughness":{"file":"brake-roughness.png","sha256":"46ad269da8ceb25d936ebb66b40cd1e274354319afaf9e3c31d2b36f3628d33b","changes":[["rotor",[1,1,0,1],1],["caliper",[1,1,0,1],1],["sidewall",[1,1,0,1],1]],"changed":105552,"delta3":14854,"peak":62,"mae":0.14631},"ao":{"file":"brake-ao.png","sha256":"a2c07ced19bb458ffe080cb60e2f569642d2ba61d844586634e809524e92140e","changes":[["rotor",[1,1,1,0],1],["caliper",[1,1,1,0],1],["sidewall",[1,1,1,0],1]],"changed":67921,"delta3":18166,"peak":35,"mae":0.158129}},"control":0,"restored":0},"hardware":{"title":"护栏","name":"镀锌钢梁","hint":"观察折边、紧固件附近的亮度与金属表面起伏。","items":["rail"],"pose":[100.02,15.4,0,0,4,7.94,-1.57,0.596,2.62,38],"state":{"state":"photo","mode":"free","view":4,"s":100,"x":7.94,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":15.4,"wet":0,"nitro":1,"fps":30,"draws":101,"tris":288998},"original":{"file":"hardware-original.png","sha256":"0cd7981d7a42472c34e5bb88c72fbf242370289b990ab0360390c2f6f996426a"},"options":{"neutral":{"file":"hardware-neutral.png","sha256":"962a915cc13b83d3eb7c4206d31dc6d16042370f07085c24f9ae056b1bf2a5fa","changes":[["rail",[0,0,0,0],1]],"changed":781603,"delta3":675348,"peak":166,"mae":6.625109},"base":{"file":"hardware-base.png","sha256":"5a99777f54425da8ab643b1558bc7fbf4c75bcfcd9bb5e52df8b61ed8b52aec2","changes":[["rail",[0,1,1,1],1]],"changed":780919,"delta3":586188,"peak":19,"mae":3.056263},"normal":{"file":"hardware-normal.png","sha256":"6ee5246f144c7142d600a2c8f74792462826c4d369abc173f491e1943285e0d7","changes":[["rail",[1,0,1,1],1]],"changed":651441,"delta3":145404,"peak":174,"mae":1.457124},"roughness":{"file":"hardware-roughness.png","sha256":"54a65a0965f7397040898559589923f73b2a565162bb9a19cafe0ed07e0ca2c0","changes":[["rail",[1,1,0,1],1]],"changed":462203,"delta3":87094,"peak":45,"mae":0.643556},"ao":{"file":"hardware-ao.png","sha256":"eccd64c00ee2f6ecb4965a5567e08d117cb2e88836e1b1ddedcde1e3087b50b6","changes":[["rail",[1,1,1,0],1]],"changed":476772,"delta3":356827,"peak":60,"mae":4.418635}},"control":0,"restored":0},"cut":{"title":"海崖","name":"海岸岩体","hint":"观察背光岩面与破碎断面。未投射区域使用原始扫描。","items":["stone0","stone1","stone2"],"pose":[126.5,17.6,0,0,0,4.82],"state":{"state":"drive","mode":"free","view":0,"s":126.5,"x":4.82,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":17.6,"wet":0,"nitro":1,"fps":30,"draws":142,"tris":336661},"original":{"file":"cut-original.png","sha256":"2e7414c48586ed9066730809f4a316da949929e2ff1db276c5c1cbd1e739cb0a"},"options":{"neutral":{"file":"cut-neutral.png","sha256":"1961b4121aeccc6d0e9325aba792e0f87272f574f8ef393db5181f0a1f3f5cd9","changes":[["stone0",[0,0,0,0],1],["stone1",[0,0,0,0],1],["stone2",[0,0,0,0],1]],"changed":158526,"delta3":157985,"peak":114,"mae":3.141842},"base":{"file":"cut-base.png","sha256":"46d0540aa202bb4bf0897b49f12ef8fe7154f4961160a070a424ee36e3bbf3fe","changes":[["stone0",[0,1,1,1],1],["stone1",[0,1,1,1],1],["stone2",[0,1,1,1],1]],"changed":158528,"delta3":158404,"peak":67,"mae":1.91883},"normal":{"file":"cut-normal.png","sha256":"ec78b544c1fc2b0fd6e28752908b1e6380bcb10c1e08764345b3751324fd4deb","changes":[["stone0",[1,0,1,1],1],["stone1",[1,0,1,1],1],["stone2",[1,0,1,1],1]],"changed":156801,"delta3":133348,"peak":89,"mae":1.614194},"roughness":{"file":"cut-roughness.png","sha256":"9d1c0e6817a2997dfaa30c022246e9e029bdc0246e45c049d773531a88d5c365","changes":[["stone0",[1,1,0,1],1],["stone1",[1,1,0,1],1],["stone2",[1,1,0,1],1]],"changed":134279,"delta3":59380,"peak":25,"mae":0.3883},"ao":{"file":"cut-ao.png","sha256":"227d3b50121fc2eda9aac83b9a9a51a0c990156e15ea0d32ae6c3283925cc787","changes":[["stone0",[1,1,1,0],1],["stone1",[1,1,1,0],1],["stone2",[1,1,1,0],1]],"changed":142873,"delta3":70864,"peak":26,"mae":0.473334}},"control":0,"restored":0},"bank":{"title":"乱石","name":"路肩岩块","hint":"看岩缝、岩石边缘与坡面的衔接。地形、日照与投影维持不变。","items":["stone1"],"pose":[30,16.25,0,0,4,4.1,-1.56,2.25,6.2,45],"state":{"state":"photo","mode":"free","view":4,"s":30,"x":4.1,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":16.25,"wet":0,"nitro":1,"fps":30,"draws":113,"tris":265366},"original":{"file":"bank-original.png","sha256":"250e5102f8ea6bbd8d09f50de13ad279c88ccdfdd51c17ef4d4aaf6df95362f0"},"options":{"neutral":{"file":"bank-neutral.png","sha256":"4cd1f7f90e10c93dbf0186756c900ec2fd465f377cff9e3defe8d997232b270f","changes":[["stone1",[0,0,0,0],1]],"changed":28541,"delta3":28528,"peak":89,"mae":0.586821},"base":{"file":"bank-base.png","sha256":"f7d9b03dfd1397a62ff1f61ab54442eade9b9b578f65768ba70b3d3bfd041710","changes":[["stone1",[0,1,1,1],1]],"changed":28541,"delta3":28528,"peak":69,"mae":0.477777},"normal":{"file":"bank-normal.png","sha256":"23f5a9c4c4afce9601181cd84f9b68d7deae4e8861f4355187498c563cf2ac58","changes":[["stone1",[1,0,1,1],1]],"changed":27443,"delta3":15161,"peak":52,"mae":0.077019},"roughness":{"file":"bank-roughness.png","sha256":"c7652a6ca345ef661a60682bf0c376e71ee639816de5e3df23d28bbede881cec","changes":[["stone1",[1,1,0,1],1]],"changed":7339,"delta3":63,"peak":6,"mae":0.003787},"ao":{"file":"bank-ao.png","sha256":"7bc0ecffa21f9a2a35fcf4f3bd3d9b033983684e0ca3483230fff4e1c8186fbb","changes":[["stone1",[1,1,1,0],1]],"changed":25425,"delta3":11649,"peak":25,"mae":0.082843}},"control":0,"restored":0},"road":{"title":"沥青","name":"干燥路面","hint":"路面上的车辙、标线和斑驳底色仍由道路着色器生成。","items":["aggregate"],"pose":[56,17.75,0,0,3,1.2],"state":{"state":"drive","mode":"free","view":3,"s":56,"x":1.2,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":17.75,"wet":0,"nitro":1,"fps":30,"draws":94,"tris":304702},"original":{"file":"road-original.png","sha256":"c4f332864f523db4765d6ed2e5de37e0edc599ebc801d362f96320137e766639"},"options":{"neutral":{"file":"road-neutral.png","sha256":"602af381c08f6bac98be30edba7106eb054b48ee31871385bd0970d2418f56e8","changes":[["aggregate",[0,0,0,0],1]],"changed":441566,"delta3":391501,"peak":145,"mae":4.639719},"base":{"file":"road-base.png","sha256":"f3568b6b764578d64902a4c6d9ff7f1f4110607626b3759b4c27d6955707aaa0","changes":[["aggregate",[0,1,1,1],1]],"changed":430623,"delta3":315591,"peak":54,"mae":2.116655},"normal":{"file":"road-normal.png","sha256":"840c675be54d383f8a6630f022f9127d3a3613a3905fb44560cd765c6ecc4329","changes":[["aggregate",[1,0,1,1],1]],"changed":413098,"delta3":280715,"peak":155,"mae":3.297019},"roughness":{"file":"road-roughness.png","sha256":"5cd64c0d2ed4129933c12ccb0d6e3a8c3fadb3381dc861a622be6e70834a24a1","changes":[["aggregate",[1,1,0,1],1]],"changed":360865,"delta3":120331,"peak":66,"mae":1.215931},"ao":{"file":"road-ao.png","sha256":"7fa61df90e24449124564139578c4c9b863831ad9a71db624ce66acc5c721138","changes":[["aggregate",[1,1,1,0],1]],"changed":281613,"delta3":10128,"peak":9,"mae":0.221713}},"control":0,"restored":0},"woods":{"title":"林道","name":"林道护栏、路面和岩体","hint":"观察阴影中的钢梁与路面。树冠、树影及车漆始终保持原状。","items":["rail","aggregate","stone0","stone1","stone2"],"pose":[1360,16,0,0,0,1.8],"state":{"state":"drive","mode":"free","view":0,"s":1360,"x":1.8,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":16,"wet":0,"nitro":1,"fps":30,"draws":142,"tris":366351},"original":{"file":"woods-original.png","sha256":"136f1be0c36f76535d0915ec6def35806664cd0d89ddab818cc1059eeadf1a12"},"options":{"neutral":{"file":"woods-neutral.png","sha256":"a409a59737c89941eda353aa3e8ae8d925b18ce891c43687d71364f11dbf1500","changes":[["rail",[0,0,0,0],1],["aggregate",[0,0,0,0],1],["stone0",[0,0,0,0],1],["stone1",[0,0,0,0],1],["stone2",[0,0,0,0],1]],"changed":404980,"delta3":357312,"peak":63,"mae":2.127888},"base":{"file":"woods-base.png","sha256":"dd6d3e507baa8bc5be05273610b232686795eb3fe9f065c5542e50f357bd992b","changes":[["rail",[0,1,1,1],1],["aggregate",[0,1,1,1],1],["stone0",[0,1,1,1],1],["stone1",[0,1,1,1],1],["stone2",[0,1,1,1],1]],"changed":404491,"delta3":347103,"peak":54,"mae":1.866396},"normal":{"file":"woods-normal.png","sha256":"4458a45e7c6b1a73faa2c5be8a0140209341a304108107a66d84acabdfc5ff8c","changes":[["rail",[1,0,1,1],1],["aggregate",[1,0,1,1],1],["stone0",[1,0,1,1],1],["stone1",[1,0,1,1],1],["stone2",[1,0,1,1],1]],"changed":225897,"delta3":41077,"peak":51,"mae":0.330544},"roughness":{"file":"woods-roughness.png","sha256":"31155c160db1dd08e6c5c37339287e1c40582cfa64654f35ba39fab8c06132b4","changes":[["rail",[1,1,0,1],1],["aggregate",[1,1,0,1],1],["stone0",[1,1,0,1],1],["stone1",[1,1,0,1],1],["stone2",[1,1,0,1],1]],"changed":215622,"delta3":4857,"peak":13,"mae":0.140248},"ao":{"file":"woods-ao.png","sha256":"3288fcc61a2b259086ecc876b477f82fa8a0b7f68fc8eff13e5debb4a8079028","changes":[["rail",[1,1,1,0],1],["aggregate",[1,1,1,0],1],["stone0",[1,1,1,0],1],["stone1",[1,1,1,0],1],["stone2",[1,1,1,0],1]],"changed":331023,"delta3":20802,"peak":33,"mae":0.405954}},"control":0,"restored":0},"lamp":{"title":"隧道","name":"固定顶灯的漫反射","hint":"分开观察墙顶与路面的照明。灯具自身发光、实时车灯和车身高光始终保留。","items":["gallery","aggregate"],"pose":[5458,18,0,0,0,1.8],"state":{"state":"drive","mode":"free","view":0,"s":5458,"x":1.8,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":18,"wet":0,"nitro":1,"fps":30,"draws":127,"tris":282297},"original":{"file":"lamp-original.png","sha256":"008edba701133ddb1266590d40aff23f06d6987a56069c8bd9636b6d33110bdb"},"options":{"both":{"file":"lamp-both.png","sha256":"d523c57d85bdfb55dce0de068305358729f3ac86b1ba648d19afb19eec5c2ddf","changes":[["gallery",[1,1,1,1],0],["aggregate",[1,1,1,1],0]],"changed":802023,"delta3":801552,"peak":122,"mae":37.279868},"vault":{"file":"lamp-vault.png","sha256":"11c26de2d9b2579077d8110d47dbd92f7676ac9300356bdbdc7d89c65aa7032f","changes":[["gallery",[1,1,1,1],0]],"changed":429331,"delta3":428863,"peak":108,"mae":15.594828},"floor":{"file":"lamp-floor.png","sha256":"9437181c370614c47a05cfc845e89add10aa75252db615dafdb8a694a81cf5b5","changes":[["aggregate",[1,1,1,1],0]],"changed":372735,"delta3":372732,"peak":122,"mae":21.685037}},"control":0,"restored":0},"rain":{"title":"湿路","name":"积水下的沥青","hint":"积水、雨滴和镜面反射维持原状，路面的粗糙度和微观起伏随所选通道改变。","items":["aggregate"],"pose":[132,17,1,0,3,1.45],"state":{"state":"drive","mode":"free","view":3,"s":132,"x":1.45,"kmh":0,"gear":1,"road":0,"dir":1,"deg":0,"hour":17,"wet":1,"nitro":1,"fps":30,"draws":102,"tris":311700},"original":{"file":"rain-original.png","sha256":"909b73a5f4ea21bd7e70d06c79da4c78a36ecd402cd517c2d8239d927f5a602b"},"options":{"neutral":{"file":"rain-neutral.png","sha256":"db680f728a6be8d027d347b6132b242908302b4c18a52b3891bf0ee97f94abc0","changes":[["aggregate",[0,0,0,0],1]],"changed":417302,"delta3":233622,"peak":47,"mae":1.249736},"base":{"file":"rain-base.png","sha256":"cf79bf5a35e9a3884cdd2db22ac4a82bd3335d35aefd0b4dd12bfb49a8debefc","changes":[["aggregate",[0,1,1,1],1]],"changed":415765,"delta3":216334,"peak":46,"mae":1.168851},"normal":{"file":"rain-normal.png","sha256":"f73d5f9d051d8ec7fa8480cabaefa77e6f2894ea724c3f93e9abef4e61af6314","changes":[["aggregate",[1,0,1,1],1]],"changed":212463,"delta3":14526,"peak":28,"mae":0.190986},"roughness":{"file":"rain-roughness.png","sha256":"3efd4d62b3da358ff05bad39682a7755c9636728c356dfb6005e8c17721cd6ca","changes":[["aggregate",[1,1,0,1],1]],"changed":91067,"delta3":923,"peak":7,"mae":0.051079},"ao":{"file":"rain-ao.png","sha256":"f420334946bd8d6f14498d4030f8e2bd92e780ca48980e1ad860b9bbb33cc585","changes":[["aggregate",[1,1,1,0],1]],"changed":215589,"delta3":1567,"peak":5,"mae":0.148411}},"control":0,"restored":0}}};
+const $=id=>document.getElementById(id),plate=$('plate'),keys=Object.keys(data.shots);
+const words={neutral:'关闭四个表面通道',base:'固定基色',normal:'关闭烘焙法线',roughness:'固定粗糙度',ao:'关闭烘焙遮蔽',both:'关闭全部固定漫反射',vault:'关闭墙顶灯光图',floor:'关闭路面灯光图'};
+let chosen='',view='split',edge=50,epoch=0,hold=false,zoomed=false;
+function paint(){
+ let state=hold?'off':view;plate.dataset.view=state;
+ $('left').textContent=state==='diff'?'绝对差值 ×6':words[$('mode').value];
+ document.querySelectorAll('[data-show]').forEach(btn=>btn.setAttribute('aria-pressed',String(state===btn.dataset.show)));
+}
+function split(n){edge=Math.min(100,Math.max(0,n));plate.style.setProperty('--edge',edge+'%');plate.setAttribute('aria-valuenow',Math.round(edge));}
+function zoom(on){
+ zoomed=on;plate.style.setProperty('--zoom',on?2.5:1);
+ $('zoom').textContent=on?'复原':'放大';$('zoom').setAttribute('aria-pressed',String(on));
+ plate.style.setProperty('--x','50%');plate.style.setProperty('--y','50%');
+}
+async function compare(){
+ const local=++epoch,shot=data.shots[chosen],mode=$('mode').value,alt=shot.options[mode];
+ plate.dataset.busy='yes';$('loading').textContent='正在读取实机原图…';
+ $('scene').textContent=shot.name;
+ $('count').textContent=alt.changed.toLocaleString('zh-CN')+' / 921,600';
+ $('delta').textContent='差值 ≥ 3 的有 '+alt.delta3.toLocaleString('zh-CN')+' 个';
+ $('note').textContent=shot.hint;
+ $('rawA').href=$('a').src='分层/'+alt.file;
+ $('rawB').href=$('b').src='分层/'+shot.original.file;
+ $('a').alt=shot.name+' · '+words[mode];$('b').alt=shot.name+' · 完整材质';
+ paint();
+ try{
+   await Promise.all([$('a').decode(),$('b').decode()]);
+   if(local!==epoch)return;
+   plate.dataset.busy='no';
+   const code='#'+chosen+'/'+mode;
+   if(location.hash!==code)location.replace(code);
+ }catch(e){if(local===epoch)$('loading').textContent='未找到图片，请保留相邻的分层目录'}
+}
+function choose(key,opt){
+ const shot=data.shots[key],prev=$('mode').value;chosen=key;
+ $('mode').replaceChildren(...Object.keys(shot.options).map(k=>new Option(words[k],k)));
+ if(shot.options[opt])$('mode').value=opt;
+ else if(shot.options[prev])$('mode').value=prev;
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+ zoom(false);compare();
+}
+for(const [i,key] of keys.entries()){
+ let b=document.createElement('button');b.dataset.key=key;
+ let n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');
+ b.append(n,data.shots[key].title);b.onclick=()=>choose(key);$('spots').appendChild(b);
+}
+$('mode').onchange=compare;
+document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{view=btn.dataset.show;paint()});
+$('zoom').onclick=()=>zoom(!zoomed);
+function point(e,drag){
+ const r=plate.getBoundingClientRect(),x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height;
+ if(drag&&view==='split')split(x);
+ if(zoomed){
+   plate.style.setProperty('--x',Math.min(100,Math.max(0,x))+'%');
+   plate.style.setProperty('--y',Math.min(100,Math.max(0,y))+'%');
+ }
+}
+plate.onpointerdown=e=>{plate.setPointerCapture(e.pointerId);point(e,true)};
+plate.onpointermove=e=>point(e,plate.hasPointerCapture(e.pointerId));
+plate.onkeydown=e=>{
+ const options={ArrowLeft:edge-2,ArrowRight:edge+2,Home:0,End:100};
+ if(Object.hasOwn(options,e.key)){e.preventDefault();view='split';paint();split(options[e.key])}
+};
+addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!['SELECT','BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();hold=true;paint()}
+});
+function release(){hold=false;paint()}
+addEventListener('keyup',e=>{if(e.code==='Space')release()});addEventListener('blur',release);
+function route(){
+ const [key,mode]=location.hash.slice(1).split('/');
+ if(chosen===key&&$('mode').value===mode)return;
+ choose(keys.includes(key)?key:keys[0],mode);
+}
+addEventListener('hashchange',route);route();
+</script>
+</html>
