@@ -1,0 +1,20 @@
+{
+  "asset": "Asphalt 02 roughness",
+  "author": "Rob Tuytel",
+  "license": "CC0 1.0",
+  "url": "https://polyhaven.com/a/asphalt_02",
+  "files": [
+    {
+      "path": "assets/asphalt_02_rough_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+      "bytes": 544032
+    },
+    {
+      "path": "source/hd/asphalt_02_rough_4k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/asphalt_02/asphalt_02_rough_4k.jpg",
+      "sha256": "62e0461c25fe1cb411abf8ef3afaf080e16bf96ef7fd2acd180e9867ce95aabd",
+      "bytes": 8506335
+    }
+  ]
+}
