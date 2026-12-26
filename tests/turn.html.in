@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX IV　首弯实测</title>
+<style>
+:root{color-scheme:dark;--bg:#101315;--fg:#eef1ed;--soft:#aaa;--line:#30383c;--hi:#fdb465}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
+main{width:min(94vw,1510px);margin:auto;padding:18px 0 56px}
+header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header{border-bottom:1px solid var(--line);padding:0 0 14px}
+header b{font:italic 900 24px Arial;letter-spacing:3px}
+header i,a{color:#ff9866}
+.push{margin-left:auto}
+a{text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(23px,2.2vw,33px);line-height:1.3;margin:24px 0 8px}
+h2{font-size:16px;margin:0;font-weight:600}
+p{margin:5px 0 16px;color:#b7c0c5}
+small,.tiny{color:#acb7bc;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px}
+section{min-width:0}
+button,select{cursor:pointer;padding:5px 12px;font:inherit;color:inherit;background:#171d21;border:1px solid #394046;border-radius:4px;white-space:nowrap}
+button[aria-pressed=true]{color:#160f0e;background:var(--hi);border-color:transparent}
+button:hover,select:hover{border-color:var(--hi)}
+.controls{min-height:40px;gap:6px 12px;margin:8px 0 12px}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#label,#hover{background:#192025;display:block;padding:9px 12px;font-size:13px}
+#tip{position:relative}
+#tip:focus-within{outline:2px solid #ff9b68}
+#plot{position:relative;background:#11171a;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:clamp(229px,19vw,296px);touch-action:pan-y;cursor:crosshair}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid #283137}
+th:first-child,td:first-child{text-align:left}th{font-weight:400;color:#acb7bc}
+tr.live{background:#1d2528}
+#hover span{white-space:nowrap;margin-right:14px}
+.foot{margin-top:23px;padding-top:13px;border-top:1px solid var(--line)}
+#source{overflow-wrap:anywhere}
+@media(max-width:1060px){.grid{grid-template-columns:1fr;gap:12px}.controls{margin-top:2px}}
+@media(max-width:540px){body{font-size:13px}header{gap:7px 12px;padding-bottom:10px}header b{font-size:20px}header span.tiny{display:none}#label{font-size:12px;padding:8px}.push{margin-left:0}button,select{padding:6px 8px}.controls{gap:6px}h1{margin-top:16px}th,td{padding:6px 4px}.tiny{font-size:11px}}
+</style></head>
+<body><main>
+<header><b>APEX <i>IV</i></b><span class="tiny">首弯　/　弯道提示</span><a class="push" href="帧率.html">整圈与分路段 ↗</a><a href="对比.html">美术对照 ↗</a></header>
+<h1>提示左弯时，画面会停多久？</h1>
+<p id="summary"></p>
+<div class="grid">
+<section>
+<div class="row controls" role="group" aria-label="切换实机截图"><button data-build="A">原提示</button><button data-build="B">中文提示</button><button data-build="C" aria-pressed="true">新箭头</button><a class="push tiny" id="raw" href="">打开原图 ↗</a></div>
+<div id="tip"><img id="shot" alt="计时挑战，落日岬白帆桥前左弯的车尾视角"><span id="label"></span></div>
+</section>
+<section>
+<div class="row controls"><h2>按里程对齐的帧时间</h2><select id="round" class="push" aria-label="选择轮次"><option value="0">第 1 轮 · 正序</option><option value="1">第 2 轮 · 倒序</option></select></div>
+<div id="plot"><canvas id="trace" tabindex="0" aria-label="横轴为里程，纵轴为帧时间，使用左右键查看帧耗时"></canvas><div id="hover"></div></div>
+<div class="table"><table><thead><tr><th>提示</th><th>平均 FPS</th><th>P95 毫秒</th><th>最慢毫秒</th><th>记录</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div>
+<div class="foot">
+<h2>怎么读这组结果</h2>
+<p>鼠标或手指在曲线上移动，可查看各次实测中最接近该里程的一帧。帧时间越低越好，虚线是每帧 33.3 毫秒的参考线。相邻两帧之间的连线只用于阅读。点击版本按钮可切换实机截图，画面上的转弯建议不会代替驾驶者制动。</p>
+<p id="details"></p>
+<p class="tiny" id="source"></p>
+</div></main>
+<script>
+const measurements=/*MEASUREMENTS*/;
+const $=x=>document.getElementById(x),colors={A:'#ff896d',B:'#90cbf9',C:'#81e6c4'},titles={A:'原提示',B:'中文提示',C:'新箭头'},ids=['A','B','C']
+const canvas=$('trace'),g=canvas.getContext('2d')
+let shown='C',pass=0,cursor=209,margin=45
+const trial=k=>measurements[k].runs[pass]
+const peak=k=>measurements[k].runs.map(v=>v.stats.max.toFixed(1)).join(' / ')
+$('summary').textContent='落日岬 180 至 265 米，两轮中原提示最慢的一帧分别为 '+peak('A')+' 毫秒，改用仪表绘制箭头后为 '+peak('C')+' 毫秒。'
+$('details').textContent='1280 × 720 均衡档，18 时晴天，每次在新浏览器进程中静止发车，使用相同自动驾驶与声音。第一轮依次使用原提示、中文、新箭头，第二轮倒序。表格只统计车在上述路段内的帧。短路段易受系统负载和功耗影响，结果只代表本次测试。这组六次短测在隧道材质预热调整前完成。截图另行固定动画步长，未参与性能统计。'
+$('source').innerHTML='Chrome '+measurements.C.browser+'　·　'+measurements.C.gpu+'　·　<a href="首弯/summary.json">汇总记录 ↗</a>'
+function plot() {
+ const width=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,window.devicePixelRatio||1),last=width-14
+ if(!width)return
+ canvas.width=Math.round(width*d);canvas.height=Math.round(h*d)
+ g.setTransform(d,0,0,d,0,0)
+ const cap=Math.ceil(Math.max(200,...ids.map(k=>trial(k).stats.max))/50)*50
+ const x=s=>margin+(s-180)/85*(last-margin),y=t=>h-30-(t/cap)*(h-51)
+ g.font='12px Arial,sans-serif'
+ g.textAlign='right'
+ for(let n=0;n<=cap;n+=50){
+  g.fillStyle='#b9c5cb';g.fillText(n,margin-8,y(n)+4)
+  g.beginPath();g.strokeStyle='#2a363b';g.moveTo(margin,y(n));g.lineTo(last,y(n));g.stroke()
+ }
+ g.fillText('ms',margin-8,10);g.textAlign='center'
+ for(let s=180;s<=260;s+=20)g.fillText(s+'m',x(s),h-9)
+ g.beginPath();g.setLineDash([3,4]);g.strokeStyle='#72858b';g.moveTo(margin,y(1000/30));g.lineTo(last,y(1000/30));g.stroke();g.setLineDash([])
+ g.beginPath();g.strokeStyle='#59676e';g.moveTo(x(cursor),16);g.lineTo(x(cursor),h-29);g.stroke()
+ let result='<span>'+cursor.toFixed(1)+' m</span>'
+ for(const key of [...ids.filter(k=>k!==shown),shown]){
+  const points=trial(key).frames
+  g.beginPath()
+  g.strokeStyle=colors[key];g.globalAlpha=key===shown?1:.85;g.lineWidth=key===shown?2.1:1.35
+  for(const [m,t] of points)g.lineTo(x(m),y(t))
+  g.stroke()
+  const near=points.reduce((a,b)=>Math.abs(a[0]-cursor)<Math.abs(b[0]-cursor)?a:b)
+  g.fillStyle=colors[key];g.beginPath();g.arc(x(near[0]),y(near[1]),key===shown?4:2.75,0,Math.PI*2);g.fill()
+  g.globalAlpha=1
+ }
+ for(const k of ids){
+  const near=trial(k).frames.reduce((a,b)=>Math.abs(a[0]-cursor)<Math.abs(b[0]-cursor)?a:b)
+  result+='<span style="color:'+colors[k]+'">'+titles[k]+' '+near[1].toFixed(1)+' ms</span>'
+ }
+ $('hover').innerHTML=result
+}
+function refresh(){
+ document.querySelectorAll('[data-build]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.build===shown))
+ const snap=measurements[shown]
+ $('shot').src=$('raw').href='首弯/'+snap.file
+ $('label').textContent=snap.s+' m / '+snap.kmh+' km/h　·　前方 70 m 左弯，建议 155 km/h'
+ $('rows').innerHTML=ids.map(k=>{
+   const row=trial(k),a=row.stats
+   return '<tr class="'+(k===shown?'live':'')+'"><td style="color:'+colors[k]+'">'+titles[k]+'</td><td>'+a.fps.toFixed(2)+'</td><td>'+a.p95.toFixed(1)+'</td><td><b>'+a.max.toFixed(1)+'</b></td><td><a href="首弯/'+row.file+'">数据 ↗</a></td></tr>'
+ }).join('')
+ plot()
+}
+document.querySelectorAll('[data-build]').forEach(b=>b.onclick=()=>{shown=b.dataset.build;refresh()})
+$('round').onchange=()=>{pass=+$('round').value;refresh()}
+function position(n){cursor=Math.min(265,Math.max(180,n));plot()}
+function handle(e){position(180+85*(e.clientX-canvas.getBoundingClientRect().x-margin)/(canvas.clientWidth-margin-14))}
+canvas.onpointermove=canvas.onpointerdown=handle
+canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();position(cursor+(e.key==='ArrowLeft'?-1:1))}}
+window.addEventListener('resize',plot)
+refresh()
+</script></body></html>

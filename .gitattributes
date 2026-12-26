@@ -1,0 +1,12 @@
+# Keep the reference build, measured CSVs and bake hashes byte-identical.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.hdr binary
+*.bin binary
+*.glb binary
+*.blend binary
+/APEX.html binary linguist-generated=true
+/验收/** linguist-generated=true
+/assets/** linguist-vendored=true

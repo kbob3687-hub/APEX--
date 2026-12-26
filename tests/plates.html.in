@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>烘焙分层 · APEX IV</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#101416;color:#ecf0ef;--line:#364145;--gold:#f2b371;--teal:#87d9cb}
+body{margin:0 auto;width:min(1280px,100% - 46px);padding:16px 0 32px}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:white}
+header,nav,.bar,.details,aside{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:5px 0 16px;border-bottom:1px solid var(--line)}
+header b{font:italic 900 21px/1.1 Arial,sans-serif;letter-spacing:.13em}
+header h1{margin:0 auto 0 0;font-size:17px;font-weight:570}
+header a{font-size:13px;text-decoration:none}
+nav{padding:12px 0 14px;gap:7px}
+button,select{font:inherit;color:#e2e8e7;border:1px solid var(--line);border-radius:5px;background:#1c2427;padding:6px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#758184}
+button:focus-visible,a:focus-visible,select:focus-visible,#plate:focus-visible{outline:2px solid white;outline-offset:3px}
+nav button{flex:1;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#151619;font-weight:700}
+nav button span{font:11px Consolas,monospace;opacity:.70;margin-right:8px}
+.bar button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#20312f}
+.bar{gap:6px;padding:0 0 12px}
+.bar label{color:#bbc4c5;margin-right:3px}
+#mode{margin-right:auto}
+#plate{width:min(100%,max(660px,calc((100vh - 297px)*16/9)));margin:auto;position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;touch-action:none;background:#060708;user-select:none;cursor:ew-resize;--edge:50%;--zoom:1;--x:50%;--y:50%}
+#pair,#pair div,img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#pair{isolation:isolate}
+img{transform-origin:var(--x) var(--y);transform:scale(var(--zoom))}
+#ref{clip-path:inset(0 0 0 var(--edge))}
+#plate[data-view=diff] #pair{filter:brightness(6)}
+#plate[data-view=diff] #ref{clip-path:none;mix-blend-mode:difference}
+#plate[data-view=full] #ref{clip-path:none}
+#plate[data-view=off] #ref{visibility:hidden}
+#plate:not([data-view=split]){cursor:crosshair}
+#plate:not([data-view=split]) #rule,#plate:not([data-view=split]) #right{display:none}
+#plate[data-view=full] #right{display:block}
+#plate[data-view=full] #left{display:none}
+#rule{position:absolute;left:var(--edge);top:0;bottom:0;width:2px;transform:translateX(-1px);background:white;box-shadow:0 0 5px #0008}
+#rule::after{content:'‹  ›';white-space:pre;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#121415;font:700 18px/30px Arial;width:32px;text-align:center;border-radius:50%}
+#left,#right,#loading{position:absolute;top:12px;padding:4px 10px;border-radius:3px;background:#0c0f11cf;font-weight:600;font-size:13px}
+#left{left:12px;color:var(--gold)}
+#right{right:12px;color:var(--teal)}
+#loading{left:50%;transform:translateX(-50%)}
+#plate[data-busy=yes] #pair,#plate[data-busy=yes] #rule,#plate[data-busy=yes] #left,#plate[data-busy=yes] #right{visibility:hidden}
+#plate[data-busy=no] #loading{display:none}
+.details{justify-content:space-between;margin-top:13px;padding:10px 0;border-block:1px solid var(--line)}
+#scene{font-size:17px;margin-right:auto}
+#count{font:600 18px Consolas,monospace;color:var(--gold);letter-spacing:.03em}
+small{color:#aebdc1;font-size:13px}
+#note{color:#dbe3e4;padding-top:10px;margin:0}
+aside{margin-top:6px;justify-content:space-between}
+aside div{display:flex;gap:16px}
+details{color:#a8b6b9;margin-top:15px;max-width:900px}
+summary{cursor:pointer;color:#b6c4c4}
+@media(max-width:860px){
+body{width:calc(100% - 24px);padding-top:8px}
+header{gap:8px}header h1{font-size:15px}header b{font-size:17px}header a{font-size:12px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+nav button span{display:none}button,select{padding:5px 8px;font-size:13px}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.bar label{grid-column:1;justify-self:center}
+#mode{grid-column:2/-1;margin:0;width:100%;min-width:0}.bar button{white-space:nowrap;padding:6px 1px;font-size:12px}#left,#right{font-size:11px;top:6px;padding:3px 6px}#left{left:6px}#right{right:6px}
+#scene{flex-basis:100%}#count{font-size:15px}.details{gap:6px;justify-content:flex-start}small{font-size:12px}#rule::after{width:23px;line-height:23px;font-size:14px}}
+</style>
+<header><b>APEX IV</b><h1>烘焙分层</h1><a href="对比.html">整版对照</a><a href="帧率.html">帧率曲线</a></header>
+<nav id="spots" aria-label="实机镜头"></nav>
+<div class="bar"><label for="mode">左图</label><select id="mode"></select>
+<button data-show="split">对照</button><button data-show="off">左图</button><button data-show="full">完整</button>
+<button data-show="diff">差值 ×6</button><button id="zoom" aria-pressed="false">放大</button></div>
+<div id="plate" tabindex="0" role="slider" aria-label="拖动对照分界线" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-view="split" data-busy="yes">
+<div id="pair"><div><img alt="关闭选中通道" id="a"></div><div id="ref"><img alt="全通道" id="b"></div></div>
+<div id="rule"></div><span id="left"></span><span id="right">完整材质</span><span id="loading" role="status">正在读取实机原图…</span>
+</div>
+<div class="details"><strong id="scene"></strong><small>变化像素</small><span id="count"></span><small id="delta"></small></div>
+<p id="note" aria-live="polite"></p>
+<aside><small>拖动或用方向键移动分界线　·　按住空格看左图　·　放大后移动指针查看局部</small>
+<div><a id="rawA" target="_blank" rel="noopener">左图 PNG</a><a id="rawB" target="_blank" rel="noopener">完整 PNG</a><a href="分层/index.json">测量数据</a></div></aside>
+<details><summary>这些图说明什么？</summary>
+<p>同一份 APEX IV，在 1280 × 720 的 Three.js 画布中停住相机和时钟，改变选中物体的材质参数后重新绘制。右图使用完整的烘焙通道。左图用常量代替所选基色、粗糙度，或将凹凸、遮蔽、固定照明的贡献置为中性。其他照明和反射保持原样。隧道项可以单独关掉一部分灯光图。</p>
+<p>这里使用开启材质检查的构建路径。完整图、左图与恢复图在同一帧生成，比较前后均校验画面没有漂移。对比的是单项视觉贡献，灯光项也保留灯具本身和动态照明。要看第三版至第四版的整体变化，请打开整版对照。</p>
+<p>变化像素统计 8 位 RGB 至少一个分量不同的像素。差值视图显示两图按通道取绝对差后放大六倍，仅帮助定位，不是实际驾驶画面。微小差异不一定肉眼可见。统计使用未缩放 PNG。放大只改变网页中的显示尺寸。</p></details>
+<script>
+const data=/*PLATES*/;
+const $=id=>document.getElementById(id),plate=$('plate'),keys=Object.keys(data.shots);
+const words={neutral:'关闭四个表面通道',base:'固定基色',normal:'关闭烘焙法线',roughness:'固定粗糙度',ao:'关闭烘焙遮蔽',both:'关闭全部固定漫反射',vault:'关闭墙顶灯光图',floor:'关闭路面灯光图'};
+let chosen='',view='split',edge=50,epoch=0,hold=false,zoomed=false;
+function paint(){
+ let state=hold?'off':view;plate.dataset.view=state;
+ $('left').textContent=state==='diff'?'绝对差值 ×6':words[$('mode').value];
+ document.querySelectorAll('[data-show]').forEach(btn=>btn.setAttribute('aria-pressed',String(state===btn.dataset.show)));
+}
+function split(n){edge=Math.min(100,Math.max(0,n));plate.style.setProperty('--edge',edge+'%');plate.setAttribute('aria-valuenow',Math.round(edge));}
+function zoom(on){
+ zoomed=on;plate.style.setProperty('--zoom',on?2.5:1);
+ $('zoom').textContent=on?'复原':'放大';$('zoom').setAttribute('aria-pressed',String(on));
+ plate.style.setProperty('--x','50%');plate.style.setProperty('--y','50%');
+}
+async function compare(){
+ const local=++epoch,shot=data.shots[chosen],mode=$('mode').value,alt=shot.options[mode];
+ plate.dataset.busy='yes';$('loading').textContent='正在读取实机原图…';
+ $('scene').textContent=shot.name;
+ $('count').textContent=alt.changed.toLocaleString('zh-CN')+' / 921,600';
+ $('delta').textContent='差值 ≥ 3 的有 '+alt.delta3.toLocaleString('zh-CN')+' 个';
+ $('note').textContent=shot.hint;
+ $('rawA').href=$('a').src='分层/'+alt.file;
+ $('rawB').href=$('b').src='分层/'+shot.original.file;
+ $('a').alt=shot.name+' · '+words[mode];$('b').alt=shot.name+' · 完整材质';
+ paint();
+ try{
+   await Promise.all([$('a').decode(),$('b').decode()]);
+   if(local!==epoch)return;
+   plate.dataset.busy='no';
+   const code='#'+chosen+'/'+mode;
+   if(location.hash!==code)location.replace(code);
+ }catch(e){if(local===epoch)$('loading').textContent='未找到图片，请保留相邻的分层目录'}
+}
+function choose(key,opt){
+ const shot=data.shots[key],prev=$('mode').value;chosen=key;
+ $('mode').replaceChildren(...Object.keys(shot.options).map(k=>new Option(words[k],k)));
+ if(shot.options[opt])$('mode').value=opt;
+ else if(shot.options[prev])$('mode').value=prev;
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+ zoom(false);compare();
+}
+for(const [i,key] of keys.entries()){
+ let b=document.createElement('button');b.dataset.key=key;
+ let n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');
+ b.append(n,data.shots[key].title);b.onclick=()=>choose(key);$('spots').appendChild(b);
+}
+$('mode').onchange=compare;
+document.querySelectorAll('[data-show]').forEach(btn=>btn.onclick=()=>{view=btn.dataset.show;paint()});
+$('zoom').onclick=()=>zoom(!zoomed);
+function point(e,drag){
+ const r=plate.getBoundingClientRect(),x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height;
+ if(drag&&view==='split')split(x);
+ if(zoomed){
+   plate.style.setProperty('--x',Math.min(100,Math.max(0,x))+'%');
+   plate.style.setProperty('--y',Math.min(100,Math.max(0,y))+'%');
+ }
+}
+plate.onpointerdown=e=>{plate.setPointerCapture(e.pointerId);point(e,true)};
+plate.onpointermove=e=>point(e,plate.hasPointerCapture(e.pointerId));
+plate.onkeydown=e=>{
+ const options={ArrowLeft:edge-2,ArrowRight:edge+2,Home:0,End:100};
+ if(Object.hasOwn(options,e.key)){e.preventDefault();view='split';paint();split(options[e.key])}
+};
+addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!['SELECT','BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();hold=true;paint()}
+});
+function release(){hold=false;paint()}
+addEventListener('keyup',e=>{if(e.code==='Space')release()});addEventListener('blur',release);
+function route(){
+ const [key,mode]=location.hash.slice(1).split('/');
+ if(chosen===key&&$('mode').value===mode)return;
+ choose(keys.includes(key)?key:keys[0],mode);
+}
+addEventListener('hashchange',route);route();
+</script>
+</html>

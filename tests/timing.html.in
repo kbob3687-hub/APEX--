@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX IV　实测帧时间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f0f2ed;font:14px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;--warm:#ff9866;--ice:#8ed3f1;--muted:#acb7bc;font-variant-numeric:tabular-nums}main{width:min(94vw,1280px);margin:auto;padding:22px 0 50px}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header{padding-bottom:15px;border-bottom:1px solid #374046}header b{font:italic 900 24px Arial;letter-spacing:3px}header i,.b,a{color:var(--warm)}.a{color:var(--ice)}.push{margin-left:auto}a{text-decoration:none}a:hover{text-decoration:underline}button,select{cursor:pointer;padding:6px 14px;background:#171d21;border:1px solid #394046;border-radius:4px;font:inherit;color:inherit}button:hover,select:hover{color:white;border-color:var(--warm)}button[aria-pressed=true]{background:var(--warm);color:#171918;border-color:transparent}
+h1{font-size:25px;letter-spacing:1px;margin:19px 0 4px}h2{font-size:18px;margin:19px 0 9px}p{margin:4px 0 14px;color:var(--muted)}.min{font-size:12px;color:var(--muted)}.tab{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px 12px;border-bottom:1px solid #283137}th{font-weight:500;color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left}tr.focus,tbody tr:hover{background:#1c2327}td strong{font-size:16px;font-weight:600}nav{margin-top:19px}#plot{background:#11171a;border:1px solid #2a343a;margin:12px 0 4px}canvas{display:block;width:100%;height:clamp(230px,31vh,380px);cursor:crosshair;touch-action:pan-y}#hover{padding:6px 14px;min-height:37px;background:#192025;font-size:13px}#legend{margin-top:10px}.foot{font-size:13px;border-top:1px solid #344047;padding-top:14px;margin-top:22px}[hidden]{display:none!important}#rounds{max-width:100%}@media(max-width:720px){.push{margin-left:0}button,select{padding:5px 9px}main{padding-top:10px}header,nav,.row{gap:6px}th,td{padding:7px}h1{font-size:21px}#hover{font-size:12px}}
+
+#strip{margin:18px 0;padding:12px 14px;background:#151c20;border:1px solid #313b41}
+#ticks{display:flex;height:50px;align-items:flex-end;position:relative;gap:1px;touch-action:pan-y;cursor:crosshair;background:#101517;margin:9px 0}
+#ticks:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed #becad17d;pointer-events:none}
+#ticks i{display:block;flex:1;min-width:0;background:#7bbede;opacity:.8;pointer-events:none}
+#ticks .low{background:#ff9062}
+#ticks .select{background:#fff;opacity:1}
+#ticks:focus-visible{outline:2px solid #fff}
+#focusMin{font-size:12px;padding:3px 10px}
+@media(max-width:540px){#ticks{gap:0}#strip{padding:8px 10px}.frameTip{font-size:12px}}
+</style></head><body><main>
+<header><b>APEX <i>IV</i></b><span class="min">性能验收　/　实机逐帧记录</span><a class="push" href="首弯.html">首弯提示实测 ↗</a><a href="对比.html">返回影像对照 ↗</a></header>
+<div class="row"><h1>一帧需要多久</h1>
+<select id="tier" aria-label="选择测试档位" class="push"><option value="720">均衡　1280 × 720</option><option value="1080">极致写实 · 高清素材　1920 × 1080</option><optgroup label="第四版 · 当前交付"><option value="lapPrime">均衡 · 交付版第一次</option><option value="lapQuiet">均衡 · 单独复测</option><option value="lapEconomy">流畅 · 交付版整圈</option></optgroup><optgroup label="第四版 · 历史记录"><option value="lapPatched">均衡 · 隧道预热前</option><option value="lapFlow">流畅 · 隧道预热前</option><option value="lap">均衡 · 原提示 1</option><option value="lapRelease">均衡 · 原提示 2</option></optgroup></select></div>
+<p id="intro"></p>
+<section id="table" class="tab"></section>
+<nav><div id="cases" class="row"><button data-id="coast">黄昏海岸</button><button data-id="forest">暴雨林道</button><button data-id="tunnel">入洞至出口</button></div><select id="rounds" aria-label="选择轮次" class="push"></select><label><input type="checkbox" id="zoom"> 聚焦 0–66.7 ms</label></nav>
+<div class="row" id="legend"></div>
+<div id="plot"><canvas id="graph" role="img" aria-label="实测帧耗时曲线，横轴为距开始秒数，纵轴为毫秒"></canvas>
+<div id="hover" class="row" aria-live="polite"></div></div>
+<div class="row min"><span>在图上移动查看单帧 · 越低越好 · 参考线为 30 FPS 的帧预算</span><span class="push" id="source"></span></div>
+<section id="strip" hidden>
+<div class="row"><b>逐秒帧数</b><span class="min">每根柱代表一秒　·　橙色低于 30 帧</span><button class="push" id="focusMin">定位最低点</button></div>
+<div id="ticks" role="slider" tabindex="0" aria-label="逐秒帧数，方向键选择时间" aria-valuemin="0"></div>
+<div class="frameTip" id="windowLabel"></div>
+</section>
+<h2>怎样解读曲线</h2>
+<p>平均 FPS 用总帧数除以实际时长。P95 表示 95% 的帧耗时不超过该数值。整圈的柱图按连续完整的秒统计动画回调，末尾不足一秒的部分不计。帧时间图保留每帧记录，聚焦模式会用顶边标记显示超界点。对照段使用相同起点、天气、视角和控制逻辑，按真实时间采样，帧率差异会使车辆在同一时刻的位置略有不同。</p>
+<p>本次使用 Windows 11 与开启 GPU 加速的无头 Chrome。计时中保留音频，不做截图或贴图读回。整圈记录另包括起步、路段过渡和偶发长帧。各轮的温度、电源状态与其他进程活动可能有差异。</p>
+<div class="foot min" id="gpu"></div>
+</main>
+<script>
+const records=/*LOGS*/;
+const $=s=>document.getElementById(s),canvas=$('graph'),ctx=canvas.getContext('2d')
+let group='720',section='coast',round=0,cache=[],range=1,ceiling=66.7,px=null
+const cases={coast:'黄昏海岸',forest:'暴雨林道',tunnel:'隧道段',lap:'环线'},colors=['#8ed3f1','#ff9866']
+const fixed=n=>n.toFixed(2)
+function choose(){
+ group=$('tier').value;round=0
+ const lap=group.startsWith('lap'),log=records[group]
+ $('cases').hidden=lap
+ $('rounds').hidden=lap||log.scenes[section].A.length<2
+ $('rounds').replaceChildren()
+ if(!lap)log.scenes[section].A.forEach((a,i)=>{
+   const opt=document.createElement('option')
+   opt.value=i;opt.textContent='实测顺序　III 第 '+a.run+' 轮 / IV 第 '+log.scenes[section].B[i].run+' 轮';$('rounds').add(opt)
+ })
+ $('intro').textContent=lap?((['lapFlow','lapEconomy'].includes(group)?'流畅 · 1067 × 600':'均衡 · 1280 × 720')+'　自动控制器从静止发车完成 A0 环线，约 5.88 km。'+
+   (log.window?'每个完整秒内，至少 30 帧的有 '+log.window.at_least_30+' / '+log.window.windows+' 秒，最低 '+log.window.lowest+' 帧。':'')):
+ '版本顺序 '+[...log.seq].map(s=>s==='A'?'III':'IV').join(' → ')+'。各场景预热 '+log.warm+' 秒，再跑 '+log.seconds+' 秒。表中合并同档所有轮次，下图可分轮查看。'
+ $('gpu').textContent='Chrome '+records['720'].browser+'　·　'+records['720'].gpu
+ change()
+}
+function change(){
+ document.querySelectorAll('#cases button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===section)))
+ const lap=group.startsWith('lap'),log=records[group]
+ let html='<table><thead><tr><th>场景 / 版本</th><th>平均 FPS</th><th>帧数</th><th>P50 (ms)</th><th>P95 (ms)</th><th>P99 (ms)</th><th>最慢 (ms)</th><th>超过 50.1 ms</th></tr></thead><tbody>'
+ const tableRow=(name,version,data,focus)=>{
+    html+='<tr class="'+(focus?'focus':'')+'"><td>'+name+'　<span class="'+version.toLowerCase()+'">'+(version==='A'?'III':'IV')+'</span></td><td><strong>'+fixed(data.avg)+'</strong></td><td>'+data.n+'</td><td>'+fixed(data.p50)+'</td><td>'+fixed(data.p95)+'</td><td>'+fixed(data.p99)+'</td><td>'+fixed(data.worst)+'</td><td>'+data.rare+' 帧</td></tr>'
+ }
+ if(lap)tableRow('计时圈','B',log.stats,true)
+ else for(const [key,summary] of Object.entries(log.summary))for(let v of ['A','B'])tableRow(cases[key],v,summary[v],key===section)
+ $('table').innerHTML=html+'</tbody></table>'
+ const sets=lap?[log]:['A','B'].map(v=>log.scenes[section][v][round])
+ cache=sets.map((set,k)=>{
+   const version=lap?1:k
+   let t=0
+   return {...set,color:colors[version],title:version?'IV':'III',series:set.data.map(d=>{t+=d[0]/1000;return [t,...d]})}
+ })
+ $('legend').innerHTML=cache.map(v=>'<strong style="color:'+v.color+'">●　APEX '+v.title+'　'+fixed(v.stats.avg)+' FPS</strong>').join('')
+ $('source').innerHTML=cache.map(v=>'<a href="'+v.file+'">下载 '+v.title+' 逐帧 CSV ↗</a>').join('　')
+ range=Math.max(...cache.map(v=>v.series.at(-1)[0]))
+ px=null;paint()
+ $('strip').hidden=!lap
+ if(lap){
+   const marks=log.window.spans
+   $('ticks').innerHTML=marks.map(v=>'<i class="'+(v[0]<30?'low':'')+'" style="height:'+Math.min(100,100*v[0]/60)+'%"></i>').join('')
+   $('ticks').setAttribute('aria-valuemax',marks.length-1)
+   showSecond(log.window.start_second)
+ }
+}
+let selected=0
+function showSecond(index,mark=false){
+ const ticks=$('ticks'),rows=records[group].window.spans
+ selected=Math.max(0,Math.min(index,rows.length-1))
+ const [fps,start,end]=rows[selected]
+ const text=selected+'–'+(selected+1)+' s　·　'+fps+' 帧'+(start==null?'':'　·　'+start.toFixed(0)+' 至 '+end.toFixed(0)+' 米')
+ ticks.querySelector('.select')?.classList.remove('select')
+ ticks.children[selected].classList.add('select')
+ ticks.setAttribute('aria-valuenow',selected)
+ ticks.setAttribute('aria-valuetext',text)
+ $('windowLabel').textContent=text
+ if(mark){px=53+(selected+.5)*(canvas.clientWidth-76)/range;paint()}
+}
+function pointSecond(e){
+ const rect=$('ticks').getBoundingClientRect()
+ showSecond(Math.floor((e.clientX-rect.left)*records[group].window.spans.length/rect.width),true)
+}
+$('ticks').onpointermove=$('ticks').onpointerdown=pointSecond
+$('ticks').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault()
+ showSecond(e.key==='Home'?0:e.key==='End'?records[group].window.spans.length-1:selected+(e.key==='ArrowRight'?1:-1),true)
+}
+$('focusMin').onclick=()=>showSecond(records[group].window.start_second,true)
+function paint(){
+ const dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=w*dpr;canvas.height=h*dpr}
+ ctx.setTransform(dpr,0,0,dpr,0,0)
+ const left=53,right=w-23,top=28,bottom=h-32
+ const max=Math.max(...cache.map(v=>v.stats.worst))
+ ceiling=$('zoom').checked?66.7:Math.max(66.7,Math.ceil(max/16.67)*16.67)
+ const x=t=>left+t/range*(right-left),y=v=>bottom-(bottom-top)*Math.min(1,v/ceiling)
+ ctx.clearRect(0,0,w,h);ctx.font='12px system-ui';ctx.lineWidth=1
+ function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+ ctx.fillStyle='#c4d0d5';ctx.fillText('ms',12,15);ctx.textAlign='right'
+ for(let k=0;k<=4;k++){
+   let v=ceiling*k/4
+   line(left,y(v),right,y(v),'#293338')
+   ctx.fillText(v.toFixed(1),left-7,y(v)+4)
+ }
+ ctx.textAlign='center'
+ let ticks=w<560?4:8
+ for(let k=0;k<=ticks;k++){
+   let t=range*k/ticks
+   ctx.fillText((range>=60?t.toFixed(0):t.toFixed(1))+'s',x(t),h-9)
+ }
+ ctx.setLineDash([4,5]);line(left,y(1000/30),right,y(1000/30),'#c0cbc9');ctx.setLineDash([])
+ for(let c of cache){
+   ctx.strokeStyle=c.color;ctx.globalAlpha=.72;ctx.lineWidth=1.05;ctx.beginPath()
+   for(let [t,dt] of c.series)ctx.lineTo(x(t),y(dt))
+   ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=c.color
+   for(let [t,dt] of c.series)if(dt>ceiling)ctx.fillRect(x(t)-1,top-6,2,5)
+ }
+ if(px==null){$('hover').textContent='单帧读数　/　时间、帧耗时、里程与车速';return}
+ let u=Math.max(left,Math.min(px,right)),at=(u-left)*range/(right-left)
+ line(u,top,u,bottom,'#eef2ea99')
+ let out='<span>'+fixed(at)+' s</span>'
+ for(let c of cache){
+   let series=c.series,lo=0,hi=series.length-1
+   while(lo<hi){let mid=(lo+hi)>>1;if(series[mid][0]<at)lo=mid+1;else hi=mid}
+   let [t,dt,dist,speed]=series[lo]
+   ctx.fillStyle=c.color;ctx.beginPath();ctx.arc(x(t),y(dt),4,0,7);ctx.fill()
+   out+='<span style="color:'+c.color+'">'+c.title+'　'+fixed(dt)+' ms · '+dist.toFixed(1)+' m · '+speed+' km/h</span>'
+ }
+ $('hover').innerHTML=out
+}
+$('tier').onchange=choose;$('rounds').onchange=()=>{round=+$('rounds').value;change()}
+document.querySelectorAll('#cases button').forEach(b=>b.onclick=()=>{section=b.dataset.id;change()})
+$('zoom').onchange=paint
+canvas.onpointermove=e=>{px=e.clientX-canvas.getBoundingClientRect().x;paint()}
+canvas.onpointerleave=()=>{px=null;paint()};window.onresize=paint
+choose()
+</script></body></html>

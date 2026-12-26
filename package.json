@@ -1,0 +1,23 @@
+{
+  "name": "apex-vela",
+  "version": "4.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/drive.mjs && node tests/drift.mjs && node tests/network.mjs",
+    "build": "node build.mjs",
+    "build:hd": "node build.mjs --hd"
+  },
+  "dependencies": {
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  },
+  "description": "An offline Three.js coastal driving game with a Blender and Cycles asset pipeline.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kbob3687-hub/APEX--.git"
+  }
+}
