@@ -1,0 +1,186 @@
+{
+  "asset": "rail",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        3072,
+        576
+      ],
+      "samples": 1,
+      "seconds": 3.494,
+      "selected_to_active": true,
+      "high": 1978368,
+      "low": 62,
+      "margin": 0,
+      "min": 0.01205082330852747,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50023,
+        0.49968,
+        0.99614,
+        1.0
+      ],
+      "std": [
+        0.01555,
+        0.05926,
+        0.01,
+        0.0
+      ],
+      "extrusion": 0.0145,
+      "distance": 0.038
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        3072,
+        576
+      ],
+      "samples": 1,
+      "seconds": 7.951,
+      "selected_to_active": true,
+      "high": 1978368,
+      "low": 62,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.4704544246196747,
+      "mean": [
+        0.29086,
+        0.2953,
+        0.30571,
+        0.99923
+      ],
+      "std": [
+        0.0315,
+        0.03183,
+        0.03316,
+        0.02767
+      ],
+      "extrusion": 0.0145,
+      "distance": 0.038
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        3072,
+        576
+      ],
+      "samples": 1,
+      "seconds": 3.759,
+      "selected_to_active": true,
+      "high": 1978368,
+      "low": 62,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.8064450025558472,
+      "mean": [
+        0.48998,
+        0.48998,
+        0.48998,
+        0.99923
+      ],
+      "std": [
+        0.05689,
+        0.05689,
+        0.05689,
+        0.02767
+      ],
+      "extrusion": 0.0145,
+      "distance": 0.038
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        3072,
+        576
+      ],
+      "samples": 3,
+      "seconds": 16.406,
+      "selected_to_active": true,
+      "high": 1978368,
+      "low": 62,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 1.0,
+      "mean": [
+        0.82252,
+        0.82252,
+        0.82252,
+        0.99923
+      ],
+      "std": [
+        0.22757,
+        0.22757,
+        0.22757,
+        0.02767
+      ],
+      "extrusion": 0.0145,
+      "distance": 0.038,
+      "distance_ao": 0.088,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/rail_base.png",
+      "bytes": 1805567,
+      "sha256": "70fda9743ad873266a875b73c45d93aabc535d2715694d23b03f999bd7555cb8",
+      "size": [
+        3072,
+        576
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/rail_nra.png",
+      "bytes": 3183012,
+      "sha256": "a11c1d7d8badd47e13fe2a9905893a75a76f8af4ed0fa0ffba60234cb3f38b1a",
+      "size": [
+        3072,
+        576
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/rail_base.png",
+      "bytes": 472323,
+      "sha256": "18b6cac680cc0fe16b8f50df24dc312e79652e712d5d1c65115c248970bcd0fb",
+      "size": [
+        1536,
+        288
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/rail_nra.png",
+      "bytes": 932358,
+      "sha256": "514f88102b9234799f803540a4ac28581060ddfe5791d277a992c7b8a28661dc",
+      "size": [
+        1536,
+        288
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "section_length": 4.0,
+  "developed_width": 0.679892434173142,
+  "rows": [
+    0.3004409183377098,
+    0.7005179166062973,
+    0.4988768610754197
+  ],
+  "missed": 1356
+}

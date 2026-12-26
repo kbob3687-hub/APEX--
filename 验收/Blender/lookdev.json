@@ -1,0 +1,62 @@
+[
+  {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "model": "low",
+    "samples": 32,
+    "width": 1120,
+    "height": 630,
+    "seconds": 34.564,
+    "sha256": "425c3f7a63541629eaa8d8fb62d1ed28131878caf8a03d5cc10b075926d6ab9c",
+    "file": "BLENDER_EEVEE_NEXT_low.png"
+  },
+  {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "model": "master",
+    "samples": 32,
+    "width": 1120,
+    "height": 630,
+    "seconds": 3.786,
+    "sha256": "fc0fcf7ccedf22b07c2ca3e7bd5be575787bdf2a75f623bf9eb4a102d758adfa",
+    "file": "BLENDER_EEVEE_NEXT_master.png"
+  },
+  {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "model": "low-warm",
+    "samples": 32,
+    "width": 1120,
+    "height": 630,
+    "seconds": 2.282,
+    "sha256": "817a997fc795bce6fd1c8a40634880bea58b48848fc8b69156d3587cff902358",
+    "file": "BLENDER_EEVEE_NEXT_low-warm.png"
+  },
+  {
+    "engine": "CYCLES",
+    "model": "low",
+    "samples": 36,
+    "width": 1120,
+    "height": 630,
+    "seconds": 31.142,
+    "sha256": "9fd95a127aa0ff09fd977248a7f92839d0521bdff96acf7014e2909798afa3da",
+    "file": "CYCLES_low.png"
+  },
+  {
+    "engine": "CYCLES",
+    "model": "master",
+    "samples": 36,
+    "width": 1120,
+    "height": 630,
+    "seconds": 26.978,
+    "sha256": "1c22c1d4d0b647faa0e817912de83955c7311d015ce155edf71f4563313384c6",
+    "file": "CYCLES_master.png"
+  },
+  {
+    "engine": "CYCLES",
+    "model": "low-warm",
+    "samples": 36,
+    "width": 1120,
+    "height": 630,
+    "seconds": 30.966,
+    "sha256": "7bce2da9a1bbacdef919bc6ae6e1fd716b0446f65e0d4c5831215c2345609c82",
+    "file": "CYCLES_low-warm.png"
+  }
+]

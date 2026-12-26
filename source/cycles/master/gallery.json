@@ -1,0 +1,139 @@
+{
+  "asset": "gallery",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "DIFFUSE",
+      "type": "DIFFUSE",
+      "size": [
+        1024,
+        448
+      ],
+      "samples": 128,
+      "seconds": 123.208,
+      "selected_to_active": false,
+      "high": 0,
+      "low": 50,
+      "margin": 1,
+      "min": 0.0,
+      "peak": 1.7982217073440552,
+      "mean": [
+        0.38418,
+        0.2904,
+        0.20264,
+        0.89258
+      ],
+      "std": [
+        0.341,
+        0.25962,
+        0.18199,
+        0.30965
+      ],
+      "filter": [
+        "DIRECT",
+        "INDIRECT"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/gallery.png",
+      "bytes": 208210,
+      "sha256": "3094fba3ef3fdd16d28867b359bf80e1381fd2fbcbbbee5427ffbb13ae1880eb",
+      "size": [
+        1024,
+        448
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/gallery.png",
+      "bytes": 75780,
+      "sha256": "bbb31ad147f14988ed79aa0bca2a49dcb930cef20e38765f2b569d72dcd8f5dc",
+      "size": [
+        512,
+        224
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "bays": 73,
+  "spacing": 5.918326106062174,
+  "static_only": true,
+  "black_world": true,
+  "fixtures_per_bay": 2,
+  "diffuse_bounces": 3,
+  "response_r": {
+    "road": [
+      0.70343,
+      0.74817,
+      0.86102,
+      0.94943,
+      0.96572,
+      0.97185
+    ],
+    "footR": [
+      0.27261,
+      0.27646,
+      0.29181,
+      0.3092,
+      0.31564,
+      0.31977
+    ],
+    "capR": [
+      0.65989,
+      0.66952,
+      0.70913,
+      0.7581,
+      0.77324,
+      0.78134
+    ],
+    "wallR": [
+      0.02736,
+      0.03644,
+      0.37093,
+      0.45919,
+      0.47875,
+      0.48578
+    ],
+    "vault": [
+      0.00357,
+      0.03385,
+      0.11055,
+      0.40729,
+      1.02027,
+      1.12094
+    ],
+    "wallL": [
+      0.02781,
+      0.03665,
+      0.37099,
+      0.45938,
+      0.47946,
+      0.48787
+    ],
+    "capL": [
+      0.66091,
+      0.66941,
+      0.70927,
+      0.757,
+      0.76986,
+      0.77535
+    ],
+    "footL": [
+      0.27245,
+      0.27658,
+      0.29164,
+      0.30983,
+      0.3171,
+      0.32568
+    ]
+  },
+  "range": 1.2528
+}
