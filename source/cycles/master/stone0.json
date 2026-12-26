@@ -1,0 +1,190 @@
+{
+  "asset": "stone0",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 1.611,
+      "selected_to_active": true,
+      "high": 12416,
+      "low": 2300,
+      "margin": 9,
+      "min": 0.00024832916096784174,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50128,
+        0.49861,
+        0.98713,
+        1.0
+      ],
+      "std": [
+        0.08372,
+        0.06552,
+        0.0326,
+        0.0
+      ],
+      "extrusion": 0.0018801187127828597,
+      "distance": 0.0063634787201881406
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 1.287,
+      "selected_to_active": true,
+      "high": 12416,
+      "low": 2300,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 0.3952166736125946,
+      "mean": [
+        0.04514,
+        0.0265,
+        0.01291,
+        1.0
+      ],
+      "std": [
+        0.04936,
+        0.02916,
+        0.01417,
+        0.0
+      ],
+      "extrusion": 0.0018801187127828597,
+      "distance": 0.0063634787201881406
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 1,
+      "seconds": 1.394,
+      "selected_to_active": true,
+      "high": 12416,
+      "low": 2300,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 0.5294380784034729,
+      "mean": [
+        0.29334,
+        0.29334,
+        0.29334,
+        0.85535
+      ],
+      "std": [
+        0.25012,
+        0.25012,
+        0.25012,
+        0.35175
+      ],
+      "extrusion": 0.0018801187127828597,
+      "distance": 0.0063634787201881406
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        1024,
+        1024
+      ],
+      "samples": 2,
+      "seconds": 2.796,
+      "selected_to_active": true,
+      "high": 12416,
+      "low": 2300,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 1.0,
+      "mean": [
+        0.55355,
+        0.55355,
+        0.55355,
+        0.79166
+      ],
+      "std": [
+        0.47476,
+        0.47476,
+        0.47476,
+        0.40612
+      ],
+      "extrusion": 0.0018801187127828597,
+      "distance": 0.0063634787201881406,
+      "distance_ao": 0.006508103236556053,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/stone0_base.png",
+      "bytes": 1453392,
+      "sha256": "73c26e4b773fa23b16769ef336a68fa2526a6e1c570360ad61a9f0f24ef50a27",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/stone0_nra.png",
+      "bytes": 1883181,
+      "sha256": "da37194296aa0be887c72b234d45e7ea29ccf130ed344cae8d16906d88b062d6",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/stone0_base.png",
+      "bytes": 383392,
+      "sha256": "bf020edaa6189b26cad30407ee1a2d7dbf159a49e77f0106b5642c132e92be21",
+      "size": [
+        512,
+        512
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/stone0_nra.png",
+      "bytes": 542615,
+      "sha256": "4485ffa73bbf9d21fee59a4baf0d2ef3178551e72e1f8fd13e5d66da04db237b",
+      "size": [
+        512,
+        512
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "source": "rock_09",
+  "projection": "near",
+  "extent_m": [
+    0.07400986552238464,
+    0.1446245163679123,
+    0.03286941349506378
+  ],
+  "low_sha256": "3684ab12f2867d6f463f5f438699b8729ed38770bfe27db03859928f145697a7",
+  "ambient": "Cycles local proximity only; ARM red channel intentionally unused",
+  "mapped_texels_ratio_including_empty_gutters": 0.5787363052368164,
+  "unoccupied_or_missed": 218465,
+  "back_facing_texels": 311
+}

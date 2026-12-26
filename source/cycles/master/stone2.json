@@ -1,0 +1,190 @@
+{
+  "asset": "stone2",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        2048,
+        2048
+      ],
+      "samples": 1,
+      "seconds": 7.536,
+      "selected_to_active": true,
+      "high": 943284,
+      "low": 14500,
+      "margin": 9,
+      "min": 1.1460313544375822e-05,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49589,
+        0.50086,
+        0.96289,
+        1.0
+      ],
+      "std": [
+        0.12073,
+        0.12572,
+        0.06587,
+        0.0
+      ],
+      "extrusion": 0.18417425537109375,
+      "distance": 0.572986572265625
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        2048,
+        2048
+      ],
+      "samples": 1,
+      "seconds": 7.722,
+      "selected_to_active": true,
+      "high": 943284,
+      "low": 14500,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 0.5946412682533264,
+      "mean": [
+        0.06716,
+        0.06031,
+        0.04067,
+        1.0
+      ],
+      "std": [
+        0.06268,
+        0.05416,
+        0.03952,
+        0.0
+      ],
+      "extrusion": 0.18417425537109375,
+      "distance": 0.572986572265625
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        2048,
+        2048
+      ],
+      "samples": 1,
+      "seconds": 9.408,
+      "selected_to_active": true,
+      "high": 943284,
+      "low": 14500,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 0.9712334871292114,
+      "mean": [
+        0.64248,
+        0.64248,
+        0.64248,
+        1.0
+      ],
+      "std": [
+        0.39216,
+        0.39216,
+        0.39216,
+        0.0
+      ],
+      "extrusion": 0.18417425537109375,
+      "distance": 0.572986572265625
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        2048,
+        2048
+      ],
+      "samples": 2,
+      "seconds": 18.374,
+      "selected_to_active": true,
+      "high": 943284,
+      "low": 14500,
+      "margin": 9,
+      "min": 0.0,
+      "peak": 1.0,
+      "mean": [
+        0.57636,
+        0.57636,
+        0.57636,
+        1.0
+      ],
+      "std": [
+        0.39288,
+        0.39288,
+        0.39288,
+        0.0
+      ],
+      "extrusion": 0.18417425537109375,
+      "distance": 0.572986572265625,
+      "distance_ao": 1.8417425537109375,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/stone2_base.png",
+      "bytes": 5753136,
+      "sha256": "ddff82c9112b87c73ef26a6618483be06fa16047dd5b42b1254b2c1aeff7e6ae",
+      "size": [
+        2048,
+        2048
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/stone2_nra.png",
+      "bytes": 10220768,
+      "sha256": "9e07463f90961cc9412a784cb9ada976e2d33ebcdcac6feb1b8b8f35d6302d8e",
+      "size": [
+        2048,
+        2048
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/stone2_base.png",
+      "bytes": 1718122,
+      "sha256": "96182609367127b3ec05497d866e6450e814c7300e50a216839de07087dbb437",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/stone2_nra.png",
+      "bytes": 2854997,
+      "sha256": "69e742c809924fe14f72ae9ef469984c64aca2bd6b6483cbacbf84d1e1021bf9",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "source": "coastal_cliff_02",
+  "projection": "hero",
+  "extent_m": [
+    40.9276123046875,
+    8.647716522216797,
+    10.053207397460938
+  ],
+  "low_sha256": "2e709037a18a24278a31dc9ac6e2b5c5e6a1ce2333fd27ad236a5d6943b6b94a",
+  "ambient": "Cycles local proximity only; ARM red channel intentionally unused",
+  "mapped_texels_ratio_including_empty_gutters": 0.7268900871276855,
+  "unoccupied_or_missed": 0,
+  "back_facing_texels": 8869
+}

@@ -1,0 +1,181 @@
+{
+  "asset": "sidewall",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        4096,
+        512
+      ],
+      "samples": 1,
+      "seconds": 5.157,
+      "selected_to_active": true,
+      "high": 2116984,
+      "low": 2,
+      "margin": 2,
+      "min": 0.01428623590618372,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50007,
+        0.50005,
+        0.98422,
+        1.0
+      ],
+      "std": [
+        0.1049,
+        0.04849,
+        0.04677,
+        0.0
+      ],
+      "extrusion": 0.003,
+      "distance": 0.01
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        4096,
+        512
+      ],
+      "samples": 1,
+      "seconds": 9.992,
+      "selected_to_active": true,
+      "high": 2116984,
+      "low": 2,
+      "margin": 2,
+      "min": 0.0061569721437990665,
+      "peak": 0.04500000178813934,
+      "mean": [
+        0.02625,
+        0.02564,
+        0.02587,
+        1.0
+      ],
+      "std": [
+        0.00713,
+        0.00662,
+        0.00646,
+        0.0
+      ],
+      "extrusion": 0.003,
+      "distance": 0.01
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        4096,
+        512
+      ],
+      "samples": 1,
+      "seconds": 4.814,
+      "selected_to_active": true,
+      "high": 2116984,
+      "low": 2,
+      "margin": 2,
+      "min": 0.46067798137664795,
+      "peak": 0.8800000548362732,
+      "mean": [
+        0.72429,
+        0.72429,
+        0.72429,
+        1.0
+      ],
+      "std": [
+        0.06851,
+        0.06851,
+        0.06851,
+        0.0
+      ],
+      "extrusion": 0.003,
+      "distance": 0.01
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        4096,
+        512
+      ],
+      "samples": 2,
+      "seconds": 14.766,
+      "selected_to_active": true,
+      "high": 2116984,
+      "low": 2,
+      "margin": 2,
+      "min": 0.10000000149011612,
+      "peak": 1.0,
+      "mean": [
+        0.95117,
+        0.95117,
+        0.95117,
+        1.0
+      ],
+      "std": [
+        0.11031,
+        0.11031,
+        0.11031,
+        0.0
+      ],
+      "extrusion": 0.003,
+      "distance": 0.01,
+      "distance_ao": 0.008,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "source/cycles/master/sidewall_base.png",
+      "bytes": 1736485,
+      "sha256": "247acfb0f0a3062ff09a954f9a1b6282b611baf0d9dc7824dd102f06b0a34338",
+      "size": [
+        4096,
+        512
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/sidewall_nra.png",
+      "bytes": 4846980,
+      "sha256": "ebddfdce4baf18155852c68bd49bce673bbc75e1b74c3f3d8d56505f561220b7",
+      "size": [
+        4096,
+        512
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "assets/cycles/sidewall_base.png",
+      "bytes": 444989,
+      "sha256": "d4b0c57de681da2d3c71e707f3ec27c13b8b84c0aa32334ca31af1dba753f923",
+      "size": [
+        2048,
+        256
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/sidewall_nra.png",
+      "bytes": 1366168,
+      "sha256": "30436b8a96a6b7ffcf4fd2bb1a2600ae92bc3bc5a0d6ab7e082a963f8025e9eb",
+      "size": [
+        2048,
+        256
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "shoulder_length": 2.0,
+  "half_profile": 0.242,
+  "imprint_height": 0.00105
+}
