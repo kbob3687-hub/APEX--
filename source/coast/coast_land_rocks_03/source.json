@@ -1,0 +1,31 @@
+{
+  "page": "https://polyhaven.com/a/coast_land_rocks_03",
+  "license": "https://polyhaven.com/license",
+  "files": [
+    {
+      "file": "coast_land_rocks_03_2k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/coast_land_rocks_03/coast_land_rocks_03_2k.gltf",
+      "sha256": "975cde44cd21bfc660efaf3e98f7d1b450a218f685f97c3246d1060a82670dbf"
+    },
+    {
+      "file": "coast_land_rocks_03.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/coast_land_rocks_03/coast_land_rocks_03.bin",
+      "sha256": "69692370dbf2f19ee39eea284397663ce99373c153bb477fea3cbe087f9fec38"
+    },
+    {
+      "file": "textures/coast_land_rocks_03_arm_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_03/coast_land_rocks_03_arm_2k.jpg",
+      "sha256": "56dfc261dd41f7fe73f95e2e71330a1bf6cfd70e9b0eb2d88c759476b05e4031"
+    },
+    {
+      "file": "textures/coast_land_rocks_03_nor_gl_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_03/coast_land_rocks_03_nor_gl_2k.jpg",
+      "sha256": "06700c592ec7e396d11d20bfcaea3578daad67d1bf5458a3c4b82c0efd248bcd"
+    },
+    {
+      "file": "textures/coast_land_rocks_03_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/coast_land_rocks_03/coast_land_rocks_03_diff_2k.jpg",
+      "sha256": "95faed3dbcf102d09e87f0b889c948ca107a20be6bcd1ed9cc3f0729522b6383"
+    }
+  ]
+}
