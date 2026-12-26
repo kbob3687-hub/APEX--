@@ -1,0 +1,65 @@
+{
+  "vehicle": {
+    "command": [
+      "node",
+      "tests/drive.mjs"
+    ],
+    "exit": 0,
+    "details": "0–100 / 200 / 300 km/h [ '2.567', '6.717', '22.733' ] top 306.19\n100–0 km/h distance 26.39 m, reverse and release OK\nrev limit and downshift guard OK\ndrift at 610ms 24.4 deg, countersteer and wall release OK\nspeed after 5.7s 182.4 km/h, with 4.6s boost 251.9 km/h\ndry speed 120 Hz 138.950 275.450 seconds 244.037 km/h 0.622 m\ndry speed 30 Hz 139.050 275.633 seconds 244.005 km/h 0.641 m\ndry speed 15 Hz 139.158 275.850 seconds 243.877 km/h 0.665 m\ndry speed 7.5 Hz 139.267 276.067 seconds 244.042 km/h 0.712 m\ndry tour 120 Hz 206.550 407.717 seconds 123.710 km/h 2.338 m\ndry tour 30 Hz 206.567 407.750 seconds 123.748 km/h 2.341 m\ndry tour 15 Hz 206.575 407.758 seconds 123.801 km/h 2.344 m\ndry tour 7.5 Hz 206.583 407.783 seconds 123.930 km/h 2.351 m\nwet speed 30 Hz 141.267 279.658 seconds 241.453 km/h 1.037 m\nwet tour 30 Hz 209.233 411.975 seconds 123.089 km/h 2.633 m"
+  },
+  "drift": {
+    "command": [
+      "node",
+      "tests/drift.mjs"
+    ],
+    "exit": 0,
+    "details": "Tap, 150 ms peak 17.71 deg, >=10 deg 3.60 s, handbrake OFF total / longest 3.60 / 2.96 s, max |x| 1.80 m\nAfter 400 ms same / neutral / opposite [ '23.57', '16.24', '7.45' ] deg\nDry link peak 27.64 deg, >=10 deg 6.50 s, handbrake OFF total / longest 6.39 / 2.67 s, max |x| 2.52 m\nWet link peak 27.10 deg, >=10 deg 7.38 s, handbrake OFF total / longest 7.26 / 3.51 s, max |x| 1.98 m\n100–0 km/h dry / wet 26.16 / 31.08 m\nInput ordering, exit, low speed, wet braking and asymmetric limits OK"
+  },
+  "network": {
+    "command": [
+      "node",
+      "tests/network.mjs"
+    ],
+    "exit": 0,
+    "details": "Network length 10735.27 m\nH1 星湾港 length 1344.85 min R 123.2 gradient 0.131 clearance 13.39\nR2 杉岭天路 length 1790.68 min R 83.3 gradient 0.096 clearance 12.94\nC3 蓝屿高速 length 941.61 min R 85.8 gradient 0.077 clearance 12.89\nD4 滨海金融街 length 774.05 min R 90.8 gradient 0.125 clearance 12.66\n64 joins without contact. Max 3D travel per tick 0.279 m, at join 0.278 m, max merge offset 1.033 m. Takeover, manual fork and lock OK."
+  },
+  "clearance0": {
+    "command": [
+      "node",
+      "tests/clearance.mjs",
+      "0"
+    ],
+    "exit": 0,
+    "details": "Quality 0 A0/H1/R2/C3/D4 10735.27 m, 21474 sections, 884264 static triangles, 30877 plant origins\nStatic and planting clearance OK from 0.08 to 3 m"
+  },
+  "clearance1": {
+    "command": [
+      "node",
+      "tests/clearance.mjs",
+      "1"
+    ],
+    "exit": 0,
+    "details": "Quality 1 A0/H1/R2/C3/D4 10735.27 m, 21474 sections, 934380 static triangles, 36924 plant origins\nStatic and planting clearance OK from 0.08 to 3 m"
+  },
+  "clearance2": {
+    "command": [
+      "node",
+      "tests/clearance.mjs",
+      "2"
+    ],
+    "exit": 0,
+    "details": "Quality 2 A0/H1/R2/C3/D4 10735.27 m, 21474 sections, 1108164 static triangles, 44727 plant origins\nStatic and planting clearance OK from 0.08 to 3 m"
+  },
+  "clearance3": {
+    "command": [
+      "node",
+      "tests/clearance.mjs",
+      "3"
+    ],
+    "exit": 0,
+    "details": "Quality 3 A0/H1/R2/C3/D4 10735.27 m, 21474 sections, 1177668 static triangles, 49597 plant origins\nStatic and planting clearance OK from 0.08 to 3 m"
+  },
+  "src/drive.js": "153661ca1cd21ce8af89c76b33cfbc7283fd3632cee7057b0fc4c7ccb283f4f1",
+  "src/network.js": "1224cbe1b95a3fe74540a29c5cdf989962da6bb01b22d202589b361f89d0a446",
+  "src/route.js": "f2facb228479c43fe5912fed4d68ddec04f283d7cb962fb6ad77ca23c9df6675"
+}

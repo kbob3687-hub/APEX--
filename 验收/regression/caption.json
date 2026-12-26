@@ -1,0 +1,20 @@
+{
+ "APEX.html": {
+  "measured": "0f45a9202f295fcac02404ae86774c216d6dc20a77f8ceec1c2eb3b7b8feafc7",
+  "released": "b6ed74b81b32407cbf930e258c06d253077fb6ec6a1ef4ee1b44b4f8a5749ce7",
+  "bytes": 51415295,
+  "changed_bytes": 1,
+  "offset": 9552086,
+  "was": "3",
+  "is": "4"
+ },
+ "APEX-4K.html": {
+  "measured": "eae4adb28a52c869cd52072b1b5ddefcc85daafd832b143379bf1ef8696350d4",
+  "released": "3a5536fcef27b145871fc3d93267c23b1d45b7eee99541824adf31a575757cdd",
+  "bytes": 339976398,
+  "changed_bytes": 1,
+  "offset": 21068128,
+  "was": "3",
+  "is": "4"
+ }
+}

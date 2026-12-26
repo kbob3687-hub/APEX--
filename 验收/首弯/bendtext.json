@@ -1,0 +1,30 @@
+{
+ "state": "drive",
+ "mode": "race",
+ "view": 0,
+ "s": 224.2,
+ "x": 0.19,
+ "kmh": 183,
+ "gear": 4,
+ "road": 0,
+ "dir": 1,
+ "deg": -1,
+ "hour": 18,
+ "wet": 0,
+ "nitro": 1,
+ "fps": 30,
+ "draws": 138,
+ "tris": 292576,
+ "text": "左弯\n155 km/h\n70 m",
+ "bounds": [
+  548.5234375,
+  36.71875,
+  182.953125,
+  34.125
+ ],
+ "visible": true,
+ "build": "3a94d6126aaaad3d19f57be08704f611c3e47fbf315b735bc05ca5092be2dda2",
+ "image": "90f2ea13dcef9650735443edc65b3a357c59a05c41b8ffecd85ba08c2888086b",
+ "browser": "159.0.8154.113",
+ "errors": []
+}

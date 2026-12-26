@@ -1,0 +1,30 @@
+{
+ "state": "drive",
+ "mode": "race",
+ "view": 0,
+ "s": 224.2,
+ "x": 0.19,
+ "kmh": 183,
+ "gear": 4,
+ "road": 0,
+ "dir": 1,
+ "deg": -1,
+ "hour": 18,
+ "wet": 0,
+ "nitro": 1,
+ "fps": 30,
+ "draws": 138,
+ "tris": 292576,
+ "text": "↰\n155 km/h\n70 m",
+ "bounds": [
+  557.2265625,
+  36.71875,
+  165.546875,
+  43.125
+ ],
+ "visible": true,
+ "build": "b6ed74b81b32407cbf930e258c06d253077fb6ec6a1ef4ee1b44b4f8a5749ce7",
+ "image": "9f8d31d9e1b70c74046aa855456a15e257431efd61b2c3e8534e51570c2ec209",
+ "browser": "159.0.8154.113",
+ "errors": []
+}

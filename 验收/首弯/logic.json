@@ -1,0 +1,12 @@
+{
+ "samples": 41679,
+ "left": 3190,
+ "right": 6139,
+ "hidden": 32350,
+ "byMode": {
+  "race": 14767,
+  "free": 13456,
+  "tour": 13456
+ },
+ "variants": 1
+}

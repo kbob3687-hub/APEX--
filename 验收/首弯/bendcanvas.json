@@ -1,0 +1,30 @@
+{
+ "state": "drive",
+ "mode": "race",
+ "view": 0,
+ "s": 224.2,
+ "x": 0.19,
+ "kmh": 183,
+ "gear": 4,
+ "road": 0,
+ "dir": 1,
+ "deg": -1,
+ "hour": 18,
+ "wet": 0,
+ "nitro": 1,
+ "fps": 30,
+ "draws": 138,
+ "tris": 292576,
+ "text": "左弯，建议 155 km/h，距离 70 m",
+ "bounds": [
+  542.1875,
+  36.71875,
+  195.609375,
+  37.609375
+ ],
+ "visible": true,
+ "build": "066da92c0148c989a0e5c807ff9d7b94389f473d01a0c1fd0d84cc41394bebbe",
+ "image": "c5b1a4e4f17ad1f5094910cf3d42de17ef0b647aff21cda96e6fdfae825e520b",
+ "browser": "159.0.8154.113",
+ "errors": []
+}

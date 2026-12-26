@@ -1,0 +1,140 @@
+{
+  "A_flood": {
+    "1280x1280": {
+      "draws": 28.65,
+      "triangles": 170555.7,
+      "instanced": 38469.7,
+      "active": 175,
+      "frame_count": 175
+    },
+    "160x160": {
+      "draws": 16.87,
+      "triangles": 47566.42,
+      "instanced": 16416.85,
+      "active": 44,
+      "frame_count": 175
+    },
+    "320x182": {
+      "draws": 18.98,
+      "triangles": 50073.19,
+      "instanced": 16822.96,
+      "active": 44,
+      "frame_count": 175
+    },
+    "screen": {
+      "draws": 147.66,
+      "triangles": 357077.26,
+      "instanced": 85644.37,
+      "active": 175,
+      "frame_count": 175
+    }
+  },
+  "A_coast": {
+    "1280x1280": {
+      "draws": 26.95,
+      "triangles": 140830.77,
+      "instanced": 47383.44,
+      "active": 200,
+      "frame_count": 200
+    },
+    "160x160": {
+      "draws": 10.51,
+      "triangles": 27354.8,
+      "instanced": 12639.57,
+      "active": 50,
+      "frame_count": 200
+    },
+    "screen": {
+      "draws": 139.03,
+      "triangles": 296246.4,
+      "instanced": 67253.19,
+      "active": 200,
+      "frame_count": 200
+    }
+  },
+  "A_vault": {
+    "1280x1280": {
+      "draws": 17.36,
+      "triangles": 93963.47,
+      "instanced": 172.84,
+      "active": 200,
+      "frame_count": 200
+    },
+    "160x160": {
+      "draws": 11.24,
+      "triangles": 20807.42,
+      "instanced": 180.44,
+      "active": 50,
+      "frame_count": 200
+    },
+    "screen": {
+      "draws": 128.01,
+      "triangles": 264691.62,
+      "instanced": 13182.72,
+      "active": 200,
+      "frame_count": 200
+    }
+  },
+  "B_flood": {
+    "160x160": {
+      "draws": 16.46,
+      "triangles": 48982.13,
+      "instanced": 15873.52,
+      "active": 49,
+      "frame_count": 196
+    },
+    "320x182": {
+      "draws": 17.85,
+      "triangles": 51253.64,
+      "instanced": 15220.78,
+      "active": 49,
+      "frame_count": 196
+    },
+    "screen": {
+      "draws": 143.19,
+      "triangles": 363117.92,
+      "instanced": 83961.75,
+      "active": 196,
+      "frame_count": 196
+    }
+  },
+  "B_coast": {
+    "1280x1280": {
+      "draws": 27.8,
+      "triangles": 170314.89,
+      "instanced": 67287.67,
+      "active": 200,
+      "frame_count": 200
+    },
+    "160x160": {
+      "draws": 10.78,
+      "triangles": 33944.17,
+      "instanced": 17510.35,
+      "active": 50,
+      "frame_count": 200
+    },
+    "screen": {
+      "draws": 135.9,
+      "triangles": 318268.2,
+      "instanced": 86646.15,
+      "active": 200,
+      "frame_count": 200
+    }
+  },
+  "B_vault": {
+    "160x160": {
+      "draws": 11.49,
+      "triangles": 24429.82,
+      "instanced": 180.44,
+      "active": 50,
+      "frame_count": 200
+    },
+    "screen": {
+      "draws": 125.02,
+      "triangles": 277815.89,
+      "instanced": 12876.58,
+      "active": 200,
+      "frame_count": 200
+    }
+  }
+}

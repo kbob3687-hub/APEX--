@@ -1,0 +1,162 @@
+{
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "browser": "159.0.8154.113",
+ "size": [
+  1280,
+  720
+ ],
+ "sha256": "22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db",
+ "q": 1,
+ "comparisons": {
+  "brake": {
+   "audited": "cb4ca3f12002b836aa78f5aaa27dc16272845d8e369adeb373fc388024230826",
+   "regular": "19c689427007a584bbe5fe5a45f1c1ba9fbf13d5386977443ef789f7b28ab68a",
+   "changed": 699,
+   "delta3": 504,
+   "mae": 0.002715,
+   "peak": 48
+  },
+  "hardware": {
+   "audited": "4cde7974f96717a9dea2e834da23d0e7ddb25f58a65ed3bccffd0fe43c5e665b",
+   "regular": "4cde7974f96717a9dea2e834da23d0e7ddb25f58a65ed3bccffd0fe43c5e665b",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "cut": {
+   "audited": "6a9539a39b616e1be36efa3449c4b1e467f5e806e50172152edfa25dd3d59f05",
+   "regular": "f820bdfce98520d2db7a463034cb8c9b1a895421adc802c940182eb954e49faa",
+   "changed": 9,
+   "delta3": 5,
+   "mae": 2.3e-05,
+   "peak": 12
+  },
+  "road": {
+   "audited": "9308192d69efe15484dba279e5ed85eb76321f77ff47d9c09b11e5fa4105cf30",
+   "regular": "9308192d69efe15484dba279e5ed85eb76321f77ff47d9c09b11e5fa4105cf30",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "woods": {
+   "audited": "aab665bddf78a23b4f009c7e69401c08928781fac9517932589951ef31a7e8aa",
+   "regular": "bedd095614c0c595cb9b8d661f9e90888e9a92e571ae2e548b3d5de94e221be4",
+   "changed": 937,
+   "delta3": 702,
+   "mae": 0.010201,
+   "peak": 114
+  },
+  "lamp": {
+   "audited": "a981c7258fafedddfa5a88889594b8bef19d76ad28d1e35eb9fba312f2a8a2cd",
+   "regular": "a981c7258fafedddfa5a88889594b8bef19d76ad28d1e35eb9fba312f2a8a2cd",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "bay": {
+   "audited": "00da476bda65baf01d3b28604e6e065ba4129b0870fa0261e515c2008c94d322",
+   "regular": "00da476bda65baf01d3b28604e6e065ba4129b0870fa0261e515c2008c94d322",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "exit": {
+   "audited": "eb54967fe55993aa2e381440646306e7320269b561885e89b21b125fad1ed16a",
+   "regular": "eb54967fe55993aa2e381440646306e7320269b561885e89b21b125fad1ed16a",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "rim": {
+   "audited": "079a6d78c009bf9f613db647edc2bb8cacac5d8cbc0dd271452d5fa1e14b74d8",
+   "regular": "079a6d78c009bf9f613db647edc2bb8cacac5d8cbc0dd271452d5fa1e14b74d8",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "quarry": {
+   "audited": "0f1afc89dce50e12afc67bcc4c8e10845b126ce02ace016c10a487aeeaaf034a",
+   "regular": "e72706d7c4630e4a891bb5cbcab6b4894374d3d374cb9e5697924a27f161765c",
+   "changed": 7950,
+   "delta3": 6173,
+   "mae": 0.05182,
+   "peak": 62
+  },
+  "rock": {
+   "audited": "5342d3694bd348ee609c0a3837d7febee548db93326550cf7e95779109360364",
+   "regular": "dcb9c80022ef138d7a0fb036916a65f890ea81a1ee76bbcc3bf0a50aabaa60d1",
+   "changed": 3529,
+   "delta3": 1098,
+   "mae": 0.007157,
+   "peak": 47
+  },
+  "arc": {
+   "audited": "f4b4085e3ae4c55ef90e850ad07f84d8de4bde2685dcf1f5882fca33a9cf11b2",
+   "regular": "f4b4085e3ae4c55ef90e850ad07f84d8de4bde2685dcf1f5882fca33a9cf11b2",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "headlamp": {
+   "audited": "e5072aedd493bacb69539630fe5f50bcece6d0379863a37216b89f9772d73004",
+   "regular": "e5072aedd493bacb69539630fe5f50bcece6d0379863a37216b89f9772d73004",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "nosun": {
+   "audited": "0e3f3873b6d9a51581bff92f9a8c9e6e99a57d52be840abfef7d118f3bd2cbdf",
+   "regular": "0e3f3873b6d9a51581bff92f9a8c9e6e99a57d52be840abfef7d118f3bd2cbdf",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "cape": {
+   "audited": "076c906c3ba3058a813a90ce56203049f5e546a75f57d413ada3e6a7437b5dc4",
+   "regular": "076c906c3ba3058a813a90ce56203049f5e546a75f57d413ada3e6a7437b5dc4",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "beam": {
+   "audited": "be2c1e30ebbc74ffcc1a7ae96e6d0e385d00761718b08d6743eea9432755272a",
+   "regular": "be2c1e30ebbc74ffcc1a7ae96e6d0e385d00761718b08d6743eea9432755272a",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "rain": {
+   "audited": "00f464ad37f7b4a9b557439e6b88bd5c18081ab536f0ff97cc08cb95ecb91ea2",
+   "regular": "00f464ad37f7b4a9b557439e6b88bd5c18081ab536f0ff97cc08cb95ecb91ea2",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "mist": {
+   "audited": "11b3af90a1ea40429d559aa1d22cb4e6d24587582d91475218468cebf6f1cda2",
+   "regular": "11b3af90a1ea40429d559aa1d22cb4e6d24587582d91475218468cebf6f1cda2",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  }
+ },
+ "headlights": {
+  "changed": 189772,
+  "delta3": 176921,
+  "mae": 7.7425,
+  "peak": 141
+ }
+}

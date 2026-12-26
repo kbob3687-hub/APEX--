@@ -1,0 +1,60 @@
+{
+ "bank": {
+  "control_delta": 0,
+  "stone1": {
+   "base": {
+    "changed": 28541,
+    "delta3": 28528,
+    "maximum": 69,
+    "absolute": 782061
+   },
+   "normal": {
+    "changed": 27443,
+    "delta3": 15161,
+    "maximum": 52,
+    "absolute": 108318
+   },
+   "roughness": {
+    "changed": 7339,
+    "delta3": 63,
+    "maximum": 6,
+    "absolute": 7712
+   },
+   "ao": {
+    "changed": 25425,
+    "delta3": 11649,
+    "maximum": 25,
+    "absolute": 86792
+   }
+  }
+ },
+ "stone-bed": {
+  "control_delta": 0,
+  "stone1": {
+   "base": {
+    "changed": 3938,
+    "delta3": 3922,
+    "maximum": 59,
+    "absolute": 77483
+   },
+   "normal": {
+    "changed": 3679,
+    "delta3": 1960,
+    "maximum": 97,
+    "absolute": 32053
+   },
+   "roughness": {
+    "changed": 1479,
+    "delta3": 219,
+    "maximum": 8,
+    "absolute": 2381
+   },
+   "ao": {
+    "changed": 3220,
+    "delta3": 975,
+    "maximum": 15,
+    "absolute": 7447
+   }
+  }
+ }
+}

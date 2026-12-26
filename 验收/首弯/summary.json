@@ -1,0 +1,136 @@
+{
+ "hashes": {
+  "A": "b6ed74b81b32407cbf930e258c06d253077fb6ec6a1ef4ee1b44b4f8a5749ce7",
+  "B": "3a94d6126aaaad3d19f57be08704f611c3e47fbf315b735bc05ca5092be2dda2",
+  "C": "066da92c0148c989a0e5c807ff9d7b94389f473d01a0c1fd0d84cc41394bebbe"
+ },
+ "sequence": "ABCCBA",
+ "runs": [
+  {
+   "id": "A",
+   "run": 1,
+   "file": "1_A.json",
+   "full": {
+    "frames": 524,
+    "fps": 48.45,
+    "p95": 33.4,
+    "max": 216.5,
+    "worstAt": 209.72,
+    "over50": 4
+   },
+   "turn": {
+    "frames": 69,
+    "fps": 37.99,
+    "p95": 50,
+    "max": 216.5,
+    "worstAt": 209.72,
+    "over50": 3
+   }
+  },
+  {
+   "id": "B",
+   "run": 2,
+   "file": "2_B.json",
+   "full": {
+    "frames": 625,
+    "fps": 57.79,
+    "p95": 16.9,
+    "max": 50.1,
+    "worstAt": 0.47,
+    "over50": 1
+   },
+   "turn": {
+    "frames": 96,
+    "fps": 55.39,
+    "p95": 33.2,
+    "max": 33.5,
+    "worstAt": 247.56,
+    "over50": 0
+   }
+  },
+  {
+   "id": "C",
+   "run": 3,
+   "file": "3_C.json",
+   "full": {
+    "frames": 632,
+    "fps": 58.43,
+    "p95": 17,
+    "max": 50,
+    "worstAt": 312.18,
+    "over50": 0
+   },
+   "turn": {
+    "frames": 104,
+    "fps": 60.0,
+    "p95": 16.8,
+    "max": 17.3,
+    "worstAt": 226.7,
+    "over50": 0
+   }
+  },
+  {
+   "id": "C",
+   "run": 4,
+   "file": "4_C.json",
+   "full": {
+    "frames": 642,
+    "fps": 59.36,
+    "p95": 16.8,
+    "max": 66.7,
+    "worstAt": 0.32,
+    "over50": 1
+   },
+   "turn": {
+    "frames": 104,
+    "fps": 60.01,
+    "p95": 16.9,
+    "max": 17.4,
+    "worstAt": 180.84,
+    "over50": 0
+   }
+  },
+  {
+   "id": "B",
+   "run": 5,
+   "file": "5_B.json",
+   "full": {
+    "frames": 439,
+    "fps": 40.59,
+    "p95": 49.9,
+    "max": 66.8,
+    "worstAt": 0.32,
+    "over50": 13
+   },
+   "turn": {
+    "frames": 57,
+    "fps": 33.21,
+    "p95": 50,
+    "max": 50.1,
+    "worstAt": 241.16,
+    "over50": 1
+   }
+  },
+  {
+   "id": "A",
+   "run": 6,
+   "file": "6_A.json",
+   "full": {
+    "frames": 581,
+    "fps": 53.72,
+    "p95": 33.3,
+    "max": 183.3,
+    "worstAt": 208.4,
+    "over50": 3
+   },
+   "turn": {
+    "frames": 74,
+    "fps": 41.5,
+    "p95": 50,
+    "max": 183.3,
+    "worstAt": 208.4,
+    "over50": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "APEX.html": {
+  "original": "066da92c0148c989a0e5c807ff9d7b94389f473d01a0c1fd0d84cc41394bebbe",
+  "release": "22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db",
+  "offset": 38646577,
+  "insert": ",h.frustumCulled=!1,h.onAfterRender=function(d,V,Y){Y.parent===V&&(this.frustumCulled=!0,delete this.onAfterRender)}"
+ },
+ "APEX-4K.html": {
+  "original": "b1fff2d95b24b2b7f529fa818785f396b2c1e6956b3f59ed8a95434453d486c8",
+  "release": "c6eb64471dc7941a90d77255f9876f6259cb2a5fb0a0e3314dee1bb6a087cf73",
+  "offset": 205622131,
+  "insert": ",R.frustumCulled=!1,R.onAfterRender=function(w,u,s){s.parent===u&&(this.frustumCulled=!0,delete this.onAfterRender)}"
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "simSeconds": 139.01666666670457,
+  "peakKmh": 244.05534609638204,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "quality": 1,
+  "resolution": [
+    1280,
+    720
+  ],
+  "hits": 0,
+  "ms": 139152.7,
+  "frames": 6871,
+  "fps": 49.37741057126451,
+  "state": "finish",
+  "mode": "race",
+  "view": 0,
+  "s": 5884.3,
+  "x": 0.04,
+  "kmh": 224,
+  "gear": 6,
+  "road": 0,
+  "dir": 1,
+  "deg": 1,
+  "hour": 18,
+  "wet": 0,
+  "nitro": 1,
+  "draws": 145,
+  "tris": 307242,
+  "version": "159.0.8154.113",
+  "sha256": "b6ed74b81b32407cbf930e258c06d253077fb6ec6a1ef4ee1b44b4f8a5749ce7",
+  "stats": {
+    "frames": 6871,
+    "fps": 49.38,
+    "p50": 16.7,
+    "p95": 33.4,
+    "p99": 50.1,
+    "worst": 249.8,
+    "over50": 54
+  },
+  "zones": {
+    "bridge": {
+      "frames": 474,
+      "fps": 59.88,
+      "p50": 16.7,
+      "p95": 16.9,
+      "p99": 17.1,
+      "worst": 33.2,
+      "over50": 0
+    },
+    "coast": {
+      "frames": 1331,
+      "fps": 54.48,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 49.9,
+      "worst": 249.8,
+      "over50": 6
+    },
+    "forest": {
+      "frames": 2264,
+      "fps": 45.93,
+      "p50": 16.7,
+      "p95": 33.5,
+      "p99": 50.1,
+      "worst": 66.9,
+      "over50": 14
+    },
+    "mountain": {
+      "frames": 2357,
+      "fps": 47.05,
+      "p50": 16.7,
+      "p95": 34.1,
+      "p99": 50.1,
+      "worst": 133.3,
+      "over50": 34
+    },
+    "tunnel": {
+      "frames": 445,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 17.1,
+      "worst": 18.8,
+      "over50": 0
+    }
+  },
+  "errors": []
+}

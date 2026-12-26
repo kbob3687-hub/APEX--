@@ -1,0 +1,76 @@
+{
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "browser": "159.0.8154.113",
+ "size": [
+  1920,
+  1080
+ ],
+ "sha256": "c6eb64471dc7941a90d77255f9876f6259cb2a5fb0a0e3314dee1bb6a087cf73",
+ "q": 3,
+ "comparisons": {
+  "brake": {
+   "audited": "264d34b7c1d455ea366cc6a5c1750a7cb10f2a49745186e0ea9c0f5a6cc60fde",
+   "regular": "264d34b7c1d455ea366cc6a5c1750a7cb10f2a49745186e0ea9c0f5a6cc60fde",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "hardware": {
+   "audited": "e5480d850db4e6ae0956deec3c04428e3575eab04709ae13fafe762f21802f29",
+   "regular": "e5480d850db4e6ae0956deec3c04428e3575eab04709ae13fafe762f21802f29",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "cut": {
+   "audited": "730ad54833ccda0e196aa1b79a9d092758fa0b8141cb9caf5687db956f02fd1b",
+   "regular": "730ad54833ccda0e196aa1b79a9d092758fa0b8141cb9caf5687db956f02fd1b",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "woods": {
+   "audited": "578e2794872e3d7562c3ea03e3dd724858902312de6aaf2198ff05f945d3fa56",
+   "regular": "578e2794872e3d7562c3ea03e3dd724858902312de6aaf2198ff05f945d3fa56",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "lamp": {
+   "audited": "cf90f1e7beadccaf2f5ea9becdf8e6db0cb21d276311da665fd69645c243a1e7",
+   "regular": "cf90f1e7beadccaf2f5ea9becdf8e6db0cb21d276311da665fd69645c243a1e7",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "rim": {
+   "audited": "accc1cfe7523cb5599beb176d7d2e0150c2499191f0caae3f69818a725ec6642",
+   "regular": "accc1cfe7523cb5599beb176d7d2e0150c2499191f0caae3f69818a725ec6642",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "road": {
+   "audited": "a63f2ed2f9bdd65dc7ce395d31e0dbcc92f396698a41ee7f803b1ddbd3fd75be",
+   "regular": "a63f2ed2f9bdd65dc7ce395d31e0dbcc92f396698a41ee7f803b1ddbd3fd75be",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  },
+  "rain": {
+   "audited": "1f69c45928203fd4d853f4ff306c7a6d84d86166f022418d3a96d08668934d35",
+   "regular": "1f69c45928203fd4d853f4ff306c7a6d84d86166f022418d3a96d08668934d35",
+   "changed": 0,
+   "delta3": 0,
+   "mae": 0.0,
+   "peak": 0
+  }
+ }
+}

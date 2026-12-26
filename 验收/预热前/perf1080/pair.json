@@ -1,0 +1,659 @@
+{
+ "sha256": {
+  "A": "bd743d260aef06bfd028a95df9834134de627bb456f79828161ede4676311cb3",
+  "B": "b1fff2d95b24b2b7f529fa818785f396b2c1e6956b3f59ed8a95434453d486c8"
+ },
+ "system": "Windows-11-10.0.26300-SP0",
+ "runs": [
+  {
+   "run": 1,
+   "build": "B",
+   "case": "coast",
+   "file": "1_B_coast.csv",
+   "audio": "running",
+   "ready": 30.94,
+   "start": [
+    18.0,
+    0,
+    30
+   ],
+   "end": {
+    "simSeconds": 12.03333333333329,
+    "peakKmh": 219.45504409789396,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12032.300000000003,
+    "frames": 230,
+    "fps": 19.115214879948134,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 509.2,
+    "x": 0.2,
+    "kmh": 219,
+    "gear": 4,
+    "road": 0,
+    "dir": 1,
+    "deg": -1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 225,
+    "tris": 430585
+   },
+   "stats": {
+    "frames": 230,
+    "fps": 19.12,
+    "p50": 50.0,
+    "p95": 66.8,
+    "p99": 83.3,
+    "worst": 83.5,
+    "over33": 194,
+    "over50": 87,
+    "triangles": 718065
+   }
+  },
+  {
+   "run": 1,
+   "build": "B",
+   "case": "forest",
+   "file": "1_B_forest.csv",
+   "audio": "running",
+   "ready": 30.94,
+   "start": [
+    15.0,
+    1,
+    1290
+   ],
+   "end": {
+    "simSeconds": 11.94166666666663,
+    "peakKmh": 149.68824222084956,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12048.800000000003,
+    "frames": 162,
+    "fps": 13.445322355753266,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 1632.7,
+    "x": 0.85,
+    "kmh": 139,
+    "gear": 3,
+    "road": 0,
+    "dir": 1,
+    "deg": -2,
+    "hour": 15,
+    "wet": 1,
+    "nitro": 1,
+    "draws": 224,
+    "tris": 906424
+   },
+   "stats": {
+    "frames": 162,
+    "fps": 13.45,
+    "p50": 66.8,
+    "p95": 83.5,
+    "p99": 133.4,
+    "worst": 216.6,
+    "over33": 160,
+    "over50": 154,
+    "triangles": 987025
+   }
+  },
+  {
+   "run": 1,
+   "build": "B",
+   "case": "tunnel",
+   "file": "1_B_tunnel.csv",
+   "audio": "running",
+   "ready": 30.94,
+   "start": [
+    18.0,
+    0,
+    5250
+   ],
+   "end": {
+    "simSeconds": 12.074999999999955,
+    "peakKmh": 242.7937408396983,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12048.800000000003,
+    "frames": 176,
+    "fps": 14.607263793904783,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 5808.7,
+    "x": 0.16,
+    "kmh": 243,
+    "gear": 6,
+    "road": 0,
+    "dir": 1,
+    "deg": 1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 254,
+    "tris": 780481
+   },
+   "stats": {
+    "frames": 176,
+    "fps": 14.61,
+    "p50": 66.7,
+    "p95": 99.9,
+    "p99": 131.2,
+    "worst": 133.4,
+    "over33": 175,
+    "over50": 135,
+    "triangles": 513289
+   }
+  },
+  {
+   "run": 2,
+   "build": "A",
+   "case": "coast",
+   "file": "2_A_coast.csv",
+   "audio": "running",
+   "ready": 31.164,
+   "start": [
+    18.0,
+    0,
+    30
+   ],
+   "end": {
+    "simSeconds": 11.758333333333306,
+    "peakKmh": 215.48906531915168,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12049,
+    "frames": 183,
+    "fps": 15.187982405178854,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 492.7,
+    "x": 0.09,
+    "kmh": 215,
+    "gear": 4,
+    "road": 0,
+    "dir": 1,
+    "deg": -1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 238,
+    "tris": 429260
+   },
+   "stats": {
+    "frames": 183,
+    "fps": 15.19,
+    "p50": 66.6,
+    "p95": 83.5,
+    "p99": 200,
+    "worst": 300,
+    "over33": 180,
+    "over50": 138,
+    "triangles": 715399
+   }
+  },
+  {
+   "run": 2,
+   "build": "A",
+   "case": "forest",
+   "file": "2_A_forest.csv",
+   "audio": "running",
+   "ready": 31.164,
+   "start": [
+    15.0,
+    1,
+    1290
+   ],
+   "end": {
+    "simSeconds": 11.583333333333316,
+    "peakKmh": 149.58756715443783,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12015.399999999994,
+    "frames": 106,
+    "fps": 8.82201175158547,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 1618.7,
+    "x": 0.57,
+    "kmh": 133,
+    "gear": 2,
+    "road": 0,
+    "dir": 1,
+    "deg": -2,
+    "hour": 15,
+    "wet": 1,
+    "nitro": 1,
+    "draws": 248,
+    "tris": 885513
+   },
+   "stats": {
+    "frames": 106,
+    "fps": 8.82,
+    "p50": 116.6,
+    "p95": 133.5,
+    "p99": 183.3,
+    "worst": 316.5,
+    "over33": 104,
+    "over50": 103,
+    "triangles": 977689
+   }
+  },
+  {
+   "run": 2,
+   "build": "A",
+   "case": "tunnel",
+   "file": "2_A_tunnel.csv",
+   "audio": "running",
+   "ready": 31.164,
+   "start": [
+    18.0,
+    0,
+    5250
+   ],
+   "end": {
+    "simSeconds": 12.049999999999956,
+    "peakKmh": 242.4448920527594,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12032.099999999999,
+    "frames": 181,
+    "fps": 15.043093059399443,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 5806.9,
+    "x": 0.16,
+    "kmh": 242,
+    "gear": 6,
+    "road": 0,
+    "dir": 1,
+    "deg": 1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 258,
+    "tris": 792528
+   },
+   "stats": {
+    "frames": 181,
+    "fps": 15.04,
+    "p50": 66.7,
+    "p95": 100,
+    "p99": 116.6,
+    "worst": 116.6,
+    "over33": 171,
+    "over50": 126,
+    "triangles": 504272
+   }
+  },
+  {
+   "run": 3,
+   "build": "A",
+   "case": "coast",
+   "file": "part2/1_A_coast.csv",
+   "audio": "running",
+   "ready": 32.176,
+   "start": [
+    18.0,
+    0,
+    30
+   ],
+   "end": {
+    "simSeconds": 11.649999999999979,
+    "peakKmh": 213.86673435233658,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12048.800000000003,
+    "frames": 185,
+    "fps": 15.354226147002187,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 486.2,
+    "x": 0.01,
+    "kmh": 214,
+    "gear": 4,
+    "road": 0,
+    "dir": 1,
+    "deg": -1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 238,
+    "tris": 429260
+   },
+   "stats": {
+    "frames": 185,
+    "fps": 15.35,
+    "p50": 66.6,
+    "p95": 83.2,
+    "p99": 166.7,
+    "worst": 466.6,
+    "over33": 182,
+    "over50": 138,
+    "triangles": 721800
+   }
+  },
+  {
+   "run": 3,
+   "build": "A",
+   "case": "forest",
+   "file": "part2/1_A_forest.csv",
+   "audio": "running",
+   "ready": 32.176,
+   "start": [
+    15.0,
+    1,
+    1290
+   ],
+   "end": {
+    "simSeconds": 11.483333333333322,
+    "peakKmh": 149.57656400054987,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12082.199999999997,
+    "frames": 106,
+    "fps": 8.773236662197284,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 1615.1,
+    "x": 0.52,
+    "kmh": 131,
+    "gear": 2,
+    "road": 0,
+    "dir": 1,
+    "deg": -1,
+    "hour": 15,
+    "wet": 1,
+    "nitro": 1,
+    "draws": 251,
+    "tris": 924802
+   },
+   "stats": {
+    "frames": 106,
+    "fps": 8.77,
+    "p50": 116.55,
+    "p95": 150,
+    "p99": 183.1,
+    "worst": 350,
+    "over33": 104,
+    "over50": 104,
+    "triangles": 978200
+   }
+  },
+  {
+   "run": 3,
+   "build": "A",
+   "case": "tunnel",
+   "file": "part2/1_A_tunnel.csv",
+   "audio": "running",
+   "ready": 32.176,
+   "start": [
+    18.0,
+    0,
+    5250
+   ],
+   "end": {
+    "simSeconds": 11.97499999999996,
+    "peakKmh": 241.95790866151293,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12098.699999999997,
+    "frames": 134,
+    "fps": 11.075570102573007,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 5801.9,
+    "x": 0.18,
+    "kmh": 242,
+    "gear": 6,
+    "road": 0,
+    "dir": 1,
+    "deg": 1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 258,
+    "tris": 795610
+   },
+   "stats": {
+    "frames": 134,
+    "fps": 11.08,
+    "p50": 83.45,
+    "p95": 116.9,
+    "p99": 149.7,
+    "worst": 199.6,
+    "over33": 133,
+    "over50": 133,
+    "triangles": 506434
+   }
+  },
+  {
+   "run": 4,
+   "build": "B",
+   "case": "coast",
+   "file": "part2/2_B_coast.csv",
+   "audio": "running",
+   "ready": 41.829,
+   "start": [
+    18.0,
+    0,
+    30
+   ],
+   "end": {
+    "simSeconds": 11.99999999999996,
+    "peakKmh": 219.03173189445857,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12015.699999999997,
+    "frames": 188,
+    "fps": 15.64619622660353,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 507.3,
+    "x": 0.19,
+    "kmh": 219,
+    "gear": 4,
+    "road": 0,
+    "dir": 1,
+    "deg": -1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 226,
+    "tris": 430814
+   },
+   "stats": {
+    "frames": 188,
+    "fps": 15.65,
+    "p50": 66.6,
+    "p95": 99.7,
+    "p99": 116.6,
+    "worst": 133,
+    "over33": 181,
+    "over50": 131,
+    "triangles": 695866
+   }
+  },
+  {
+   "run": 4,
+   "build": "B",
+   "case": "forest",
+   "file": "part2/2_B_forest.csv",
+   "audio": "running",
+   "ready": 41.829,
+   "start": [
+    15.0,
+    1,
+    1290
+   ],
+   "end": {
+    "simSeconds": 11.933333333333296,
+    "peakKmh": 149.58470479077732,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12032.199999999997,
+    "frames": 176,
+    "fps": 14.6274164325726,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 1632.3,
+    "x": 0.84,
+    "kmh": 139,
+    "gear": 3,
+    "road": 0,
+    "dir": 1,
+    "deg": -2,
+    "hour": 15,
+    "wet": 1,
+    "nitro": 1,
+    "draws": 226,
+    "tris": 913532
+   },
+   "stats": {
+    "frames": 176,
+    "fps": 14.63,
+    "p50": 66.7,
+    "p95": 99.8,
+    "p99": 100.5,
+    "worst": 216.6,
+    "over33": 174,
+    "over50": 133,
+    "triangles": 987042
+   }
+  },
+  {
+   "run": 4,
+   "build": "B",
+   "case": "tunnel",
+   "file": "part2/2_B_tunnel.csv",
+   "audio": "running",
+   "ready": 41.829,
+   "start": [
+    18.0,
+    0,
+    5250
+   ],
+   "end": {
+    "simSeconds": 12.049999999999956,
+    "peakKmh": 242.7255286428112,
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "quality": 3,
+    "resolution": [
+     1920,
+     1080
+    ],
+    "hits": 0,
+    "ms": 12065.900000000009,
+    "frames": 168,
+    "fps": 13.923536578290875,
+    "state": "drive",
+    "mode": "free",
+    "view": 0,
+    "s": 5807.1,
+    "x": 0.17,
+    "kmh": 243,
+    "gear": 6,
+    "road": 0,
+    "dir": 1,
+    "deg": 1,
+    "hour": 18,
+    "wet": 0,
+    "nitro": 1,
+    "draws": 254,
+    "tris": 765980
+   },
+   "stats": {
+    "frames": 168,
+    "fps": 13.92,
+    "p50": 66.8,
+    "p95": 100.1,
+    "p99": 133.4,
+    "worst": 133.4,
+    "over33": 168,
+    "over50": 148,
+    "triangles": 510550
+   }
+  }
+ ],
+ "sequence": "BAAB",
+ "size": [
+  1920,
+  1080
+ ],
+ "q": 3,
+ "seconds": 12,
+ "warm_up": 2.5,
+ "browser": "159.0.8154.113",
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "sessions": [
+  "BA",
+  "AB"
+ ]
+}

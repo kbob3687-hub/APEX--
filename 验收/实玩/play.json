@@ -1,0 +1,22 @@
+{
+  "browser": "159.0.8154.113",
+  "ready_seconds": 27.886,
+  "sha256": "22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db",
+  "debug": false,
+  "menu": "566f99ac92a037f23ec69593e15027caf77457a932d65c6cbd8f8513662c914d",
+  "volume_controls": [
+    "volume",
+    "engine",
+    "tyres",
+    "fx",
+    "ambient",
+    "rain"
+  ],
+  "settings": "c3dde4f7427157ef851168dbad376767a9b304988159106c23e73fb9275fd2b7",
+  "coast": "6dd60855b6f37c583fe285acdc86b446afcd0547ba7219f3b126c0748514e41c",
+  "photo": "aa751e56f56b8c192c36e643b4ee6d16721788cbcd7fafcde73faed43e584c2d",
+  "forest": "805a6f68d8c0fbfd0305807145aac713af37b0cefefcb5b3ea9e36f5b811e182",
+  "night": "2fb22d5899fe98e123a9a48c9def9a97ffbc3d28c5f11d578c071938e603d860",
+  "errors": [],
+  "requests": []
+}
