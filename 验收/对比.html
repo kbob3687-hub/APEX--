@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX IV　实机影像对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f1f1ed;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#b2bcc3;--ac:#ff9663}
+main{width:min(96vw,1520px);margin:auto;padding:16px 0 24px}header,.row,nav,.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{margin:0 0 14px;gap:20px}b{letter-spacing:.16em;font:italic 900 24px Arial;letter-spacing:3px}b span,.accent,a{color:var(--ac)}.s{font-size:12px;color:var(--ink)}.push{margin-left:auto}button,select,a{font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}button,select{background:#1a1f23;color:inherit;border:1px solid #394046;border-radius:5px;padding:6px 11px}button:hover,select:hover,a:hover{color:#fff;border-color:var(--ac)}button[aria-pressed=true]{background:var(--ac);color:#191816;border-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #fff}
+#stage{position:relative;aspect-ratio:16/9;width:min(100%,calc(122vh - 100px));max-height:100%;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;background:#070a0c;cursor:ew-resize;--cut:50%}
+#stage img{inset:0;position:absolute;width:100%;height:100%;display:block;pointer-events:none}#a{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#stage mark{position:absolute;text-transform:uppercase;top:12px;padding:5px 10px;border-radius:3px;font-size:12px;color:#fff;letter-spacing:.08em;background:#050809c9;white-space:nowrap}#left{left:12px}#right{right:12px}#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid #fff;box-shadow:0 0 5px #0007}
+#divider:before{content:"‹  ›";white-space:pre;background:#16191be6;position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);border:1px solid white;color:white;font:22px/36px sans-serif;text-align:center;width:36px;border-radius:50%}
+#stage:focus-visible{outline:2px solid var(--ac)}.dash{background:#070a0c;border:1px solid #2d3234}nav{margin:10px 0}.links a,.links span{padding:3px 4px}h1{font-size:18px;font-weight:600;margin:0 8px 0 0}p{margin:4px 0;color:var(--ink)}#tray{display:flex;gap:10px;padding:10px 0;overflow:auto;scrollbar-color:#69747a #202427}
+#tray button{text-align:left;padding:0 0 4px;overflow:hidden;flex:0 0 128px;line-height:1.75;font-size:13px}#tray button img{display:block;width:100%;margin-bottom:4px;aspect-ratio:16/9}#tray span{padding-left:8px}footer{font-size:12px;color:var(--ink);margin:12px 0;line-height:1.9}#count{font-variant-numeric:tabular-nums}#status{color:var(--ac)}[hidden]{display:none!important}@media(max-width:760px){main{padding:10px 0}header{gap:8px}.push{margin-left:0}button,select{font-size:13px;padding:6px 8px}#stage mark{font-size:10px;padding:2px 5px;top:5px}#left{left:5px}#right{right:5px}.links{width:100%}.sub{display:none}#tray button{flex-basis:100px}}
+</style></head>
+<body><main>
+<header><b>APEX <span>IV</span></b><span class="sub s">影像对照　/　26 组实机画面</span>
+<select id="set" class="push" aria-label="切换对照组"><option value="720">均衡　1280 × 720</option><option value="1080">极致写实 · 高清素材　1920 × 1080</option><option value="lab">Blender · 刹车盘　1120 × 630</option></select>
+<a href="帧率.html">帧时间曲线 ↗</a>
+</header>
+<div class="dash"><div id="stage" tabindex="0" role="slider" aria-label="分隔线位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<img id="b" alt="对照右图"><img id="a" alt="对照左图"><mark id="left"></mark><mark id="right"></mark><div id="divider"></div></div></div>
+<nav><button id="prev" aria-label="前一张">←</button><span id="count" class="s"></span><button id="next" aria-label="后一张">→</button>
+<button id="older">仅左图</button><button id="split">滑动对比</button><button id="newer">仅右图</button>
+<div class="links push"><span class="s" id="status"></span><a id="rawA" target="_blank" rel="noopener">左图原片 ↗</a><a id="rawB" target="_blank" rel="noopener">右图原片 ↗</a></div></nav>
+<div class="row"><h1 id="name"></h1><span id="climate" class="s"></span></div><p id="note"></p>
+<div id="tray" aria-label="镜头列表"></div>
+<footer>在画面上左右拖动。按住空格查看左图，松开恢复原位置。方向键切换镜头，分隔线获得焦点后方向键可微调。<br><span id="method"></span></footer></main>
+<script>
+const $=s=>document.getElementById(s),stage=$('stage')
+const shots=[
+['lamp','顶灯与车窗','18:00　隧道内','看拱顶明暗、墙脚和车窗的灯带。固定照明来自 Cycles，车辆反光按车位计算。'],
+['brake','碳陶制动盘','15:00　白帆桥前','观察辐条之间的沉孔、碟面磨痕、卡钳紧固件以及左边胎侧字样。'],
+['hardware','镀锌钢梁','15:24　护栏特写','看搭接缝、螺栓周围的遮蔽和波形转折。检验镜头临时将车辆移到道路外，普通驾驶无法停在这个点。'],
+['cut','海崖切面','17:36　海岸公路','观察近侧岩壁的层理与裂隙、护栏接缝和车身反光。'],
+['woods','松涛林道','16:00　晴','重点看斑驳树荫下的沥青和左右护栏。两版沿用了同一片林地。'],
+['road','沥青骨料','17:45　晴','在画面下半部观察颗粒受光、车辙和裂纹。过远的细节会随纹理过滤逐渐消失。'],
+['rain','雨中海岸','17:00　大雨','看积水间露出的路面与颗粒高光。降雨粒子可能落在不同像素。'],
+['rim','轮圈与胎壁','17:48　侧逆光','检查胎侧浮雕、碟盘边缘、金属与橡胶的高光分离。'],
+['beam','路肩掠视','16:30　海风','低角度观察连续波形梁、接缝与立柱。'],
+['mist','林道骤雨','14:30　大雨','观察湿路反光、近处植被和雾中反差。'],
+['rock','海崖近景','15:00　晴','沿崖壁凹陷观察不同尺度的法线转折。'],
+['quarry','石坡与碎石','16:00　晴','看主崖壁与较小岩块的交界及遮蔽。'],
+['cape','落日岬','18:00　黄昏','对照驾驶视角中的海面、路肩与护栏。'],
+['bay','隧道低机位','12:00　关灯','看远处拱顶到墙面、路面的光照衰减。'],
+['arc','漆面反光','18:00　隧道侧后方','留意侧窗、车顶和后翼子板上的反光方向。'],
+['nosun','车灯关闭','22:00　隧道','与下一镜头相同位置，车灯关闭，保留隧道灯。'],
+['headlamp','车灯开启','22:00　隧道','与上一镜头比较车灯照亮的沥青和墙边。'],
+['exit','出洞','18:00　夕阳','观察固定照明和洞口天光的过渡。']]
+const lab=[['BLENDER_EEVEE_NEXT','EEVEE','32 采样','左侧高模，右侧使用投射贴图的低模。查看孔缘倒角和螺栓的近似效果。'],['CYCLES','Cycles','CPU · 36 采样','同一套模型与机位。孔洞的几何轮廓在斜视角下仍有差别。']]
+let list,idx,cut=50,before=null,token=0;
+function position(v){cut=Math.max(0,Math.min(v,100));stage.style.setProperty('--cut',cut+'%');stage.setAttribute('aria-valuenow',Math.round(cut));$('divider').hidden=cut===100||cut===0;$('left').hidden=cut<16;$('right').hidden=cut>84;['older','split','newer'].forEach((id,k)=>$(id).setAttribute('aria-pressed',String([cut===100,cut>0&&cut<100,cut===0][k])))}
+function urls(id){return $('set').value==='lab'?['master','low-warm'].map(x=>'Blender/'+id+'_'+x+'.png'):['v3','v4'].map(v=>$('set').value+'/'+v+'/'+id+'.png')}
+function show(n){
+ idx=(n+list.length)%list.length;let [key,name,climate,note]=list[idx], [a,b]=urls(key), stamp=++token
+ $('name').textContent=name;$('climate').textContent=climate;$('note').textContent=note;$('count').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')
+ $('rawA').href=a;$('rawB').href=b;$('status').textContent='载入中'
+ stage.style.visibility='hidden';$('a').src=a;$('b').src=b
+ Promise.all([$('a').decode(),$('b').decode()]).then(()=>{if(stamp===token){stage.style.visibility='visible';$('status').textContent=''}}).catch(()=>{if(stamp===token)$('status').textContent='图片缺失，请完整解压'})
+ const items=[...$('tray').children];items.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)))
+ let el=items[idx];$('tray').scrollLeft=el.offsetLeft-$('tray').offsetLeft-($('tray').clientWidth-el.clientWidth)/2
+ location.replace('#'+$('set').value+'/'+key)
+}
+function setup(id){
+ let group=$('set').value,blender=group==='lab';list=blender?lab:group==='1080'?shots.slice(0,8):shots
+ $('tray').replaceChildren();list.forEach(([key,name],i)=>{let btn=document.createElement('button'),img=new Image(),s=document.createElement('span');img.src=urls(key)[1];img.alt='';img.loading='lazy';s.textContent=name;btn.append(img,s);btn.onclick=()=>show(i);$('tray').append(btn)})
+ $('left').textContent=blender?'高模':'APEX III';$('right').textContent=blender?'烘焙低模':'APEX IV'
+ $('method').textContent=blender?'Blender 4.3.2 离线验证图，单独展示刹车盘。':'同分辨率、时间、天气和相机参数。隐藏仪表及网页叠加层。测试固定每帧步长，实际帧率另行计时。'
+ show(Math.max(0,list.findIndex(s=>s[0]===id)))
+}
+const move=e=>{let r=stage.getBoundingClientRect();position((e.clientX-r.x)*100/r.width)}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);move(e)}
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))move(e)}
+$('older').onclick=()=>position(100);$('newer').onclick=()=>position(0);$('split').onclick=()=>position(50)
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1)
+$('set').onchange=()=>setup(list[idx][0])
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();let step=e.key==='ArrowRight'?1:-1;e.target===stage?position(cut+step*2):show(idx+step)}if(e.code==='Space'&&!e.repeat){e.preventDefault();before=cut;position(100)}}
+onkeyup=e=>{if(e.code==='Space'&&before!==null){e.preventDefault();position(before);before=null}}
+onblur=()=>{if(before!==null){position(before);before=null}}
+let [g,k]=location.hash.slice(1).split('/');if(['720','1080','lab'].includes(g))$('set').value=g
+position(50);setup(k)
+</script></body></html>

@@ -1,0 +1,5606 @@
+{
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.8154.113",
+  "q": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "build": "APEX.html",
+  "sha256": "22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db",
+  "shots": {
+    "brake": {
+      "pose": [
+        104,
+        15,
+        0,
+        0,
+        4,
+        1.62,
+        0.674,
+        0.24,
+        2.24,
+        50
+      ],
+      "args": [
+        0,
+        104,
+        4,
+        1.62,
+        1,
+        0.674,
+        0.24,
+        2.24,
+        50
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 104,
+        "x": 1.62,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 122,
+        "tris": 311184
+      },
+      "sha256": "cb4ca3f12002b836aa78f5aaa27dc16272845d8e369adeb373fc388024230826",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 388,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 368,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 10,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 78,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 212,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 274,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 240,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 320,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 320,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "hardware": {
+      "pose": [
+        100.02,
+        15.4,
+        0,
+        0,
+        4,
+        7.94,
+        -1.57,
+        0.596,
+        2.62,
+        38
+      ],
+      "args": [
+        0,
+        100.02,
+        4,
+        7.94,
+        1,
+        -1.57,
+        0.596,
+        2.62,
+        38
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 100,
+        "x": 7.94,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15.4,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 101,
+        "tris": 288998
+      },
+      "sha256": "4cde7974f96717a9dea2e834da23d0e7ddb25f58a65ed3bccffd0fe43c5e665b",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 516,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 494,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 11,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 205,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 366,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 505,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 453,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 604,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 604,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "cut": {
+      "pose": [
+        126.5,
+        17.6,
+        0,
+        0,
+        0,
+        4.82
+      ],
+      "args": [
+        0,
+        126.5,
+        0,
+        4.82,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 126.5,
+        "x": 4.82,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.6,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 142,
+        "tris": 336661
+      },
+      "sha256": "6a9539a39b616e1be36efa3449c4b1e467f5e806e50172152edfa25dd3d59f05",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 817,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 793,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 12,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 275,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 504,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 712,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 642,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 856,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 856,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "road": {
+      "pose": [
+        56,
+        17.75,
+        0,
+        0,
+        3,
+        1.2
+      ],
+      "args": [
+        0,
+        56,
+        3,
+        1.2,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 56,
+        "x": 1.2,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.75,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 94,
+        "tris": 304702
+      },
+      "sha256": "9308192d69efe15484dba279e5ed85eb76321f77ff47d9c09b11e5fa4105cf30",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 1116,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1092,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 12,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 346,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 646,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 925,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 687,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 916,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 916,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "woods": {
+      "pose": [
+        1360,
+        16,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        1360,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 1360,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 142,
+        "tris": 366351
+      },
+      "sha256": "aab665bddf78a23b4f009c7e69401c08928781fac9517932589951ef31a7e8aa",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 1449,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1365,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 13,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 409,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 784,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1070,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 855,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1140,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1140,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "lamp": {
+      "pose": [
+        5458,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        5458,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 5458,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 127,
+        "tris": 282297
+      },
+      "sha256": "a981c7258fafedddfa5a88889594b8bef19d76ad28d1e35eb9fba312f2a8a2cd",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 1807,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1591,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 75,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 420,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 806,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1092,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1056,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1408,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1408,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "bay": {
+      "pose": [
+        5472,
+        12,
+        0,
+        2,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 12,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 85,
+        "tris": 248054
+      },
+      "sha256": "00da476bda65baf01d3b28604e6e065ba4129b0870fa0261e515c2008c94d322",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 2112,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1774,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 136,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 420,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 806,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1092,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1071,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1428,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1428,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "exit": {
+      "pose": [
+        5716,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        5716,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 5716,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 133,
+        "tris": 292856
+      },
+      "sha256": "eb54967fe55993aa2e381440646306e7320269b561885e89b21b125fad1ed16a",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 2379,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2024,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 203,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 420,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 868,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1154,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1239,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1652,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1652,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "rim": {
+      "pose": [
+        192,
+        17.8,
+        0,
+        0,
+        4,
+        1.46,
+        1.011,
+        0.47,
+        3.22,
+        44
+      ],
+      "args": [
+        0,
+        192,
+        4,
+        1.46,
+        1,
+        1.011,
+        0.47,
+        3.22,
+        44
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 192,
+        "x": 1.46,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.8,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 122,
+        "tris": 306278
+      },
+      "sha256": "079a6d78c009bf9f613db647edc2bb8cacac5d8cbc0dd271452d5fa1e14b74d8",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 2620,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2263,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 204,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 476,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 992,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1340,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1407,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1876,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1876,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "quarry": {
+      "pose": [
+        97,
+        16,
+        0,
+        0,
+        4,
+        3.87,
+        -1.52,
+        2.65,
+        5.5,
+        46
+      ],
+      "args": [
+        0,
+        97,
+        4,
+        3.87,
+        1,
+        -1.52,
+        2.65,
+        5.5,
+        46
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 97,
+        "x": 3.87,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 108,
+        "tris": 262534
+      },
+      "sha256": "0f1afc89dce50e12afc67bcc4c8e10845b126ce02ace016c10a487aeeaaf034a",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 2716,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2357,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 205,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 539,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1130,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1485,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1596,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2128,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2128,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "rock": {
+      "pose": [
+        112,
+        15,
+        0,
+        0,
+        4,
+        4.41,
+        -1.24,
+        0.96,
+        4.45,
+        47
+      ],
+      "args": [
+        0,
+        112,
+        4,
+        4.41,
+        1,
+        -1.24,
+        0.96,
+        4.45,
+        47
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 112,
+        "x": 4.41,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 120,
+        "tris": 288245
+      },
+      "sha256": "5342d3694bd348ee609c0a3837d7febee548db93326550cf7e95779109360364",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 2852,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2491,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 206,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 606,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1276,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1631,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1797,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2396,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2396,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "arc": {
+      "pose": [
+        5477,
+        18,
+        0,
+        0,
+        4,
+        1.3,
+        -0.825,
+        0.91,
+        5.59,
+        39
+      ],
+      "args": [
+        0,
+        5477,
+        4,
+        1.3,
+        1,
+        -0.825,
+        0.91,
+        5.59,
+        39
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 5477,
+        "x": 1.3,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 139,
+        "tris": 293879
+      },
+      "sha256": "f4b4085e3ae4c55ef90e850ad07f84d8de4bde2685dcf1f5882fca33a9cf11b2",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 3178,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2695,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 268,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 617,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1298,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1653,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1998,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "headlamp": {
+      "pose": [
+        5472,
+        22,
+        0,
+        1,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 22,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 86,
+        "tris": 248054
+      },
+      "sha256": "e5072aedd493bacb69539630fe5f50bcece6d0379863a37216b89f9772d73004",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 3458,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2863,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 324,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 617,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1298,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1653,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1998,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "nosun": {
+      "pose": [
+        5472,
+        22,
+        0,
+        2,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 22,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 86,
+        "tris": 248054
+      },
+      "sha256": "0e3f3873b6d9a51581bff92f9a8c9e6e99a57d52be840abfef7d118f3bd2cbdf",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 3738,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 3031,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 380,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 617,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1298,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1653,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 1998,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2664,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "cape": {
+      "pose": [
+        55,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        55,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 55,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 136,
+        "tris": 329293
+      },
+      "sha256": "076c906c3ba3058a813a90ce56203049f5e546a75f57d413ada3e6a7437b5dc4",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 3976,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 3266,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 382,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 673,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1422,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1839,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2166,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "beam": {
+      "pose": [
+        87,
+        16.5,
+        0,
+        0,
+        3,
+        4.92
+      ],
+      "args": [
+        0,
+        87,
+        3,
+        4.92,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 87,
+        "x": 4.92,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16.5,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 95,
+        "tris": 282490
+      },
+      "sha256": "be2c1e30ebbc74ffcc1a7ae96e6d0e385d00761718b08d6743eea9432755272a",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 4200,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 3490,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 382,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 729,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1534,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2007,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2166,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "rain": {
+      "pose": [
+        132,
+        17,
+        1,
+        0,
+        3,
+        1.45
+      ],
+      "args": [
+        0,
+        132,
+        3,
+        1.45,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 132,
+        "x": 1.45,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17,
+        "wet": 1,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 102,
+        "tris": 311700
+      },
+      "sha256": "00f464ad37f7b4a9b557439e6b88bd5c18081ab536f0ff97cc08cb95ecb91ea2",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 4508,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 3868,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 382,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 792,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1688,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2238,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2166,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2888,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    },
+    "mist": {
+      "pose": [
+        1450,
+        14.5,
+        1,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        1450,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 1450,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 14.5,
+        "wet": 1,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 140,
+        "tris": 369251
+      },
+      "sha256": "11b3af90a1ea40429d559aa1d22cb4e6d24587582d91475218468cebf6f1cda2",
+      "audit": [
+        {
+          "key": "aggregate",
+          "base": {
+            "name": "aggregate-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "aggregate-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 4795,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "rail",
+          "base": {
+            "name": "rail-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rail-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1536,
+            "height": 288,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 4202,
+          "normalScale": [
+            0.94,
+            0.94
+          ],
+          "metalness": 0.62,
+          "roughness": 1.03
+        },
+        {
+          "key": "gallery",
+          "base": null,
+          "packed": null,
+          "light": {
+            "name": "gallery-light",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 224,
+            "channel": 1
+          },
+          "programs": 2,
+          "draws": 383,
+          "normalScale": [
+            1,
+            1
+          ],
+          "metalness": null,
+          "roughness": null
+        },
+        {
+          "key": "stone0",
+          "base": {
+            "name": "stone0-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone0-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 798,
+          "normalScale": [
+            0.64,
+            0.64
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone1",
+          "base": {
+            "name": "stone1-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone1-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 1852,
+          "normalScale": [
+            0.75,
+            0.75
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "stone2",
+          "base": {
+            "name": "stone2-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "packed": {
+            "name": "stone2-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 1024,
+            "height": 1024,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 2,
+          "draws": 2256,
+          "normalScale": [
+            0.79,
+            0.79
+          ],
+          "metalness": 0,
+          "roughness": 1
+        },
+        {
+          "key": "caliper",
+          "base": {
+            "name": "caliper-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "packed": {
+            "name": "caliper-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 320,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 2334,
+          "normalScale": [
+            0.91,
+            0.91
+          ],
+          "metalness": 0.23,
+          "roughness": 1
+        },
+        {
+          "key": "rotor",
+          "base": {
+            "name": "rotor-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "packed": {
+            "name": "rotor-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 512,
+            "height": 512,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 3112,
+          "normalScale": [
+            0.92,
+            0.92
+          ],
+          "metalness": 0.59,
+          "roughness": 1
+        },
+        {
+          "key": "sidewall",
+          "base": {
+            "name": "sidewall-base",
+            "space": "srgb",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "packed": {
+            "name": "sidewall-nra",
+            "space": "data",
+            "flipY": true,
+            "premultiply": false,
+            "width": 2048,
+            "height": 256,
+            "channel": 0
+          },
+          "light": null,
+          "programs": 1,
+          "draws": 3112,
+          "normalScale": [
+            0.93,
+            0.93
+          ],
+          "metalness": 0,
+          "roughness": 1
+        }
+      ]
+    }
+  },
+  "errors": []
+}

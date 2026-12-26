@@ -1,0 +1,506 @@
+{
+ "brake": {
+  "control_delta": 0,
+  "caliper": {
+   "base": {
+    "changed": 6621,
+    "delta3": 6621,
+    "maximum": 101,
+    "absolute": 493758
+   },
+   "normal": {
+    "changed": 3608,
+    "delta3": 1801,
+    "maximum": 67,
+    "absolute": 15678
+   },
+   "roughness": {
+    "changed": 3164,
+    "delta3": 276,
+    "maximum": 11,
+    "absolute": 4309
+   },
+   "ao": {
+    "changed": 213,
+    "delta3": 191,
+    "maximum": 21,
+    "absolute": 1877
+   }
+  },
+  "rotor": {
+   "base": {
+    "changed": 81950,
+    "delta3": 68072,
+    "maximum": 71,
+    "absolute": 787614
+   },
+   "normal": {
+    "changed": 37752,
+    "delta3": 12204,
+    "maximum": 157,
+    "absolute": 147918
+   },
+   "roughness": {
+    "changed": 21631,
+    "delta3": 1325,
+    "maximum": 62,
+    "absolute": 27150
+   },
+   "ao": {
+    "changed": 26811,
+    "delta3": 9901,
+    "maximum": 35,
+    "absolute": 110502
+   }
+  },
+  "sidewall": {
+   "base": {
+    "changed": 149602,
+    "delta3": 132652,
+    "maximum": 19,
+    "absolute": 828732
+   },
+   "normal": {
+    "changed": 111641,
+    "delta3": 45509,
+    "maximum": 102,
+    "absolute": 433274
+   },
+   "roughness": {
+    "changed": 80762,
+    "delta3": 13253,
+    "maximum": 58,
+    "absolute": 154493
+   },
+   "ao": {
+    "changed": 40897,
+    "delta3": 8074,
+    "maximum": 13,
+    "absolute": 70943
+   }
+  }
+ },
+ "hardware": {
+  "control_delta": 0,
+  "rail": {
+   "base": {
+    "changed": 780919,
+    "delta3": 586188,
+    "maximum": 19,
+    "absolute": 3611162
+   },
+   "normal": {
+    "changed": 651441,
+    "delta3": 145404,
+    "maximum": 174,
+    "absolute": 1795243
+   },
+   "roughness": {
+    "changed": 462203,
+    "delta3": 87094,
+    "maximum": 45,
+    "absolute": 878372
+   },
+   "ao": {
+    "changed": 476772,
+    "delta3": 356827,
+    "maximum": 60,
+    "absolute": 4542836
+   }
+  }
+ },
+ "cut": {
+  "control_delta": 0,
+  "stone1": {
+   "base": {
+    "changed": 1513,
+    "delta3": 1502,
+    "maximum": 43,
+    "absolute": 21685
+   },
+   "normal": {
+    "changed": 1482,
+    "delta3": 1216,
+    "maximum": 70,
+    "absolute": 17278
+   },
+   "roughness": {
+    "changed": 1000,
+    "delta3": 250,
+    "maximum": 9,
+    "absolute": 1968
+   },
+   "ao": {
+    "changed": 1312,
+    "delta3": 373,
+    "maximum": 10,
+    "absolute": 2698
+   }
+  },
+  "stone2": {
+   "base": {
+    "changed": 156728,
+    "delta3": 156613,
+    "maximum": 67,
+    "absolute": 2637209
+   },
+   "normal": {
+    "changed": 155033,
+    "delta3": 131912,
+    "maximum": 89,
+    "absolute": 1905210
+   },
+   "roughness": {
+    "changed": 132955,
+    "delta3": 58961,
+    "maximum": 25,
+    "absolute": 413118
+   },
+   "ao": {
+    "changed": 141317,
+    "delta3": 70398,
+    "maximum": 26,
+    "absolute": 495463
+   }
+  },
+  "stone0": {
+   "base": {
+    "changed": 384,
+    "delta3": 384,
+    "maximum": 52,
+    "absolute": 11263
+   },
+   "normal": {
+    "changed": 362,
+    "delta3": 239,
+    "maximum": 12,
+    "absolute": 1375
+   },
+   "roughness": {
+    "changed": 370,
+    "delta3": 172,
+    "maximum": 17,
+    "absolute": 1380
+   },
+   "ao": {
+    "changed": 301,
+    "delta3": 84,
+    "maximum": 6,
+    "absolute": 622
+   }
+  }
+ },
+ "road": {
+  "control_delta": 0,
+  "aggregate": {
+   "base": {
+    "changed": 430623,
+    "delta3": 315591,
+    "maximum": 54,
+    "absolute": 2691979
+   },
+   "normal": {
+    "changed": 413098,
+    "delta3": 280715,
+    "maximum": 155,
+    "absolute": 3788941
+   },
+   "roughness": {
+    "changed": 360865,
+    "delta3": 120331,
+    "maximum": 66,
+    "absolute": 1338969
+   },
+   "ao": {
+    "changed": 281613,
+    "delta3": 10128,
+    "maximum": 9,
+    "absolute": 336157
+   }
+  }
+ },
+ "woods": {
+  "control_delta": 0,
+  "rail": {
+   "base": {
+    "changed": 36328,
+    "delta3": 22931,
+    "maximum": 16,
+    "absolute": 133752
+   },
+   "normal": {
+    "changed": 28156,
+    "delta3": 6609,
+    "maximum": 51,
+    "absolute": 65766
+   },
+   "roughness": {
+    "changed": 22562,
+    "delta3": 3663,
+    "maximum": 13,
+    "absolute": 36665
+   },
+   "ao": {
+    "changed": 24819,
+    "delta3": 16176,
+    "maximum": 33,
+    "absolute": 165113
+   }
+  },
+  "stone0": {
+   "base": {
+    "changed": 0,
+    "delta3": 0,
+    "maximum": 0,
+    "absolute": 0
+   },
+   "normal": {
+    "changed": 0,
+    "delta3": 0,
+    "maximum": 0,
+    "absolute": 0
+   },
+   "roughness": {
+    "changed": 0,
+    "delta3": 0,
+    "maximum": 0,
+    "absolute": 0
+   },
+   "ao": {
+    "changed": 0,
+    "delta3": 0,
+    "maximum": 0,
+    "absolute": 0
+   }
+  }
+ },
+ "lamp": {
+  "control_delta": 0,
+  "gallery": {
+   "lamp": {
+    "changed": 429331,
+    "delta3": 428863,
+    "maximum": 108,
+    "absolute": 19659106
+   }
+  },
+  "aggregate": {
+   "lamp": {
+    "changed": 372735,
+    "delta3": 372732,
+    "maximum": 122,
+    "absolute": 24195855
+   }
+  }
+ },
+ "bay": {
+  "control_delta": 0,
+  "gallery": {
+   "lamp": {
+    "changed": 428523,
+    "delta3": 428092,
+    "maximum": 113,
+    "absolute": 19253198
+   }
+  },
+  "aggregate": {
+   "lamp": {
+    "changed": 442679,
+    "delta3": 442679,
+    "maximum": 120,
+    "absolute": 30461199
+   }
+  }
+ },
+ "rim": {
+  "control_delta": 0,
+  "sidewall": {
+   "base": {
+    "changed": 54582,
+    "delta3": 46072,
+    "maximum": 19,
+    "absolute": 282498
+   },
+   "normal": {
+    "changed": 19145,
+    "delta3": 1314,
+    "maximum": 8,
+    "absolute": 24401
+   },
+   "roughness": {
+    "changed": 18700,
+    "delta3": 184,
+    "maximum": 5,
+    "absolute": 20084
+   },
+   "ao": {
+    "changed": 21940,
+    "delta3": 4826,
+    "maximum": 12,
+    "absolute": 39762
+   }
+  }
+ },
+ "quarry": {
+  "control_delta": 0,
+  "stone1": {
+   "base": {
+    "changed": 1260,
+    "delta3": 1260,
+    "maximum": 60,
+    "absolute": 25280
+   },
+   "normal": {
+    "changed": 1184,
+    "delta3": 588,
+    "maximum": 67,
+    "absolute": 4795
+   },
+   "roughness": {
+    "changed": 351,
+    "delta3": 0,
+    "maximum": 2,
+    "absolute": 352
+   },
+   "ao": {
+    "changed": 1064,
+    "delta3": 460,
+    "maximum": 13,
+    "absolute": 2896
+   }
+  },
+  "stone0": {
+   "base": {
+    "changed": 8017,
+    "delta3": 8016,
+    "maximum": 74,
+    "absolute": 359972
+   },
+   "normal": {
+    "changed": 7445,
+    "delta3": 3993,
+    "maximum": 54,
+    "absolute": 35687
+   },
+   "roughness": {
+    "changed": 7365,
+    "delta3": 3760,
+    "maximum": 62,
+    "absolute": 31605
+   },
+   "ao": {
+    "changed": 5749,
+    "delta3": 1859,
+    "maximum": 18,
+    "absolute": 16103
+   }
+  }
+ },
+ "rock": {
+  "control_delta": 0,
+  "stone1": {
+   "base": {
+    "changed": 4757,
+    "delta3": 4753,
+    "maximum": 64,
+    "absolute": 114987
+   },
+   "normal": {
+    "changed": 4481,
+    "delta3": 2353,
+    "maximum": 45,
+    "absolute": 19147
+   },
+   "roughness": {
+    "changed": 1382,
+    "delta3": 2,
+    "maximum": 3,
+    "absolute": 1400
+   },
+   "ao": {
+    "changed": 4123,
+    "delta3": 1482,
+    "maximum": 18,
+    "absolute": 11038
+   }
+  },
+  "stone2": {
+   "base": {
+    "changed": 153474,
+    "delta3": 153356,
+    "maximum": 66,
+    "absolute": 2892017
+   },
+   "normal": {
+    "changed": 148108,
+    "delta3": 94849,
+    "maximum": 107,
+    "absolute": 794135
+   },
+   "roughness": {
+    "changed": 93617,
+    "delta3": 11348,
+    "maximum": 27,
+    "absolute": 148764
+   },
+   "ao": {
+    "changed": 139434,
+    "delta3": 85981,
+    "maximum": 33,
+    "absolute": 645938
+   }
+  }
+ },
+ "beam": {
+  "control_delta": 0,
+  "rail": {
+   "base": {
+    "changed": 87033,
+    "delta3": 52050,
+    "maximum": 16,
+    "absolute": 291582
+   },
+   "normal": {
+    "changed": 75009,
+    "delta3": 31366,
+    "maximum": 103,
+    "absolute": 262760
+   },
+   "roughness": {
+    "changed": 55271,
+    "delta3": 18093,
+    "maximum": 45,
+    "absolute": 167877
+   },
+   "ao": {
+    "changed": 51724,
+    "delta3": 35973,
+    "maximum": 35,
+    "absolute": 431625
+   }
+  }
+ },
+ "rain": {
+  "control_delta": 0,
+  "aggregate": {
+   "normal": {
+    "changed": 212435,
+    "delta3": 14445,
+    "maximum": 27,
+    "absolute": 276717
+   },
+   "roughness": {
+    "changed": 91759,
+    "delta3": 846,
+    "maximum": 7,
+    "absolute": 96450
+   },
+   "ao": {
+    "changed": 215987,
+    "delta3": 1551,
+    "maximum": 6,
+    "absolute": 232303
+   }
+  }
+ }
+}

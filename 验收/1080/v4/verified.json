@@ -1,0 +1,380 @@
+[
+ {
+  "name": "aggregate_base.png",
+  "material": "aggregate",
+  "size": [
+   4096,
+   4096
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "mean": [
+   0.0833,
+   0.0208,
+   0.0833,
+   0.0
+  ]
+ },
+ {
+  "name": "aggregate_nra.png",
+  "material": "aggregate",
+  "size": [
+   4096,
+   4096
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "gallery.png",
+  "material": "aggregate",
+  "size": [
+   1024,
+   448
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "rail_base.png",
+  "material": "rail",
+  "size": [
+   3072,
+   576
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "mean": [
+   0.0208,
+   0.0208,
+   0.0417,
+   0.0
+  ]
+ },
+ {
+  "name": "rail_nra.png",
+  "material": "rail",
+  "size": [
+   3072,
+   576
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "gallery.png",
+  "material": "gallery",
+  "size": [
+   1024,
+   448
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "stone0_base.png",
+  "material": "stone0",
+  "size": [
+   1024,
+   1024
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "mean": [
+   0.0625,
+   0.1042,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "stone0_nra.png",
+  "material": "stone0",
+  "size": [
+   1024,
+   1024
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "stone1_base.png",
+  "material": "stone1",
+  "size": [
+   2048,
+   2048
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "mean": [
+   0.0625,
+   0.0833,
+   0.0417,
+   0.0
+  ]
+ },
+ {
+  "name": "stone1_nra.png",
+  "material": "stone1",
+  "size": [
+   2048,
+   2048
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "stone2_base.png",
+  "material": "stone2",
+  "size": [
+   2048,
+   2048
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "mean": [
+   0.0417,
+   0.0625,
+   0.0417,
+   0.0
+  ]
+ },
+ {
+  "name": "stone2_nra.png",
+  "material": "stone2",
+  "size": [
+   2048,
+   2048
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "caliper_base.png",
+  "material": "caliper",
+  "size": [
+   1024,
+   640
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "mean": [
+   0.3125,
+   0.0208,
+   0.0417,
+   0.0
+  ]
+ },
+ {
+  "name": "caliper_nra.png",
+  "material": "caliper",
+  "size": [
+   1024,
+   640
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "rotor_base.png",
+  "material": "rotor",
+  "size": [
+   1024,
+   1024
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "mean": [
+   0.0208,
+   0.0208,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "rotor_nra.png",
+  "material": "rotor",
+  "size": [
+   1024,
+   1024
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "sidewall_base.png",
+  "material": "sidewall",
+  "size": [
+   4096,
+   512
+  ],
+  "n": 48,
+  "peak": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "mean": [
+   0.0417,
+   0.0208,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "name": "sidewall_nra.png",
+  "material": "sidewall",
+  "size": [
+   4096,
+   512
+  ],
+  "n": 48,
+  "peak": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "mean": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

@@ -1,0 +1,710 @@
+{
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.8154.113",
+  "q": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "build": "APEX.html",
+  "sha256": "4221a8bc462c36b4d33a5df6d37ecf0958abcf00337badbc13bbbdf893635ed4",
+  "shots": {
+    "brake": {
+      "pose": [
+        104,
+        15,
+        0,
+        0,
+        4,
+        1.62,
+        0.674,
+        0.24,
+        2.24,
+        50
+      ],
+      "args": [
+        0,
+        104,
+        4,
+        1.62,
+        1,
+        0.674,
+        0.24,
+        2.24,
+        50
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 104,
+        "x": 1.62,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 125,
+        "tris": 267003
+      },
+      "sha256": "61a782c2ad95b3ac92af7a2e43e5a99d2f42bf5dae5f5aa20f3f60286b2f8644"
+    },
+    "hardware": {
+      "pose": [
+        100.02,
+        15.4,
+        0,
+        0,
+        4,
+        7.94,
+        -1.57,
+        0.596,
+        2.62,
+        38
+      ],
+      "args": [
+        0,
+        100.02,
+        4,
+        7.94,
+        1,
+        -1.57,
+        0.596,
+        2.62,
+        38
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 100,
+        "x": 7.94,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15.4,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 104,
+        "tris": 245667
+      },
+      "sha256": "58c8c2c8cdaf00a97cfcfab0cc818ce37d8d05d434202a04ec3e367c32c3cc7c"
+    },
+    "cut": {
+      "pose": [
+        126.5,
+        17.6,
+        0,
+        0,
+        0,
+        4.82
+      ],
+      "args": [
+        0,
+        126.5,
+        0,
+        4.82,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 126.5,
+        "x": 4.82,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.6,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 145,
+        "tris": 303473
+      },
+      "sha256": "e79785adb5a86fe0961365b35910dcf3802d8a3827b72d7dca20c9f4c1843d29"
+    },
+    "road": {
+      "pose": [
+        56,
+        17.75,
+        0,
+        0,
+        3,
+        1.2
+      ],
+      "args": [
+        0,
+        56,
+        3,
+        1.2,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 56,
+        "x": 1.2,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.75,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 93,
+        "tris": 254103
+      },
+      "sha256": "bdb75775a41c638df7c72b43da3509616670eb886c8bfc51bb042f767cd365bf"
+    },
+    "woods": {
+      "pose": [
+        1360,
+        16,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        1360,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 1360,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 145,
+        "tris": 350617
+      },
+      "sha256": "c3586dfcd5f0ca0a7b41da3aa5c1700ef10500849ee3e4d20e6346b4d0fc53d6"
+    },
+    "lamp": {
+      "pose": [
+        5458,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        5458,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 5458,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 130,
+        "tris": 267975
+      },
+      "sha256": "7cd810d00627ad56bfec00343cbe617881c8549bb7571caaab3557da626149b4"
+    },
+    "bay": {
+      "pose": [
+        5472,
+        12,
+        0,
+        2,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 12,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 84,
+        "tris": 229858
+      },
+      "sha256": "5cf13881c7e6494b9424282d78c946dc35321acf81b77aed8494250b2bc38d0b"
+    },
+    "exit": {
+      "pose": [
+        5716,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        5716,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 5716,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 136,
+        "tris": 279974
+      },
+      "sha256": "2ce00814277b24407e9678518b424fa68913e9d8fe16947c7ee1050d4656a809"
+    },
+    "rim": {
+      "pose": [
+        192,
+        17.8,
+        0,
+        0,
+        4,
+        1.46,
+        1.011,
+        0.47,
+        3.22,
+        44
+      ],
+      "args": [
+        0,
+        192,
+        4,
+        1.46,
+        1,
+        1.011,
+        0.47,
+        3.22,
+        44
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 192,
+        "x": 1.46,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17.8,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 125,
+        "tris": 258968
+      },
+      "sha256": "9cf1167d530170e1077278860825658f4c0081db77d24dc70101b668a4288f68"
+    },
+    "quarry": {
+      "pose": [
+        97,
+        16,
+        0,
+        0,
+        4,
+        3.87,
+        -1.52,
+        2.65,
+        5.5,
+        46
+      ],
+      "args": [
+        0,
+        97,
+        4,
+        3.87,
+        1,
+        -1.52,
+        2.65,
+        5.5,
+        46
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 97,
+        "x": 3.87,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 110,
+        "tris": 253854
+      },
+      "sha256": "ca211d5bf8f4dffd66ff08d540d7eae9c4674274014da80d4202e87649fac484"
+    },
+    "rock": {
+      "pose": [
+        112,
+        15,
+        0,
+        0,
+        4,
+        4.41,
+        -1.24,
+        0.96,
+        4.45,
+        47
+      ],
+      "args": [
+        0,
+        112,
+        4,
+        4.41,
+        1,
+        -1.24,
+        0.96,
+        4.45,
+        47
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 112,
+        "x": 4.41,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 15,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 123,
+        "tris": 264434
+      },
+      "sha256": "8c4219fba38d4a1e851f82e08ffa14957b4d5f07448ea68911810e39216ceb59"
+    },
+    "arc": {
+      "pose": [
+        5477,
+        18,
+        0,
+        0,
+        4,
+        1.3,
+        -0.825,
+        0.91,
+        5.59,
+        39
+      ],
+      "args": [
+        0,
+        5477,
+        4,
+        1.3,
+        1,
+        -0.825,
+        0.91,
+        5.59,
+        39
+      ],
+      "state": {
+        "state": "photo",
+        "mode": "free",
+        "view": 4,
+        "s": 5477,
+        "x": 1.3,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 142,
+        "tris": 279339
+      },
+      "sha256": "6f53e693ef199734836d64fd1ce6c888184c4ae784036ba1e92cd2bcde3331af"
+    },
+    "headlamp": {
+      "pose": [
+        5472,
+        22,
+        0,
+        1,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 22,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 85,
+        "tris": 229858
+      },
+      "sha256": "d76ca79ac6dea84f641d8fe04f13629372944b24286a62ae6698af37399aa6a0"
+    },
+    "nosun": {
+      "pose": [
+        5472,
+        22,
+        0,
+        2,
+        3,
+        1.35
+      ],
+      "args": [
+        0,
+        5472,
+        3,
+        1.35,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 5472,
+        "x": 1.35,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 22,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 85,
+        "tris": 229858
+      },
+      "sha256": "aca6b5922ebc1da26533afd2263498e2b39ee314c083d1fb462d3f518673682a"
+    },
+    "cape": {
+      "pose": [
+        55,
+        18,
+        0,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        55,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 55,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 18,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 139,
+        "tris": 297725
+      },
+      "sha256": "3d0681f99dfa21924d5c463ca8df68440dc7075d9668b0735f561530537639f4"
+    },
+    "beam": {
+      "pose": [
+        87,
+        16.5,
+        0,
+        0,
+        3,
+        4.92
+      ],
+      "args": [
+        0,
+        87,
+        3,
+        4.92,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 87,
+        "x": 4.92,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 16.5,
+        "wet": 0,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 94,
+        "tris": 258240
+      },
+      "sha256": "7e877f375d82c98d243c4590f568380e68d32ff1279ad6a58216fe18d8af7cf9"
+    },
+    "rain": {
+      "pose": [
+        132,
+        17,
+        1,
+        0,
+        3,
+        1.45
+      ],
+      "args": [
+        0,
+        132,
+        3,
+        1.45,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 3,
+        "s": 132,
+        "x": 1.45,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 17,
+        "wet": 1,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 101,
+        "tris": 273393
+      },
+      "sha256": "1a8e34de66f7cd150a668470acfeacd11772936b9a45493f078751b59810611b"
+    },
+    "mist": {
+      "pose": [
+        1450,
+        14.5,
+        1,
+        0,
+        0,
+        1.8
+      ],
+      "args": [
+        0,
+        1450,
+        0,
+        1.8,
+        1
+      ],
+      "state": {
+        "state": "drive",
+        "mode": "free",
+        "view": 0,
+        "s": 1450,
+        "x": 1.8,
+        "kmh": 0,
+        "gear": 1,
+        "road": 0,
+        "dir": 1,
+        "deg": 0,
+        "hour": 14.5,
+        "wet": 1,
+        "nitro": 1,
+        "fps": 30,
+        "draws": 144,
+        "tris": 363720
+      },
+      "sha256": "2d6e3e62bd5c716baf20c4d923f2af7f7978877d546a021a1da6af254b4d24af"
+    }
+  },
+  "errors": []
+}
