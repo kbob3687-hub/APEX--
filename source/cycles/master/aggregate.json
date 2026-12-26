@@ -1,0 +1,8321 @@
+{
+  "asset": "aggregate",
+  "engine": "Cycles",
+  "version": "4.3.2",
+  "device": "CPU",
+  "threads": 5,
+  "draft": false,
+  "passes": [
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.586,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06114755570888519,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49891,
+        0.50097,
+        0.98888,
+        1.0
+      ],
+      "std": [
+        0.06838,
+        0.07773,
+        0.01694,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.868,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6628398895263672,
+      "mean": [
+        0.12784,
+        0.12549,
+        0.1126,
+        1.0
+      ],
+      "std": [
+        0.09782,
+        0.09673,
+        0.09158,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.659,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28017115592956543,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.76609,
+        0.76609,
+        0.76609,
+        1.0
+      ],
+      "std": [
+        0.10405,
+        0.10405,
+        0.10405,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.548,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97531,
+        0.97531,
+        0.97531,
+        1.0
+      ],
+      "std": [
+        0.03787,
+        0.03787,
+        0.03787,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.575,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08537392318248749,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50062,
+        0.50055,
+        0.99119,
+        1.0
+      ],
+      "std": [
+        0.06639,
+        0.064,
+        0.01557,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.968,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6865130662918091,
+      "mean": [
+        0.12937,
+        0.12719,
+        0.11407,
+        1.0
+      ],
+      "std": [
+        0.09791,
+        0.09685,
+        0.09164,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.615,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800285518169403,
+      "peak": 0.9749936461448669,
+      "mean": [
+        0.76729,
+        0.76729,
+        0.76729,
+        1.0
+      ],
+      "std": [
+        0.10337,
+        0.10337,
+        0.10337,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.493,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.98035,
+        0.98035,
+        0.98035,
+        1.0
+      ],
+      "std": [
+        0.03421,
+        0.03421,
+        0.03421,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.528,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.12557141482830048,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50496,
+        0.50067,
+        0.99249,
+        1.0
+      ],
+      "std": [
+        0.05824,
+        0.06263,
+        0.01123,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.812,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0011962291318923235,
+      "peak": 0.6218976378440857,
+      "mean": [
+        0.12287,
+        0.12131,
+        0.10964,
+        1.0
+      ],
+      "std": [
+        0.08221,
+        0.08154,
+        0.07783,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.605,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9236392378807068,
+      "mean": [
+        0.72486,
+        0.72486,
+        0.72486,
+        1.0
+      ],
+      "std": [
+        0.09293,
+        0.09293,
+        0.09293,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.533,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.9829,
+        0.9829,
+        0.9829,
+        1.0
+      ],
+      "std": [
+        0.02799,
+        0.02799,
+        0.02799,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.615,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0995217114686966,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49838,
+        0.50113,
+        0.98387,
+        1.0
+      ],
+      "std": [
+        0.08222,
+        0.09323,
+        0.02057,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.943,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 7.521323368564481e-06,
+      "peak": 0.6691901683807373,
+      "mean": [
+        0.10769,
+        0.10587,
+        0.09461,
+        1.0
+      ],
+      "std": [
+        0.07535,
+        0.07419,
+        0.06991,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.578,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28016459941864014,
+      "peak": 0.959904670715332,
+      "mean": [
+        0.74359,
+        0.74359,
+        0.74359,
+        1.0
+      ],
+      "std": [
+        0.0883,
+        0.0883,
+        0.0883,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.596,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96525,
+        0.96525,
+        0.96525,
+        1.0
+      ],
+      "std": [
+        0.04412,
+        0.04412,
+        0.04412,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.575,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.051900193095207214,
+      "peak": 1.0000098943710327,
+      "mean": [
+        0.50227,
+        0.50067,
+        0.97834,
+        1.0
+      ],
+      "std": [
+        0.09946,
+        0.10291,
+        0.02674,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.699,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.621848464012146,
+      "mean": [
+        0.10324,
+        0.10121,
+        0.08955,
+        1.0
+      ],
+      "std": [
+        0.07852,
+        0.07693,
+        0.07181,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.601,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9490000009536743,
+      "mean": [
+        0.74715,
+        0.74715,
+        0.74715,
+        1.0
+      ],
+      "std": [
+        0.09559,
+        0.09559,
+        0.09559,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.135,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.95391,
+        0.95391,
+        0.95391,
+        1.0
+      ],
+      "std": [
+        0.05376,
+        0.05376,
+        0.05376,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.677,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.021234767511487007,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49927,
+        0.49884,
+        0.98518,
+        1.0
+      ],
+      "std": [
+        0.08254,
+        0.0858,
+        0.02081,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.043,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6546552181243896,
+      "mean": [
+        0.10809,
+        0.1064,
+        0.0951,
+        1.0
+      ],
+      "std": [
+        0.07786,
+        0.07648,
+        0.07159,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.748,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9489375948905945,
+      "mean": [
+        0.73865,
+        0.73865,
+        0.73865,
+        1.0
+      ],
+      "std": [
+        0.09304,
+        0.09304,
+        0.09304,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.946,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96775,
+        0.96775,
+        0.96775,
+        1.0
+      ],
+      "std": [
+        0.04476,
+        0.04476,
+        0.04476,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.6,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08888985216617584,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49999,
+        0.50193,
+        0.98229,
+        1.0
+      ],
+      "std": [
+        0.08906,
+        0.09472,
+        0.02225,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.026,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.7595859844732331e-06,
+      "peak": 0.5894480347633362,
+      "mean": [
+        0.10836,
+        0.10733,
+        0.09724,
+        1.0
+      ],
+      "std": [
+        0.07939,
+        0.07872,
+        0.07483,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.811,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9453445672988892,
+      "mean": [
+        0.73808,
+        0.73808,
+        0.73808,
+        1.0
+      ],
+      "std": [
+        0.0958,
+        0.0958,
+        0.0958,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.465,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96203,
+        0.96203,
+        0.96203,
+        1.0
+      ],
+      "std": [
+        0.04772,
+        0.04772,
+        0.04772,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.55,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08768828213214874,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49721,
+        0.50148,
+        0.98294,
+        1.0
+      ],
+      "std": [
+        0.08435,
+        0.09582,
+        0.02185,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.288,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0011820194777101278,
+      "peak": 0.6148393154144287,
+      "mean": [
+        0.11596,
+        0.11415,
+        0.10265,
+        1.0
+      ],
+      "std": [
+        0.07907,
+        0.07819,
+        0.07419,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.801,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9592322707176208,
+      "mean": [
+        0.73026,
+        0.73026,
+        0.73026,
+        1.0
+      ],
+      "std": [
+        0.09259,
+        0.09259,
+        0.09259,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.596,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96291,
+        0.96291,
+        0.96291,
+        1.0
+      ],
+      "std": [
+        0.04671,
+        0.04671,
+        0.04671,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.098,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09470976889133453,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.5014,
+        0.49969,
+        0.98815,
+        1.0
+      ],
+      "std": [
+        0.07103,
+        0.07953,
+        0.01857,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.752,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6516106724739075,
+      "mean": [
+        0.11846,
+        0.11579,
+        0.10279,
+        1.0
+      ],
+      "std": [
+        0.095,
+        0.09316,
+        0.08731,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.622,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.3119237720966339,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.78029,
+        0.78029,
+        0.78029,
+        1.0
+      ],
+      "std": [
+        0.10287,
+        0.10287,
+        0.10287,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.594,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97453,
+        0.97453,
+        0.97453,
+        1.0
+      ],
+      "std": [
+        0.03864,
+        0.03864,
+        0.03864,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.593,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.054830387234687805,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49843,
+        0.49992,
+        0.99,
+        1.0
+      ],
+      "std": [
+        0.06998,
+        0.06867,
+        0.01723,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.747,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6344811916351318,
+      "mean": [
+        0.12456,
+        0.1227,
+        0.11012,
+        1.0
+      ],
+      "std": [
+        0.0934,
+        0.09247,
+        0.08789,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.576,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2990158200263977,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.77092,
+        0.77092,
+        0.77092,
+        1.0
+      ],
+      "std": [
+        0.09926,
+        0.09926,
+        0.09926,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.544,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.550000011920929,
+      "peak": 1.0,
+      "mean": [
+        0.97837,
+        0.97837,
+        0.97837,
+        1.0
+      ],
+      "std": [
+        0.03538,
+        0.03538,
+        0.03538,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.568,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09374891221523285,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50305,
+        0.49897,
+        0.98595,
+        1.0
+      ],
+      "std": [
+        0.07779,
+        0.08605,
+        0.01993,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.926,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.3671588021679781e-05,
+      "peak": 0.5992738008499146,
+      "mean": [
+        0.10668,
+        0.10515,
+        0.09391,
+        1.0
+      ],
+      "std": [
+        0.07071,
+        0.06973,
+        0.06585,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.623,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800058424472809,
+      "peak": 0.9380822777748108,
+      "mean": [
+        0.74317,
+        0.74317,
+        0.74317,
+        1.0
+      ],
+      "std": [
+        0.08392,
+        0.08392,
+        0.08392,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.604,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96959,
+        0.96959,
+        0.96959,
+        1.0
+      ],
+      "std": [
+        0.04295,
+        0.04295,
+        0.04295,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.583,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.10302884876728058,
+      "peak": 1.0000098943710327,
+      "mean": [
+        0.49854,
+        0.49917,
+        0.98624,
+        1.0
+      ],
+      "std": [
+        0.07556,
+        0.08677,
+        0.01844,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.913,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0008706208900548518,
+      "peak": 0.5703803896903992,
+      "mean": [
+        0.1087,
+        0.10689,
+        0.09544,
+        1.0
+      ],
+      "std": [
+        0.06968,
+        0.06882,
+        0.06497,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.631,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9345356225967407,
+      "mean": [
+        0.73952,
+        0.73952,
+        0.73952,
+        1.0
+      ],
+      "std": [
+        0.08246,
+        0.08246,
+        0.08246,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.966,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97036,
+        0.97036,
+        0.97036,
+        1.0
+      ],
+      "std": [
+        0.04008,
+        0.04008,
+        0.04008,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.702,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08639825880527496,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50181,
+        0.49879,
+        0.98625,
+        1.0
+      ],
+      "std": [
+        0.07819,
+        0.08414,
+        0.01922,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.478,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.5576518774032593,
+      "mean": [
+        0.10518,
+        0.10348,
+        0.09269,
+        1.0
+      ],
+      "std": [
+        0.06912,
+        0.06804,
+        0.06402,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.712,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800177335739136,
+      "peak": 0.9489781856536865,
+      "mean": [
+        0.7434,
+        0.7434,
+        0.7434,
+        1.0
+      ],
+      "std": [
+        0.0829,
+        0.0829,
+        0.0829,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.64,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.97063,
+        0.97063,
+        0.97063,
+        1.0
+      ],
+      "std": [
+        0.04096,
+        0.04096,
+        0.04096,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.577,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04590557515621185,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50115,
+        0.49815,
+        0.98452,
+        1.0
+      ],
+      "std": [
+        0.085,
+        0.08649,
+        0.02326,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.89,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.4955069218558492e-06,
+      "peak": 0.5906312465667725,
+      "mean": [
+        0.10677,
+        0.10477,
+        0.09288,
+        1.0
+      ],
+      "std": [
+        0.07959,
+        0.07798,
+        0.07239,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.681,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2809378504753113,
+      "peak": 0.9489491581916809,
+      "mean": [
+        0.74378,
+        0.74378,
+        0.74378,
+        1.0
+      ],
+      "std": [
+        0.09468,
+        0.09468,
+        0.09468,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.649,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96701,
+        0.96701,
+        0.96701,
+        1.0
+      ],
+      "std": [
+        0.0489,
+        0.0489,
+        0.0489,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.523,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.023913072422146797,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49846,
+        0.49887,
+        0.98247,
+        1.0
+      ],
+      "std": [
+        0.08889,
+        0.09376,
+        0.02317,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.942,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 8.710184147275868e-07,
+      "peak": 0.5836523175239563,
+      "mean": [
+        0.10824,
+        0.10647,
+        0.09511,
+        1.0
+      ],
+      "std": [
+        0.08247,
+        0.0812,
+        0.07668,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.627,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800123393535614,
+      "peak": 0.9489450454711914,
+      "mean": [
+        0.74002,
+        0.74002,
+        0.74002,
+        1.0
+      ],
+      "std": [
+        0.09943,
+        0.09943,
+        0.09943,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.84,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96268,
+        0.96268,
+        0.96268,
+        1.0
+      ],
+      "std": [
+        0.0479,
+        0.0479,
+        0.0479,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.664,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07863013446331024,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49825,
+        0.49887,
+        0.98434,
+        1.0
+      ],
+      "std": [
+        0.08034,
+        0.09247,
+        0.02041,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.532,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0011593352537602186,
+      "peak": 0.5971992611885071,
+      "mean": [
+        0.10738,
+        0.10591,
+        0.09512,
+        1.0
+      ],
+      "std": [
+        0.07799,
+        0.07708,
+        0.07311,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.957,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9345542192459106,
+      "mean": [
+        0.74436,
+        0.74436,
+        0.74436,
+        1.0
+      ],
+      "std": [
+        0.09184,
+        0.09184,
+        0.09184,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.414,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.42500001192092896,
+      "peak": 1.0,
+      "mean": [
+        0.96616,
+        0.96616,
+        0.96616,
+        1.0
+      ],
+      "std": [
+        0.04426,
+        0.04426,
+        0.04426,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.128,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08365093171596527,
+      "peak": 1.0000098943710327,
+      "mean": [
+        0.50015,
+        0.50065,
+        0.98603,
+        1.0
+      ],
+      "std": [
+        0.07791,
+        0.08542,
+        0.02031,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.59,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6857264041900635,
+      "mean": [
+        0.10705,
+        0.10507,
+        0.09386,
+        1.0
+      ],
+      "std": [
+        0.08538,
+        0.0841,
+        0.07921,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.54,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28011107444763184,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.7927,
+        0.7927,
+        0.7927,
+        1.0
+      ],
+      "std": [
+        0.09573,
+        0.09573,
+        0.09573,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.577,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.550000011920929,
+      "peak": 1.0,
+      "mean": [
+        0.96953,
+        0.96953,
+        0.96953,
+        1.0
+      ],
+      "std": [
+        0.04238,
+        0.04238,
+        0.04238,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.683,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.060766831040382385,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50156,
+        0.5015,
+        0.99014,
+        1.0
+      ],
+      "std": [
+        0.06904,
+        0.06875,
+        0.0167,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 4.025,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6690380573272705,
+      "mean": [
+        0.12032,
+        0.1186,
+        0.10687,
+        1.0
+      ],
+      "std": [
+        0.08868,
+        0.08764,
+        0.08325,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.922,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.3049479126930237,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.77321,
+        0.77321,
+        0.77321,
+        1.0
+      ],
+      "std": [
+        0.09691,
+        0.09691,
+        0.09691,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 5.89,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97834,
+        0.97834,
+        0.97834,
+        1.0
+      ],
+      "std": [
+        0.03624,
+        0.03624,
+        0.03624,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.785,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08074568212032318,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49976,
+        0.50134,
+        0.98368,
+        1.0
+      ],
+      "std": [
+        0.08188,
+        0.09438,
+        0.02132,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.821,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.375473311782116e-05,
+      "peak": 0.5994497537612915,
+      "mean": [
+        0.10824,
+        0.10632,
+        0.09477,
+        1.0
+      ],
+      "std": [
+        0.07519,
+        0.0741,
+        0.06997,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.544,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.952629804611206,
+      "mean": [
+        0.74113,
+        0.74113,
+        0.74113,
+        1.0
+      ],
+      "std": [
+        0.08865,
+        0.08865,
+        0.08865,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 6.566,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4750000238418579,
+      "peak": 1.0,
+      "mean": [
+        0.96467,
+        0.96467,
+        0.96467,
+        1.0
+      ],
+      "std": [
+        0.04576,
+        0.04576,
+        0.04576,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.345,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06188814342021942,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50059,
+        0.5007,
+        0.98568,
+        1.0
+      ],
+      "std": [
+        0.07728,
+        0.08849,
+        0.01808,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.261,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 4.382980932859937e-06,
+      "peak": 0.5730577111244202,
+      "mean": [
+        0.10474,
+        0.10307,
+        0.09234,
+        1.0
+      ],
+      "std": [
+        0.06755,
+        0.06655,
+        0.06272,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.07,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.280127614736557,
+      "peak": 0.945226788520813,
+      "mean": [
+        0.74465,
+        0.74465,
+        0.74465,
+        1.0
+      ],
+      "std": [
+        0.08008,
+        0.08008,
+        0.08008,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.08,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96889,
+        0.96889,
+        0.96889,
+        1.0
+      ],
+      "std": [
+        0.03954,
+        0.03954,
+        0.03954,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.153,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05038107931613922,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49957,
+        0.50001,
+        0.98579,
+        1.0
+      ],
+      "std": [
+        0.0786,
+        0.08619,
+        0.02027,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.703,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 3.321884651086293e-05,
+      "peak": 0.5901455283164978,
+      "mean": [
+        0.10463,
+        0.10294,
+        0.09204,
+        1.0
+      ],
+      "std": [
+        0.06897,
+        0.06781,
+        0.0637,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.056,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2972767949104309,
+      "peak": 0.962476372718811,
+      "mean": [
+        0.7452,
+        0.7452,
+        0.7452,
+        1.0
+      ],
+      "std": [
+        0.08199,
+        0.08199,
+        0.08199,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.911,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96939,
+        0.96939,
+        0.96939,
+        1.0
+      ],
+      "std": [
+        0.04387,
+        0.04387,
+        0.04387,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.835,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05190117657184601,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50308,
+        0.50124,
+        0.98068,
+        1.0
+      ],
+      "std": [
+        0.09411,
+        0.09701,
+        0.02609,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.196,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.668075118592242e-06,
+      "peak": 0.6216606497764587,
+      "mean": [
+        0.10821,
+        0.10584,
+        0.09368,
+        1.0
+      ],
+      "std": [
+        0.08174,
+        0.07935,
+        0.07358,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.704,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28005853295326233,
+      "peak": 0.9417082667350769,
+      "mean": [
+        0.74596,
+        0.74596,
+        0.74596,
+        1.0
+      ],
+      "std": [
+        0.09477,
+        0.09477,
+        0.09477,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.741,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.42500001192092896,
+      "peak": 1.0,
+      "mean": [
+        0.95844,
+        0.95844,
+        0.95844,
+        1.0
+      ],
+      "std": [
+        0.0535,
+        0.0535,
+        0.0535,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.632,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04355992376804352,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49764,
+        0.50042,
+        0.9786,
+        1.0
+      ],
+      "std": [
+        0.09633,
+        0.10476,
+        0.02635,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.288,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6218373775482178,
+      "mean": [
+        0.10627,
+        0.1042,
+        0.09285,
+        1.0
+      ],
+      "std": [
+        0.08031,
+        0.07874,
+        0.07377,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.749,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9489781260490417,
+      "mean": [
+        0.74345,
+        0.74345,
+        0.74345,
+        1.0
+      ],
+      "std": [
+        0.0961,
+        0.0961,
+        0.0961,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.958,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.42500001192092896,
+      "peak": 1.0,
+      "mean": [
+        0.95385,
+        0.95385,
+        0.95385,
+        1.0
+      ],
+      "std": [
+        0.05397,
+        0.05397,
+        0.05397,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.661,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09039802849292755,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.4987,
+        0.50044,
+        0.98349,
+        1.0
+      ],
+      "std": [
+        0.08141,
+        0.09583,
+        0.02091,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.525,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.149557306234783e-06,
+      "peak": 0.5983291268348694,
+      "mean": [
+        0.11025,
+        0.10829,
+        0.09734,
+        1.0
+      ],
+      "std": [
+        0.07888,
+        0.07771,
+        0.07341,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.84,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28006505966186523,
+      "peak": 0.9489706754684448,
+      "mean": [
+        0.74506,
+        0.74506,
+        0.74506,
+        1.0
+      ],
+      "std": [
+        0.09037,
+        0.09037,
+        0.09037,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.526,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.964,
+        0.964,
+        0.964,
+        1.0
+      ],
+      "std": [
+        0.04517,
+        0.04517,
+        0.04517,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.751,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06365717947483063,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49835,
+        0.50064,
+        0.98478,
+        1.0
+      ],
+      "std": [
+        0.08251,
+        0.08777,
+        0.02203,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.219,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6347461938858032,
+      "mean": [
+        0.10715,
+        0.10481,
+        0.09275,
+        1.0
+      ],
+      "std": [
+        0.08982,
+        0.08815,
+        0.08262,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.925,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.3011995553970337,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.78991,
+        0.78991,
+        0.78991,
+        1.0
+      ],
+      "std": [
+        0.10062,
+        0.10062,
+        0.10062,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.068,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96743,
+        0.96743,
+        0.96743,
+        1.0
+      ],
+      "std": [
+        0.04497,
+        0.04497,
+        0.04497,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.844,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04692228138446808,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.5031,
+        0.49979,
+        0.98658,
+        1.0
+      ],
+      "std": [
+        0.07686,
+        0.08346,
+        0.01913,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.693,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6404682397842407,
+      "mean": [
+        0.11049,
+        0.10866,
+        0.09686,
+        1.0
+      ],
+      "std": [
+        0.07745,
+        0.07635,
+        0.07201,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.062,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.75768,
+        0.75768,
+        0.75768,
+        1.0
+      ],
+      "std": [
+        0.09118,
+        0.09118,
+        0.09118,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.491,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97084,
+        0.97084,
+        0.97084,
+        1.0
+      ],
+      "std": [
+        0.04158,
+        0.04158,
+        0.04158,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.598,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.10117851197719574,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50066,
+        0.50071,
+        0.98593,
+        1.0
+      ],
+      "std": [
+        0.07716,
+        0.08694,
+        0.01928,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.304,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0008941984851844609,
+      "peak": 0.5666292905807495,
+      "mean": [
+        0.10208,
+        0.10062,
+        0.0897,
+        1.0
+      ],
+      "std": [
+        0.06314,
+        0.06216,
+        0.05855,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.664,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9417297840118408,
+      "mean": [
+        0.74496,
+        0.74496,
+        0.74496,
+        1.0
+      ],
+      "std": [
+        0.07671,
+        0.07671,
+        0.07671,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.331,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96961,
+        0.96961,
+        0.96961,
+        1.0
+      ],
+      "std": [
+        0.04159,
+        0.04159,
+        0.04159,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.719,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07023496925830841,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50033,
+        0.50021,
+        0.98416,
+        1.0
+      ],
+      "std": [
+        0.0811,
+        0.09263,
+        0.02101,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.226,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.00030360283562913537,
+      "peak": 0.6705361008644104,
+      "mean": [
+        0.10461,
+        0.10305,
+        0.09228,
+        1.0
+      ],
+      "std": [
+        0.06861,
+        0.06761,
+        0.06379,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.795,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28000330924987793,
+      "peak": 0.9417049288749695,
+      "mean": [
+        0.74258,
+        0.74258,
+        0.74258,
+        1.0
+      ],
+      "std": [
+        0.08258,
+        0.08258,
+        0.08258,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.102,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96566,
+        0.96566,
+        0.96566,
+        1.0
+      ],
+      "std": [
+        0.04488,
+        0.04488,
+        0.04488,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.727,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.062299683690071106,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50053,
+        0.5004,
+        0.98551,
+        1.0
+      ],
+      "std": [
+        0.08065,
+        0.08551,
+        0.02187,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.036,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0008765358943492174,
+      "peak": 0.5788413882255554,
+      "mean": [
+        0.10686,
+        0.10493,
+        0.09328,
+        1.0
+      ],
+      "std": [
+        0.06974,
+        0.06877,
+        0.06471,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.763,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800009846687317,
+      "peak": 0.9380866885185242,
+      "mean": [
+        0.74029,
+        0.74029,
+        0.74029,
+        1.0
+      ],
+      "std": [
+        0.08306,
+        0.08306,
+        0.08306,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.961,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.9689,
+        0.9689,
+        0.9689,
+        1.0
+      ],
+      "std": [
+        0.04621,
+        0.04621,
+        0.04621,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.764,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06662280857563019,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.5032,
+        0.50174,
+        0.98202,
+        1.0
+      ],
+      "std": [
+        0.09066,
+        0.09416,
+        0.02377,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.432,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.5852480530738831,
+      "mean": [
+        0.10311,
+        0.10119,
+        0.08952,
+        1.0
+      ],
+      "std": [
+        0.07923,
+        0.07758,
+        0.07223,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.176,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28520667552948,
+      "peak": 0.9489817023277283,
+      "mean": [
+        0.74724,
+        0.74724,
+        0.74724,
+        1.0
+      ],
+      "std": [
+        0.09508,
+        0.09508,
+        0.09508,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.379,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96115,
+        0.96115,
+        0.96115,
+        1.0
+      ],
+      "std": [
+        0.04962,
+        0.04962,
+        0.04962,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.638,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06428687274456024,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49637,
+        0.50059,
+        0.9789,
+        1.0
+      ],
+      "std": [
+        0.09543,
+        0.10426,
+        0.02592,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.083,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6761044263839722,
+      "mean": [
+        0.10477,
+        0.10294,
+        0.09191,
+        1.0
+      ],
+      "std": [
+        0.08003,
+        0.07866,
+        0.07409,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.81,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9490000009536743,
+      "mean": [
+        0.74504,
+        0.74504,
+        0.74504,
+        1.0
+      ],
+      "std": [
+        0.09614,
+        0.09614,
+        0.09614,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.379,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.95447,
+        0.95447,
+        0.95447,
+        1.0
+      ],
+      "std": [
+        0.05321,
+        0.05321,
+        0.05321,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.847,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.06959088146686554,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49883,
+        0.5011,
+        0.98178,
+        1.0
+      ],
+      "std": [
+        0.08691,
+        0.09912,
+        0.02271,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.98,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.5215937209140975e-06,
+      "peak": 0.5878722667694092,
+      "mean": [
+        0.10947,
+        0.10745,
+        0.09569,
+        1.0
+      ],
+      "std": [
+        0.08,
+        0.07892,
+        0.07449,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.049,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9565681219100952,
+      "mean": [
+        0.74316,
+        0.74316,
+        0.74316,
+        1.0
+      ],
+      "std": [
+        0.09325,
+        0.09325,
+        0.09325,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.883,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96055,
+        0.96055,
+        0.96055,
+        1.0
+      ],
+      "std": [
+        0.04825,
+        0.04825,
+        0.04825,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.186,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.048005446791648865,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49895,
+        0.50155,
+        0.98416,
+        1.0
+      ],
+      "std": [
+        0.08403,
+        0.08959,
+        0.0225,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.157,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6213071942329407,
+      "mean": [
+        0.10813,
+        0.10573,
+        0.09353,
+        1.0
+      ],
+      "std": [
+        0.0857,
+        0.08417,
+        0.07887,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.122,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.289061039686203,
+      "peak": 0.9749988317489624,
+      "mean": [
+        0.77383,
+        0.77383,
+        0.77383,
+        1.0
+      ],
+      "std": [
+        0.0962,
+        0.0962,
+        0.0962,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.792,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96737,
+        0.96737,
+        0.96737,
+        1.0
+      ],
+      "std": [
+        0.04333,
+        0.04333,
+        0.04333,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.748,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08074913918972015,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50225,
+        0.50255,
+        0.98801,
+        1.0
+      ],
+      "std": [
+        0.07263,
+        0.07914,
+        0.01754,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.232,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.10169184053666e-06,
+      "peak": 0.6115807890892029,
+      "mean": [
+        0.1124,
+        0.11034,
+        0.09822,
+        1.0
+      ],
+      "std": [
+        0.07603,
+        0.07464,
+        0.0703,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.12,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9680020213127136,
+      "mean": [
+        0.74614,
+        0.74614,
+        0.74614,
+        1.0
+      ],
+      "std": [
+        0.08625,
+        0.08625,
+        0.08625,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.847,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.97393,
+        0.97393,
+        0.97393,
+        1.0
+      ],
+      "std": [
+        0.0387,
+        0.0387,
+        0.0387,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.483,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09374643862247467,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49993,
+        0.49939,
+        0.98448,
+        1.0
+      ],
+      "std": [
+        0.0793,
+        0.09263,
+        0.02043,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 5.167,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 7.738774911558721e-06,
+      "peak": 0.5843998193740845,
+      "mean": [
+        0.1066,
+        0.1047,
+        0.09323,
+        1.0
+      ],
+      "std": [
+        0.0727,
+        0.07157,
+        0.06745,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.93,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9642605781555176,
+      "mean": [
+        0.74882,
+        0.74882,
+        0.74882,
+        1.0
+      ],
+      "std": [
+        0.08542,
+        0.08542,
+        0.08542,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.439,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96656,
+        0.96656,
+        0.96656,
+        1.0
+      ],
+      "std": [
+        0.04357,
+        0.04357,
+        0.04357,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.365,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08409969508647919,
+      "peak": 1.0000097751617432,
+      "mean": [
+        0.50071,
+        0.50077,
+        0.98229,
+        1.0
+      ],
+      "std": [
+        0.08677,
+        0.0968,
+        0.02244,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.04,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.4604592024625163e-06,
+      "peak": 0.6046282649040222,
+      "mean": [
+        0.10537,
+        0.10357,
+        0.09246,
+        1.0
+      ],
+      "std": [
+        0.07474,
+        0.07351,
+        0.06916,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.29,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.948887050151825,
+      "mean": [
+        0.74398,
+        0.74398,
+        0.74398,
+        1.0
+      ],
+      "std": [
+        0.08886,
+        0.08886,
+        0.08886,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.685,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96146,
+        0.96146,
+        0.96146,
+        1.0
+      ],
+      "std": [
+        0.04765,
+        0.04765,
+        0.04765,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.775,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0762593001127243,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.4994,
+        0.49961,
+        0.98704,
+        1.0
+      ],
+      "std": [
+        0.07438,
+        0.08321,
+        0.01849,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.177,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.9096331016044132e-05,
+      "peak": 0.5631865859031677,
+      "mean": [
+        0.10838,
+        0.10661,
+        0.09509,
+        1.0
+      ],
+      "std": [
+        0.07103,
+        0.07017,
+        0.0662,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.319,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28002408146858215,
+      "peak": 0.9488767385482788,
+      "mean": [
+        0.73861,
+        0.73861,
+        0.73861,
+        1.0
+      ],
+      "std": [
+        0.08491,
+        0.08491,
+        0.08491,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.025,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97192,
+        0.97192,
+        0.97192,
+        1.0
+      ],
+      "std": [
+        0.0402,
+        0.0402,
+        0.0402,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.196,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04932419955730438,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50307,
+        0.50001,
+        0.98229,
+        1.0
+      ],
+      "std": [
+        0.09242,
+        0.09055,
+        0.02563,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.017,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 4.1251837501476984e-06,
+      "peak": 0.6160074472427368,
+      "mean": [
+        0.10733,
+        0.10528,
+        0.0935,
+        1.0
+      ],
+      "std": [
+        0.07967,
+        0.07786,
+        0.07245,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.317,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.948930561542511,
+      "mean": [
+        0.74112,
+        0.74112,
+        0.74112,
+        1.0
+      ],
+      "std": [
+        0.09436,
+        0.09436,
+        0.09436,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.871,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96203,
+        0.96203,
+        0.96203,
+        1.0
+      ],
+      "std": [
+        0.05159,
+        0.05159,
+        0.05159,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.219,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07721786201000214,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49818,
+        0.50089,
+        0.98149,
+        1.0
+      ],
+      "std": [
+        0.08955,
+        0.09815,
+        0.0229,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.382,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 2.9323380204004934e-06,
+      "peak": 0.6106340289115906,
+      "mean": [
+        0.11218,
+        0.11044,
+        0.09907,
+        1.0
+      ],
+      "std": [
+        0.08332,
+        0.08234,
+        0.07784,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.294,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28014427423477173,
+      "peak": 0.9489136934280396,
+      "mean": [
+        0.73429,
+        0.73429,
+        0.73429,
+        1.0
+      ],
+      "std": [
+        0.09948,
+        0.09948,
+        0.09948,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.21,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.95991,
+        0.95991,
+        0.95991,
+        1.0
+      ],
+      "std": [
+        0.04827,
+        0.04827,
+        0.04827,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.715,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07362125813961029,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49868,
+        0.50074,
+        0.98285,
+        1.0
+      ],
+      "std": [
+        0.08347,
+        0.0971,
+        0.02161,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 4.772,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.8004803577205166e-05,
+      "peak": 0.5893946886062622,
+      "mean": [
+        0.11181,
+        0.10977,
+        0.09795,
+        1.0
+      ],
+      "std": [
+        0.08012,
+        0.07915,
+        0.07478,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.136,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28005704283714294,
+      "peak": 0.9417440295219421,
+      "mean": [
+        0.73589,
+        0.73589,
+        0.73589,
+        1.0
+      ],
+      "std": [
+        0.09485,
+        0.09485,
+        0.09485,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.779,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96289,
+        0.96289,
+        0.96289,
+        1.0
+      ],
+      "std": [
+        0.04591,
+        0.04591,
+        0.04591,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.491,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07767565548419952,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50079,
+        0.49903,
+        0.98585,
+        1.0
+      ],
+      "std": [
+        0.07978,
+        0.08438,
+        0.02173,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.561,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6633827686309814,
+      "mean": [
+        0.10884,
+        0.10664,
+        0.09499,
+        1.0
+      ],
+      "std": [
+        0.08981,
+        0.08811,
+        0.08262,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.508,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.29362961649894714,
+      "peak": 0.9750000238418579,
+      "mean": [
+        0.78556,
+        0.78556,
+        0.78556,
+        1.0
+      ],
+      "std": [
+        0.10042,
+        0.10042,
+        0.10042,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.724,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.97009,
+        0.97009,
+        0.97009,
+        1.0
+      ],
+      "std": [
+        0.04302,
+        0.04302,
+        0.04302,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.413,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07077477872371674,
+      "peak": 1.0000098943710327,
+      "mean": [
+        0.50211,
+        0.49806,
+        0.98699,
+        1.0
+      ],
+      "std": [
+        0.07584,
+        0.08214,
+        0.01852,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.775,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.964668048363819e-07,
+      "peak": 0.6290333271026611,
+      "mean": [
+        0.11003,
+        0.10836,
+        0.09701,
+        1.0
+      ],
+      "std": [
+        0.07429,
+        0.07326,
+        0.0691,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.911,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800515592098236,
+      "peak": 0.9712970852851868,
+      "mean": [
+        0.75165,
+        0.75165,
+        0.75165,
+        1.0
+      ],
+      "std": [
+        0.08693,
+        0.08693,
+        0.08693,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.25,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97223,
+        0.97223,
+        0.97223,
+        1.0
+      ],
+      "std": [
+        0.03932,
+        0.03932,
+        0.03932,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.996,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.10937337577342987,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49946,
+        0.50128,
+        0.98485,
+        1.0
+      ],
+      "std": [
+        0.08134,
+        0.08903,
+        0.01956,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.185,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 9.949303057510406e-05,
+      "peak": 0.5979443788528442,
+      "mean": [
+        0.1062,
+        0.10455,
+        0.09354,
+        1.0
+      ],
+      "std": [
+        0.06941,
+        0.06843,
+        0.06456,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.22,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9453077912330627,
+      "mean": [
+        0.7403,
+        0.7403,
+        0.7403,
+        1.0
+      ],
+      "std": [
+        0.08357,
+        0.08357,
+        0.08357,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.574,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96727,
+        0.96727,
+        0.96727,
+        1.0
+      ],
+      "std": [
+        0.04211,
+        0.04211,
+        0.04211,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.318,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08074839413166046,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49911,
+        0.49966,
+        0.98295,
+        1.0
+      ],
+      "std": [
+        0.08303,
+        0.09686,
+        0.02229,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.038,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.666958451096434e-05,
+      "peak": 0.590288519859314,
+      "mean": [
+        0.10654,
+        0.10466,
+        0.09328,
+        1.0
+      ],
+      "std": [
+        0.07523,
+        0.07411,
+        0.06986,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.34,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.953646719455719,
+      "mean": [
+        0.74635,
+        0.74635,
+        0.74635,
+        1.0
+      ],
+      "std": [
+        0.08866,
+        0.08866,
+        0.08866,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.505,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96307,
+        0.96307,
+        0.96307,
+        1.0
+      ],
+      "std": [
+        0.04722,
+        0.04722,
+        0.04722,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.144,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07373054325580597,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50315,
+        0.50139,
+        0.9862,
+        1.0
+      ],
+      "std": [
+        0.07749,
+        0.0847,
+        0.02069,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.751,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 2.568623131082859e-06,
+      "peak": 0.5959904193878174,
+      "mean": [
+        0.10775,
+        0.10573,
+        0.09409,
+        1.0
+      ],
+      "std": [
+        0.07584,
+        0.07459,
+        0.07001,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.571,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800004184246063,
+      "peak": 0.9671208262443542,
+      "mean": [
+        0.75194,
+        0.75194,
+        0.75194,
+        1.0
+      ],
+      "std": [
+        0.08857,
+        0.08857,
+        0.08857,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.132,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.42500001192092896,
+      "peak": 1.0,
+      "mean": [
+        0.9703,
+        0.9703,
+        0.9703,
+        1.0
+      ],
+      "std": [
+        0.04348,
+        0.04348,
+        0.04348,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.201,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04932115972042084,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.5015,
+        0.5005,
+        0.98227,
+        1.0
+      ],
+      "std": [
+        0.091,
+        0.09242,
+        0.02439,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.399,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.159188173005532e-06,
+      "peak": 0.6001648306846619,
+      "mean": [
+        0.10499,
+        0.10321,
+        0.09173,
+        1.0
+      ],
+      "std": [
+        0.07959,
+        0.07829,
+        0.07319,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.37,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28004735708236694,
+      "peak": 0.9489745497703552,
+      "mean": [
+        0.74389,
+        0.74389,
+        0.74389,
+        1.0
+      ],
+      "std": [
+        0.09551,
+        0.09551,
+        0.09551,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.935,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.3999999761581421,
+      "peak": 1.0,
+      "mean": [
+        0.96168,
+        0.96168,
+        0.96168,
+        1.0
+      ],
+      "std": [
+        0.05058,
+        0.05058,
+        0.05058,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.211,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07686348259449005,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49687,
+        0.49989,
+        0.98108,
+        1.0
+      ],
+      "std": [
+        0.09093,
+        0.09856,
+        0.02406,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.886,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6705195903778076,
+      "mean": [
+        0.10918,
+        0.10744,
+        0.09641,
+        1.0
+      ],
+      "std": [
+        0.07891,
+        0.07791,
+        0.07369,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.381,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9489781856536865,
+      "mean": [
+        0.73759,
+        0.73759,
+        0.73759,
+        1.0
+      ],
+      "std": [
+        0.0947,
+        0.0947,
+        0.0947,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.519,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.3999999761581421,
+      "peak": 1.0,
+      "mean": [
+        0.95948,
+        0.95948,
+        0.95948,
+        1.0
+      ],
+      "std": [
+        0.04956,
+        0.04956,
+        0.04956,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.278,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.08653171360492706,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49789,
+        0.49934,
+        0.98561,
+        1.0
+      ],
+      "std": [
+        0.07706,
+        0.08886,
+        0.01887,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.249,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0003042219905182719,
+      "peak": 0.6180165410041809,
+      "mean": [
+        0.108,
+        0.10626,
+        0.0951,
+        1.0
+      ],
+      "std": [
+        0.07377,
+        0.07267,
+        0.06864,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.272,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9604623913764954,
+      "mean": [
+        0.74542,
+        0.74542,
+        0.74542,
+        1.0
+      ],
+      "std": [
+        0.08641,
+        0.08641,
+        0.08641,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.155,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96881,
+        0.96881,
+        0.96881,
+        1.0
+      ],
+      "std": [
+        0.04104,
+        0.04104,
+        0.04104,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.64,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.050465330481529236,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49946,
+        0.49926,
+        0.9891,
+        1.0
+      ],
+      "std": [
+        0.06973,
+        0.07501,
+        0.01725,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.564,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6631774306297302,
+      "mean": [
+        0.12026,
+        0.11811,
+        0.10585,
+        1.0
+      ],
+      "std": [
+        0.09076,
+        0.08962,
+        0.08477,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.316,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28006255626678467,
+      "peak": 0.9749749898910522,
+      "mean": [
+        0.77697,
+        0.77697,
+        0.77697,
+        1.0
+      ],
+      "std": [
+        0.09889,
+        0.09889,
+        0.09889,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.514,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.97588,
+        0.97588,
+        0.97588,
+        1.0
+      ],
+      "std": [
+        0.03773,
+        0.03773,
+        0.03773,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.153,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05021531879901886,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50021,
+        0.49892,
+        0.99093,
+        1.0
+      ],
+      "std": [
+        0.06663,
+        0.06544,
+        0.01666,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.902,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6693366169929504,
+      "mean": [
+        0.13061,
+        0.1283,
+        0.11515,
+        1.0
+      ],
+      "std": [
+        0.09234,
+        0.09123,
+        0.08656,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.258,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2831053137779236,
+      "peak": 0.9749822616577148,
+      "mean": [
+        0.76473,
+        0.76473,
+        0.76473,
+        1.0
+      ],
+      "std": [
+        0.09778,
+        0.09778,
+        0.09778,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.295,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.98001,
+        0.98001,
+        0.98001,
+        1.0
+      ],
+      "std": [
+        0.03569,
+        0.03569,
+        0.03569,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.286,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07225103676319122,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50413,
+        0.49892,
+        0.99155,
+        1.0
+      ],
+      "std": [
+        0.0604,
+        0.06736,
+        0.01359,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.351,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 8.864080314197054e-07,
+      "peak": 0.6214821338653564,
+      "mean": [
+        0.11715,
+        0.11583,
+        0.10472,
+        1.0
+      ],
+      "std": [
+        0.07754,
+        0.0767,
+        0.07306,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.498,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.944213330745697,
+      "mean": [
+        0.73445,
+        0.73445,
+        0.73445,
+        1.0
+      ],
+      "std": [
+        0.0899,
+        0.0899,
+        0.0899,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.07,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.98125,
+        0.98125,
+        0.98125,
+        1.0
+      ],
+      "std": [
+        0.03127,
+        0.03127,
+        0.03127,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.216,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09109778702259064,
+      "peak": 1.0000098943710327,
+      "mean": [
+        0.49979,
+        0.50145,
+        0.98544,
+        1.0
+      ],
+      "std": [
+        0.0778,
+        0.0891,
+        0.01905,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 3.053,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.0956415280816145e-05,
+      "peak": 0.6054710745811462,
+      "mean": [
+        0.10456,
+        0.10308,
+        0.09219,
+        1.0
+      ],
+      "std": [
+        0.06945,
+        0.06844,
+        0.06464,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.419,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800123393535614,
+      "peak": 0.9417624473571777,
+      "mean": [
+        0.74251,
+        0.74251,
+        0.74251,
+        1.0
+      ],
+      "std": [
+        0.08418,
+        0.08418,
+        0.08418,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.734,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.96868,
+        0.96868,
+        0.96868,
+        1.0
+      ],
+      "std": [
+        0.04142,
+        0.04142,
+        0.04142,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.126,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07083539664745331,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49915,
+        0.50048,
+        0.98317,
+        1.0
+      ],
+      "std": [
+        0.08535,
+        0.09379,
+        0.02168,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.827,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 6.279078206716804e-06,
+      "peak": 0.5889111757278442,
+      "mean": [
+        0.10989,
+        0.10815,
+        0.09675,
+        1.0
+      ],
+      "std": [
+        0.07985,
+        0.07893,
+        0.07454,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.027,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28004226088523865,
+      "peak": 0.9381149411201477,
+      "mean": [
+        0.73689,
+        0.73689,
+        0.73689,
+        1.0
+      ],
+      "std": [
+        0.09556,
+        0.09556,
+        0.09556,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.221,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96384,
+        0.96384,
+        0.96384,
+        1.0
+      ],
+      "std": [
+        0.04624,
+        0.04624,
+        0.04624,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.117,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05144454538822174,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50314,
+        0.50004,
+        0.9839,
+        1.0
+      ],
+      "std": [
+        0.08835,
+        0.08626,
+        0.02435,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.962,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.7244083210243843e-06,
+      "peak": 0.5997329354286194,
+      "mean": [
+        0.11181,
+        0.1098,
+        0.098,
+        1.0
+      ],
+      "std": [
+        0.08465,
+        0.08325,
+        0.07805,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.24,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9453060030937195,
+      "mean": [
+        0.73551,
+        0.73551,
+        0.73551,
+        1.0
+      ],
+      "std": [
+        0.09998,
+        0.09998,
+        0.09998,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 4.328,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.9653,
+        0.9653,
+        0.9653,
+        1.0
+      ],
+      "std": [
+        0.05041,
+        0.05041,
+        0.05041,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.074,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05662967264652252,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49729,
+        0.5006,
+        0.98465,
+        1.0
+      ],
+      "std": [
+        0.08362,
+        0.08746,
+        0.02182,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.773,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 1.1731481208698824e-06,
+      "peak": 0.6325663328170776,
+      "mean": [
+        0.11683,
+        0.11502,
+        0.10351,
+        1.0
+      ],
+      "std": [
+        0.08525,
+        0.08413,
+        0.07957,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.299,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9453701972961426,
+      "mean": [
+        0.72764,
+        0.72764,
+        0.72764,
+        1.0
+      ],
+      "std": [
+        0.10062,
+        0.10062,
+        0.10062,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.488,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96708,
+        0.96708,
+        0.96708,
+        1.0
+      ],
+      "std": [
+        0.04507,
+        0.04507,
+        0.04507,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.898,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.10589517652988434,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.4979,
+        0.5,
+        0.98701,
+        1.0
+      ],
+      "std": [
+        0.07262,
+        0.08502,
+        0.01812,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.425,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0011579588754102588,
+      "peak": 0.6169729828834534,
+      "mean": [
+        0.11745,
+        0.11546,
+        0.10402,
+        1.0
+      ],
+      "std": [
+        0.08034,
+        0.07937,
+        0.07523,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.836,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28012198209762573,
+      "peak": 0.9344960451126099,
+      "mean": [
+        0.73426,
+        0.73426,
+        0.73426,
+        1.0
+      ],
+      "std": [
+        0.0914,
+        0.0914,
+        0.0914,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.21,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.9716,
+        0.9716,
+        0.9716,
+        1.0
+      ],
+      "std": [
+        0.04043,
+        0.04043,
+        0.04043,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.831,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05044256150722504,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50018,
+        0.50045,
+        0.98934,
+        1.0
+      ],
+      "std": [
+        0.0668,
+        0.07626,
+        0.01667,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.203,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6403246521949768,
+      "mean": [
+        0.12557,
+        0.12341,
+        0.11078,
+        1.0
+      ],
+      "std": [
+        0.09365,
+        0.09262,
+        0.08778,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.83,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800934612751007,
+      "peak": 0.9749706387519836,
+      "mean": [
+        0.77365,
+        0.77365,
+        0.77365,
+        1.0
+      ],
+      "std": [
+        0.09932,
+        0.09932,
+        0.09932,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.599,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.9765,
+        0.9765,
+        0.9765,
+        1.0
+      ],
+      "std": [
+        0.037,
+        0.037,
+        0.037,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.575,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.05273215472698212,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49912,
+        0.50042,
+        0.98905,
+        1.0
+      ],
+      "std": [
+        0.07298,
+        0.07183,
+        0.01894,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.81,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6517984867095947,
+      "mean": [
+        0.13124,
+        0.12925,
+        0.11616,
+        1.0
+      ],
+      "std": [
+        0.09979,
+        0.09889,
+        0.0939,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.623,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.30139046907424927,
+      "peak": 0.9749972820281982,
+      "mean": [
+        0.76762,
+        0.76762,
+        0.76762,
+        1.0
+      ],
+      "std": [
+        0.10447,
+        0.10447,
+        0.10447,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.449,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97642,
+        0.97642,
+        0.97642,
+        1.0
+      ],
+      "std": [
+        0.03796,
+        0.03796,
+        0.03796,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.653,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.07100431621074677,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.5053,
+        0.50055,
+        0.99232,
+        1.0
+      ],
+      "std": [
+        0.05941,
+        0.06275,
+        0.01157,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.799,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0020287090446799994,
+      "peak": 0.5947254300117493,
+      "mean": [
+        0.12097,
+        0.11976,
+        0.10839,
+        1.0
+      ],
+      "std": [
+        0.0822,
+        0.08175,
+        0.07806,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.625,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.28009429574012756,
+      "peak": 0.95436030626297,
+      "mean": [
+        0.72965,
+        0.72965,
+        0.72965,
+        1.0
+      ],
+      "std": [
+        0.09303,
+        0.09303,
+        0.09303,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.902,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4749999940395355,
+      "peak": 1.0,
+      "mean": [
+        0.98248,
+        0.98248,
+        0.98248,
+        1.0
+      ],
+      "std": [
+        0.02852,
+        0.02852,
+        0.02852,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.899,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09043024480342865,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49926,
+        0.49907,
+        0.9862,
+        1.0
+      ],
+      "std": [
+        0.07725,
+        0.08528,
+        0.01952,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.265,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0011586210457608104,
+      "peak": 0.54376620054245,
+      "mean": [
+        0.10825,
+        0.10679,
+        0.09601,
+        1.0
+      ],
+      "std": [
+        0.07115,
+        0.07039,
+        0.0667,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.43,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800261676311493,
+      "peak": 0.934480607509613,
+      "mean": [
+        0.73919,
+        0.73919,
+        0.73919,
+        1.0
+      ],
+      "std": [
+        0.08427,
+        0.08427,
+        0.08427,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 3.707,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.97028,
+        0.97028,
+        0.97028,
+        1.0
+      ],
+      "std": [
+        0.04191,
+        0.04191,
+        0.04191,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.07,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.04356168210506439,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50103,
+        0.50093,
+        0.98327,
+        1.0
+      ],
+      "std": [
+        0.08601,
+        0.09262,
+        0.02194,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.236,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 2.217867768194992e-05,
+      "peak": 0.5963112711906433,
+      "mean": [
+        0.10733,
+        0.1055,
+        0.094,
+        1.0
+      ],
+      "std": [
+        0.07289,
+        0.07176,
+        0.06733,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.663,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800212502479553,
+      "peak": 0.9488017559051514,
+      "mean": [
+        0.73925,
+        0.73925,
+        0.73925,
+        1.0
+      ],
+      "std": [
+        0.08757,
+        0.08757,
+        0.08757,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.55,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.96412,
+        0.96412,
+        0.96412,
+        1.0
+      ],
+      "std": [
+        0.04609,
+        0.04609,
+        0.04609,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.633,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.057276204228401184,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.50086,
+        0.50236,
+        0.98607,
+        1.0
+      ],
+      "std": [
+        0.08025,
+        0.08294,
+        0.02047,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.942,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 5.804328793601599e-06,
+      "peak": 0.6001549363136292,
+      "mean": [
+        0.11068,
+        0.10907,
+        0.09809,
+        1.0
+      ],
+      "std": [
+        0.0798,
+        0.07872,
+        0.07424,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.6,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9453445672988892,
+      "mean": [
+        0.7351,
+        0.7351,
+        0.7351,
+        1.0
+      ],
+      "std": [
+        0.09496,
+        0.09496,
+        0.09496,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.423,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.4750000238418579,
+      "peak": 1.0,
+      "mean": [
+        0.96983,
+        0.96983,
+        0.96983,
+        1.0
+      ],
+      "std": [
+        0.04449,
+        0.04449,
+        0.04449,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.583,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.050208672881126404,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.49733,
+        0.49961,
+        0.98336,
+        1.0
+      ],
+      "std": [
+        0.08767,
+        0.09001,
+        0.02411,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 1.754,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0,
+      "peak": 0.6002501845359802,
+      "mean": [
+        0.11146,
+        0.10995,
+        0.09892,
+        1.0
+      ],
+      "std": [
+        0.08104,
+        0.08012,
+        0.07584,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.646,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9489712119102478,
+      "mean": [
+        0.73458,
+        0.73458,
+        0.73458,
+        1.0
+      ],
+      "std": [
+        0.09722,
+        0.09722,
+        0.09722,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.867,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.44999998807907104,
+      "peak": 1.0,
+      "mean": [
+        0.96455,
+        0.96455,
+        0.96455,
+        1.0
+      ],
+      "std": [
+        0.04925,
+        0.04925,
+        0.04925,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    },
+    {
+      "name": "NORMAL",
+      "type": "NORMAL",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.809,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.09385119378566742,
+      "peak": 1.0000100135803223,
+      "mean": [
+        0.498,
+        0.50048,
+        0.98817,
+        1.0
+      ],
+      "std": [
+        0.07162,
+        0.07942,
+        0.01592,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "BASE",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 2.405,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.0001000752963591367,
+      "peak": 0.6017590761184692,
+      "mean": [
+        0.11501,
+        0.11355,
+        0.10261,
+        1.0
+      ],
+      "std": [
+        0.07865,
+        0.07798,
+        0.07434,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "ROUGHNESS",
+      "type": "ROUGHNESS",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 1,
+      "seconds": 0.884,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.2800000011920929,
+      "peak": 0.9379346370697021,
+      "mean": [
+        0.73531,
+        0.73531,
+        0.73531,
+        1.0
+      ],
+      "std": [
+        0.09024,
+        0.09024,
+        0.09024,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023
+    },
+    {
+      "name": "AO_LOCAL",
+      "type": "EMIT",
+      "size": [
+        512,
+        512
+      ],
+      "samples": 2,
+      "seconds": 2.932,
+      "selected_to_active": true,
+      "high": 624962,
+      "low": 2,
+      "margin": 0,
+      "min": 0.5,
+      "peak": 1.0,
+      "mean": [
+        0.97388,
+        0.97388,
+        0.97388,
+        1.0
+      ],
+      "std": [
+        0.03658,
+        0.03658,
+        0.03658,
+        0.0
+      ],
+      "extrusion": 0.009,
+      "distance": 0.023,
+      "distance_ao": 0.015,
+      "ao_samples": 20
+    }
+  ],
+  "files": [
+    {
+      "name": "assets/cycles/aggregate_base.png",
+      "bytes": 2397913,
+      "sha256": "bb8ba4b0b3e2ef8d5de340b0fbfa5109ee452bbb2ea04d8d573edbbb1957fbdd",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "assets/cycles/aggregate_nra.png",
+      "bytes": 3244078,
+      "sha256": "de41653b017e9fa2717747931fec57fbf03109311fc04cae1aae8f094aa48914",
+      "size": [
+        1024,
+        1024
+      ],
+      "bits": 8,
+      "srgb": false
+    },
+    {
+      "name": "source/cycles/master/aggregate_base.png",
+      "bytes": 35639746,
+      "sha256": "2dc2453c791fbbd96007b7a09becfa7f50278a3846d427c02f10ee6d9c7fc94a",
+      "size": [
+        4096,
+        4096
+      ],
+      "bits": 8,
+      "srgb": true
+    },
+    {
+      "name": "source/cycles/master/aggregate_nra.png",
+      "bytes": 47107843,
+      "sha256": "1bbe2fd8bf614333ffa4253d54120aa6ffd7aaa0a0c0aa9a77d87f83c38a4cdd",
+      "size": [
+        4096,
+        4096
+      ],
+      "bits": 8,
+      "srgb": false
+    }
+  ],
+  "metres": 3.0,
+  "relief_metres": 0.014,
+  "tile": 512,
+  "halo": 24,
+  "tile_count": 64,
+  "grid_triangles_excluding_halo": 33554432,
+  "displacement": "asphalt_02_disp_4k.png",
+  "normal_agreement": [
+    {
+      "x": 0,
+      "y": 0,
+      "mean_dot": 0.9943704009056091,
+      "corr_u": 0.934160574967765,
+      "corr_v": 0.9442849386033583
+    },
+    {
+      "x": 512,
+      "y": 0,
+      "mean_dot": 0.9949095845222473,
+      "corr_u": 0.9330141839063493,
+      "corr_v": 0.9332177229528571
+    },
+    {
+      "x": 1024,
+      "y": 0,
+      "mean_dot": 0.9947191476821899,
+      "corr_u": 0.9197020128766007,
+      "corr_v": 0.9280787086766847
+    },
+    {
+      "x": 1536,
+      "y": 0,
+      "mean_dot": 0.9940205812454224,
+      "corr_u": 0.9436145491628211,
+      "corr_v": 0.9560175390266958
+    },
+    {
+      "x": 2048,
+      "y": 0,
+      "mean_dot": 0.9923232793807983,
+      "corr_u": 0.947975693776845,
+      "corr_v": 0.9526676070951111
+    },
+    {
+      "x": 2560,
+      "y": 0,
+      "mean_dot": 0.994022786617279,
+      "corr_u": 0.9467111414333347,
+      "corr_v": 0.9501502305677674
+    },
+    {
+      "x": 3072,
+      "y": 0,
+      "mean_dot": 0.9944843649864197,
+      "corr_u": 0.9609052100313281,
+      "corr_v": 0.9622577849999008
+    },
+    {
+      "x": 3584,
+      "y": 0,
+      "mean_dot": 0.9938338398933411,
+      "corr_u": 0.9527831490040144,
+      "corr_v": 0.958286967783654
+    },
+    {
+      "x": 0,
+      "y": 512,
+      "mean_dot": 0.99434494972229,
+      "corr_u": 0.9355265197225836,
+      "corr_v": 0.9461854878177884
+    },
+    {
+      "x": 512,
+      "y": 512,
+      "mean_dot": 0.9949544668197632,
+      "corr_u": 0.9376947444608353,
+      "corr_v": 0.9395069178096616
+    },
+    {
+      "x": 1024,
+      "y": 512,
+      "mean_dot": 0.9942785501480103,
+      "corr_u": 0.9417418796871924,
+      "corr_v": 0.948481163977288
+    },
+    {
+      "x": 1536,
+      "y": 512,
+      "mean_dot": 0.9954705834388733,
+      "corr_u": 0.9523954896148841,
+      "corr_v": 0.9609711609708754
+    },
+    {
+      "x": 2048,
+      "y": 512,
+      "mean_dot": 0.9947662949562073,
+      "corr_u": 0.9456425897907,
+      "corr_v": 0.9527425759649433
+    },
+    {
+      "x": 2560,
+      "y": 512,
+      "mean_dot": 0.9950768947601318,
+      "corr_u": 0.9581162979895278,
+      "corr_v": 0.9598828371723932
+    },
+    {
+      "x": 3072,
+      "y": 512,
+      "mean_dot": 0.9948536157608032,
+      "corr_u": 0.9609816614582964,
+      "corr_v": 0.9637953182847595
+    },
+    {
+      "x": 3584,
+      "y": 512,
+      "mean_dot": 0.9949636459350586,
+      "corr_u": 0.9571367919002954,
+      "corr_v": 0.9643213381536365
+    },
+    {
+      "x": 0,
+      "y": 1024,
+      "mean_dot": 0.9925191402435303,
+      "corr_u": 0.9274146925879344,
+      "corr_v": 0.935051237925322
+    },
+    {
+      "x": 512,
+      "y": 1024,
+      "mean_dot": 0.9946430325508118,
+      "corr_u": 0.9317346810258686,
+      "corr_v": 0.9345328789705182
+    },
+    {
+      "x": 1024,
+      "y": 1024,
+      "mean_dot": 0.9944506883621216,
+      "corr_u": 0.9530162969572448,
+      "corr_v": 0.9595850708929555
+    },
+    {
+      "x": 1536,
+      "y": 1024,
+      "mean_dot": 0.9939768314361572,
+      "corr_u": 0.9377182700989057,
+      "corr_v": 0.9477872616309951
+    },
+    {
+      "x": 2048,
+      "y": 1024,
+      "mean_dot": 0.994705080986023,
+      "corr_u": 0.9489567804841288,
+      "corr_v": 0.9536515009637967
+    },
+    {
+      "x": 2560,
+      "y": 1024,
+      "mean_dot": 0.9922797679901123,
+      "corr_u": 0.9449265735575276,
+      "corr_v": 0.9452814398354803
+    },
+    {
+      "x": 3072,
+      "y": 1024,
+      "mean_dot": 0.9913499355316162,
+      "corr_u": 0.94225854099831,
+      "corr_v": 0.9457941390672713
+    },
+    {
+      "x": 3584,
+      "y": 1024,
+      "mean_dot": 0.9937993288040161,
+      "corr_u": 0.948131233425077,
+      "corr_v": 0.9564379445130926
+    },
+    {
+      "x": 0,
+      "y": 1536,
+      "mean_dot": 0.9941180944442749,
+      "corr_u": 0.9472296919180514,
+      "corr_v": 0.9518553052021591
+    },
+    {
+      "x": 512,
+      "y": 1536,
+      "mean_dot": 0.9944814443588257,
+      "corr_u": 0.9417382803782812,
+      "corr_v": 0.9484790883038261
+    },
+    {
+      "x": 1024,
+      "y": 1536,
+      "mean_dot": 0.9949501156806946,
+      "corr_u": 0.9466940356339046,
+      "corr_v": 0.9544933963878107
+    },
+    {
+      "x": 1536,
+      "y": 1536,
+      "mean_dot": 0.9933739304542542,
+      "corr_u": 0.9381087860652718,
+      "corr_v": 0.94553394127127
+    },
+    {
+      "x": 2048,
+      "y": 1536,
+      "mean_dot": 0.9954057335853577,
+      "corr_u": 0.9549113990827863,
+      "corr_v": 0.9583315226375219
+    },
+    {
+      "x": 2560,
+      "y": 1536,
+      "mean_dot": 0.9932305812835693,
+      "corr_u": 0.948629502957758,
+      "corr_v": 0.9506442270224397
+    },
+    {
+      "x": 3072,
+      "y": 1536,
+      "mean_dot": 0.9924896359443665,
+      "corr_u": 0.9505258569827059,
+      "corr_v": 0.9548030798886192
+    },
+    {
+      "x": 3584,
+      "y": 1536,
+      "mean_dot": 0.9937035441398621,
+      "corr_u": 0.9534222787045028,
+      "corr_v": 0.9589479826976262
+    },
+    {
+      "x": 0,
+      "y": 2048,
+      "mean_dot": 0.9950495362281799,
+      "corr_u": 0.9588963875835653,
+      "corr_v": 0.9615848871424594
+    },
+    {
+      "x": 512,
+      "y": 2048,
+      "mean_dot": 0.9951602220535278,
+      "corr_u": 0.9446876251723062,
+      "corr_v": 0.9501498383080075
+    },
+    {
+      "x": 1024,
+      "y": 2048,
+      "mean_dot": 0.9943587779998779,
+      "corr_u": 0.9476453151841079,
+      "corr_v": 0.9543740208183198
+    },
+    {
+      "x": 1536,
+      "y": 2048,
+      "mean_dot": 0.9930157661437988,
+      "corr_u": 0.9442677140491302,
+      "corr_v": 0.9516306475109375
+    },
+    {
+      "x": 2048,
+      "y": 2048,
+      "mean_dot": 0.9952537417411804,
+      "corr_u": 0.9490208575151315,
+      "corr_v": 0.9559274328248614
+    },
+    {
+      "x": 2560,
+      "y": 2048,
+      "mean_dot": 0.9937654733657837,
+      "corr_u": 0.9502921378431086,
+      "corr_v": 0.9499480119658388
+    },
+    {
+      "x": 3072,
+      "y": 2048,
+      "mean_dot": 0.9937503933906555,
+      "corr_u": 0.9557745308928487,
+      "corr_v": 0.9593404840224988
+    },
+    {
+      "x": 3584,
+      "y": 2048,
+      "mean_dot": 0.9941824674606323,
+      "corr_u": 0.9553981882955441,
+      "corr_v": 0.9613003422423041
+    },
+    {
+      "x": 0,
+      "y": 2560,
+      "mean_dot": 0.9941864013671875,
+      "corr_u": 0.94444563469461,
+      "corr_v": 0.9474055921674
+    },
+    {
+      "x": 512,
+      "y": 2560,
+      "mean_dot": 0.9949299097061157,
+      "corr_u": 0.9432304151892367,
+      "corr_v": 0.9492914739781122
+    },
+    {
+      "x": 1024,
+      "y": 2560,
+      "mean_dot": 0.99461829662323,
+      "corr_u": 0.9500014301518827,
+      "corr_v": 0.9553544955336433
+    },
+    {
+      "x": 1536,
+      "y": 2560,
+      "mean_dot": 0.9939629435539246,
+      "corr_u": 0.9503237015826296,
+      "corr_v": 0.9565085427953056
+    },
+    {
+      "x": 2048,
+      "y": 2560,
+      "mean_dot": 0.9943593144416809,
+      "corr_u": 0.9423229795882195,
+      "corr_v": 0.9459036791063482
+    },
+    {
+      "x": 2560,
+      "y": 2560,
+      "mean_dot": 0.993327796459198,
+      "corr_u": 0.948688218384284,
+      "corr_v": 0.9489202386476854
+    },
+    {
+      "x": 3072,
+      "y": 2560,
+      "mean_dot": 0.9934982061386108,
+      "corr_u": 0.9530865366638838,
+      "corr_v": 0.9557196196389969
+    },
+    {
+      "x": 3584,
+      "y": 2560,
+      "mean_dot": 0.9949623942375183,
+      "corr_u": 0.9526505288896719,
+      "corr_v": 0.9591719035526272
+    },
+    {
+      "x": 0,
+      "y": 3072,
+      "mean_dot": 0.9939162135124207,
+      "corr_u": 0.9282023365021429,
+      "corr_v": 0.9330536128973822
+    },
+    {
+      "x": 512,
+      "y": 3072,
+      "mean_dot": 0.9948668479919434,
+      "corr_u": 0.932644628007675,
+      "corr_v": 0.9303783207359727
+    },
+    {
+      "x": 1024,
+      "y": 3072,
+      "mean_dot": 0.9953368306159973,
+      "corr_u": 0.9275237778030555,
+      "corr_v": 0.937367747840325
+    },
+    {
+      "x": 1536,
+      "y": 3072,
+      "mean_dot": 0.9952507019042969,
+      "corr_u": 0.9529867103037849,
+      "corr_v": 0.9618984868619896
+    },
+    {
+      "x": 2048,
+      "y": 3072,
+      "mean_dot": 0.9942878484725952,
+      "corr_u": 0.955007507237091,
+      "corr_v": 0.9596733575006594
+    },
+    {
+      "x": 2560,
+      "y": 3072,
+      "mean_dot": 0.9939467310905457,
+      "corr_u": 0.9480441840139939,
+      "corr_v": 0.9483483493392707
+    },
+    {
+      "x": 3072,
+      "y": 3072,
+      "mean_dot": 0.9941174387931824,
+      "corr_u": 0.9504949120421358,
+      "corr_v": 0.9491170095836543
+    },
+    {
+      "x": 3584,
+      "y": 3072,
+      "mean_dot": 0.9945080280303955,
+      "corr_u": 0.9431899655330295,
+      "corr_v": 0.9514632965260251
+    },
+    {
+      "x": 0,
+      "y": 3584,
+      "mean_dot": 0.9948177933692932,
+      "corr_u": 0.936540552428653,
+      "corr_v": 0.947211743927602
+    },
+    {
+      "x": 512,
+      "y": 3584,
+      "mean_dot": 0.9944753646850586,
+      "corr_u": 0.9370321662758622,
+      "corr_v": 0.9372813107417564
+    },
+    {
+      "x": 1024,
+      "y": 3584,
+      "mean_dot": 0.9942659139633179,
+      "corr_u": 0.9160198099494637,
+      "corr_v": 0.9227693500545021
+    },
+    {
+      "x": 1536,
+      "y": 3584,
+      "mean_dot": 0.9946112036705017,
+      "corr_u": 0.9397966777233522,
+      "corr_v": 0.9517962636310342
+    },
+    {
+      "x": 2048,
+      "y": 3584,
+      "mean_dot": 0.9929547905921936,
+      "corr_u": 0.937789399160174,
+      "corr_v": 0.9443377540210293
+    },
+    {
+      "x": 2560,
+      "y": 3584,
+      "mean_dot": 0.9941198825836182,
+      "corr_u": 0.9443725045965041,
+      "corr_v": 0.9453242421126152
+    },
+    {
+      "x": 3072,
+      "y": 3584,
+      "mean_dot": 0.9946097135543823,
+      "corr_u": 0.9581644472133567,
+      "corr_v": 0.9583427653524833
+    },
+    {
+      "x": 3584,
+      "y": 3584,
+      "mean_dot": 0.9948068261146545,
+      "corr_u": 0.9474426437736975,
+      "corr_v": 0.9530089469451872
+    }
+  ]
+}
