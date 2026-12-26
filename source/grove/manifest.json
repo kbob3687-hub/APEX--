@@ -1,0 +1,134 @@
+{
+  "publisher": "tevy",
+  "homepage": "https://tevy.dev/",
+  "license": "CC0-1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sources": [
+    {
+      "file": "models/hazel-shrub.glb",
+      "asset": "https://tevy.dev/models/hazel-shrub",
+      "download": "https://tevy.dev/models/hazel-shrub/v1/lod0.glb",
+      "bytes": 842352,
+      "sha256": "25408075168c11a8642abf2e90327f916af7075a4f57b33b18223f40c7bb79b6"
+    },
+    {
+      "file": "models/italian-cypress-mature.glb",
+      "asset": "https://tevy.dev/models/italian-cypress-mature",
+      "download": "https://tevy.dev/models/italian-cypress-mature/v1/lod0.glb",
+      "bytes": 3716344,
+      "sha256": "f5ae45200909beb774d19f74acdf2453ab8ff74acff766eae54b559929192e7d"
+    },
+    {
+      "file": "models/italian-cypress-mature_lod2.glb",
+      "asset": "https://tevy.dev/models/italian-cypress-mature",
+      "download": "https://tevy.dev/models/italian-cypress-mature/v1/lod2.glb",
+      "bytes": 431832,
+      "sha256": "23f498b200a12160e947dc43df0e3143f376d31fe7376ebb1481b67c9bfb8e71"
+    },
+    {
+      "file": "models/juniper-shrub.glb",
+      "asset": "https://tevy.dev/models/juniper-shrub",
+      "download": "https://tevy.dev/models/juniper-shrub/v1/lod0.glb",
+      "bytes": 1111112,
+      "sha256": "03ad06d536ea3d36d9e320d7f104f335b46ac81a489b0145e51965b0b99bd8c9"
+    },
+    {
+      "file": "models/lavender-clump.glb",
+      "asset": "https://tevy.dev/models/lavender-clump",
+      "download": "https://tevy.dev/models/lavender-clump/v1/lod0.glb",
+      "bytes": 184004,
+      "sha256": "488c37de06ca62cf60d2ae332247769d9985098cbb4656ca17a6e8870f26d9f8"
+    },
+    {
+      "file": "models/meadow-grass-patch.glb",
+      "asset": "https://tevy.dev/models/meadow-grass-patch",
+      "download": "https://tevy.dev/models/meadow-grass-patch/v1/lod0.glb",
+      "bytes": 928372,
+      "sha256": "9eae3876877776adb5e52a6a627b2567e205a9c4a608a68a9dbbbc1a485c36c8"
+    },
+    {
+      "file": "models/norway-spruce.glb",
+      "asset": "https://tevy.dev/models/norway-spruce",
+      "download": "https://tevy.dev/models/norway-spruce/v1/lod0.glb",
+      "bytes": 4735960,
+      "sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7"
+    },
+    {
+      "file": "models/olive-tree.glb",
+      "asset": "https://tevy.dev/models/olive-tree",
+      "download": "https://tevy.dev/models/olive-tree/v1/lod0.glb",
+      "bytes": 3725136,
+      "sha256": "349798b201f5754e2028b7eed7020a51e7fc75ac84bb8691907b899047366eba"
+    },
+    {
+      "file": "models/plane-tree.glb",
+      "asset": "https://tevy.dev/models/plane-tree",
+      "download": "https://tevy.dev/models/plane-tree/v1/lod0.glb",
+      "bytes": 4209764,
+      "sha256": "c32b9fe0ec875a7adaca31fb5e0b5a7a7afb042d5518515c6de5813c7459f2cc"
+    },
+    {
+      "file": "models/plane-tree_lod2.glb",
+      "asset": "https://tevy.dev/models/plane-tree",
+      "download": "https://tevy.dev/models/plane-tree/v1/lod2.glb",
+      "bytes": 563224,
+      "sha256": "76001c5667fb27e2e3da3d9b512ab33a2108dd67bb98231ec69f55f069158da2"
+    },
+    {
+      "file": "models/red-oat-grass-clump.glb",
+      "asset": "https://tevy.dev/models/red-oat-grass-clump",
+      "download": "https://tevy.dev/models/red-oat-grass-clump/v1/lod0.glb",
+      "bytes": 243916,
+      "sha256": "ec0a0519ac57da7654c25511ed29e4f03bfd3b7ebe641f6be75c6ce6b3b454f1"
+    },
+    {
+      "file": "models/scots-pine.glb",
+      "asset": "https://tevy.dev/models/scots-pine",
+      "download": "https://tevy.dev/models/scots-pine/v1/lod0.glb",
+      "bytes": 4342348,
+      "sha256": "937d65ec30f47b72800e684d9cb1c1b4524bcfbb1bcd65bd4532c1e28dd47f7b"
+    },
+    {
+      "file": "models/scots-pine_lod2.glb",
+      "asset": "https://tevy.dev/models/scots-pine",
+      "download": "https://tevy.dev/models/scots-pine/v1/lod2.glb",
+      "bytes": 317720,
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b"
+    },
+    {
+      "file": "models/silver-birch.glb",
+      "asset": "https://tevy.dev/models/silver-birch",
+      "download": "https://tevy.dev/models/silver-birch/v1/lod0.glb",
+      "bytes": 4651496,
+      "sha256": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b"
+    },
+    {
+      "file": "models/silver-birch_lod2.glb",
+      "asset": "https://tevy.dev/models/silver-birch",
+      "download": "https://tevy.dev/models/silver-birch/v1/lod2.glb",
+      "bytes": 567360,
+      "sha256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92"
+    },
+    {
+      "file": "models/umbrella-acacia.glb",
+      "asset": "https://tevy.dev/models/umbrella-acacia",
+      "download": "https://tevy.dev/models/umbrella-acacia/v1/lod0.glb",
+      "bytes": 3125044,
+      "sha256": "f7115bf5842f7e54ac953f0b118cdd460f184ab5c40e4084c588215b12cbccb8"
+    },
+    {
+      "file": "models/wildflower-patch.glb",
+      "asset": "https://tevy.dev/models/wildflower-patch",
+      "download": "https://tevy.dev/models/wildflower-patch/v1/lod0.glb",
+      "bytes": 586924,
+      "sha256": "8fd2262da4a62e4d16c97f4bfd24c0aff1498f08fa34c3245cee13a40aefc096"
+    },
+    {
+      "file": "models/young-spruce.glb",
+      "asset": "https://tevy.dev/models/young-spruce",
+      "download": "https://tevy.dev/models/young-spruce/v1/lod0.glb",
+      "bytes": 1088660,
+      "sha256": "13b6e8804fca9fc62bac48634dc8978c49855c692ecefdf03f7d69ebc6739fe3"
+    }
+  ]
+}

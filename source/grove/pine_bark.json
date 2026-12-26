@@ -1,0 +1,34 @@
+{
+  "title": "Pine Bark",
+  "authors": {
+    "Dimitrios Savva": "All"
+  },
+  "license": "CC0 https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/pine_bark",
+  "files": [
+    {
+      "name": "Diffuse",
+      "path": "assets/pine_bark_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_diff_1k.jpg",
+      "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab"
+    },
+    {
+      "name": "nor_gl",
+      "path": "assets/pine_bark_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_nor_gl_1k.jpg",
+      "sha256": "666e5f175a010f12577687dd8029125bff99110e6a97958afb295b34266437db"
+    },
+    {
+      "name": "Diffuse",
+      "path": "source/hd/pine_bark_diff_4k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/pine_bark/pine_bark_diff_4k.jpg",
+      "sha256": "ee29dfafa102dfec9c54753c42b4d0813f6f4b642975c493dd847da8fc02a5d5"
+    },
+    {
+      "name": "nor_gl",
+      "path": "source/hd/pine_bark_nor_gl_4k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/pine_bark/pine_bark_nor_gl_4k.jpg",
+      "sha256": "de75047a450de79ed9d33ad84995f7eea08ea37a40d921b428ecdd6e813bc1b3"
+    }
+  ]
+}
