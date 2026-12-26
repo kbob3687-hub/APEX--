@@ -1,0 +1,185 @@
+[
+  {
+    "asset": "Asphalt 02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "url": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/asphalt_02_diff_4k.jpg",
+        "bytes": 11654128,
+        "sha256": "d1601354507b6c4a46aa741b9134f9f23f738596a2bdcd20792e50ca554018e0"
+      },
+      {
+        "path": "source/hd/asphalt_02_nor_gl_4k.jpg",
+        "bytes": 17407651,
+        "sha256": "7b62b8f4eb9b365e403a06152e4fadaabf51b584b0a3bf9dbae28632edee5791"
+      },
+      {
+        "path": "assets/asphalt_02_diff_1k.jpg",
+        "bytes": 731707,
+        "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+      },
+      {
+        "path": "assets/asphalt_02_nor_gl_1k.jpg",
+        "bytes": 1240122,
+        "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+      },
+      {
+        "path": "assets/asphalt_02_rough_1k.jpg",
+        "bytes": 544032,
+        "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+      },
+      {
+        "path": "source/hd/asphalt_02_rough_4k.jpg",
+        "bytes": 8506335,
+        "sha256": "62e0461c25fe1cb411abf8ef3afaf080e16bf96ef7fd2acd180e9867ce95aabd"
+      }
+    ]
+  },
+  {
+    "asset": "Sparse Grass",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "url": "https://polyhaven.com/a/sparse_grass",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/sparse_grass_diff_4k.jpg",
+        "bytes": 13803613,
+        "sha256": "115cdde3b995d91024859533585c2472d512679a47089d9dc17aaaa8c202f1a7"
+      },
+      {
+        "path": "assets/sparse_grass_diff_1k.jpg",
+        "bytes": 955945,
+        "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617"
+      }
+    ]
+  },
+  {
+    "asset": "Gravel Road",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "url": "https://polyhaven.com/a/gravel_road",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/gravel_road_diff_4k.jpg",
+        "bytes": 12057363,
+        "sha256": "0d75cdf01701f0edd29f15b8e3f0e09fc3c837bf35bb41b0ff5bdf985c6de400"
+      },
+      {
+        "path": "assets/gravel_road_diff_1k.jpg",
+        "bytes": 684038,
+        "sha256": "bccbb077a825bdd0eb6f607939578a6ee549822824278fb3a828f6eed3d05d45"
+      }
+    ]
+  },
+  {
+    "asset": "Rock Face 03",
+    "authors": {
+      "Dario Barresi": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "url": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/rock_face_03_diff_4k.jpg",
+        "bytes": 15319503,
+        "sha256": "83148536c125cee3a2e2fc1368c8851ad4c87aef8b8bb35c5129d82d223effb3"
+      },
+      {
+        "path": "source/hd/rock_face_03_nor_gl_4k.jpg",
+        "bytes": 16283883,
+        "sha256": "b479761c4d48511f3c0bb8a27d948082c6d88ab584e38ff3791ca395d27a16ea"
+      },
+      {
+        "path": "assets/rock_face_03_diff_1k.jpg",
+        "bytes": 927082,
+        "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+      },
+      {
+        "path": "assets/rock_face_03_nor_gl_1k.jpg",
+        "bytes": 1146788,
+        "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+      }
+    ]
+  },
+  {
+    "asset": "Concrete Wall 004",
+    "authors": {
+      "Dario Barresi": "Processing",
+      "Charlotte Baglioni": "Photography"
+    },
+    "url": "https://polyhaven.com/a/concrete_wall_004",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/concrete_wall_004_diff_4k.jpg",
+        "bytes": 6183682,
+        "sha256": "13f4cbe62f22dff6086250a5e1d3e92a58b7a010707e4b48bd9dc87580dc3011"
+      },
+      {
+        "path": "assets/concrete_wall_004_diff_1k.jpg",
+        "bytes": 531968,
+        "sha256": "446261c8d9ae49e5ca9858fe590a71a53cbd3c3b5fcf54f6adcc5c14a649c14f"
+      }
+    ]
+  },
+  {
+    "asset": "Qwantani Sunset (Pure Sky)",
+    "authors": {
+      "Greg Zaal": "Photography",
+      "Jarod Guest": "Processing"
+    },
+    "url": "https://polyhaven.com/a/qwantani_sunset_puresky",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "source/hd/qwantani_sunset_puresky_4k.hdr",
+        "bytes": 16890545,
+        "sha256": "10ac5a0327925511e17fb0b6d903899265ffbb2b4a5ebdc9c66abec38778eddb"
+      },
+      {
+        "path": "assets/qwantani_sunset_puresky_2k.hdr",
+        "bytes": 4171959,
+        "sha256": "d66e08231e9c09ca40c6d035214ae8efb638782745c82addbb2a063fa32cabef"
+      }
+    ]
+  },
+  {
+    "asset": "Pine Bark",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "url": "https://polyhaven.com/a/pine_bark",
+    "license": "CC0 1.0",
+    "files": [
+      {
+        "path": "assets/pine_bark_diff_1k.jpg",
+        "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab",
+        "bytes": 837641
+      },
+      {
+        "path": "assets/pine_bark_nor_gl_1k.jpg",
+        "sha256": "666e5f175a010f12577687dd8029125bff99110e6a97958afb295b34266437db",
+        "bytes": 1178440
+      },
+      {
+        "path": "source/hd/pine_bark_diff_4k.jpg",
+        "sha256": "ee29dfafa102dfec9c54753c42b4d0813f6f4b642975c493dd847da8fc02a5d5",
+        "bytes": 11772992
+      },
+      {
+        "path": "source/hd/pine_bark_nor_gl_4k.jpg",
+        "sha256": "de75047a450de79ed9d33ad84995f7eea08ea37a40d921b428ecdd6e813bc1b3",
+        "bytes": 18446130
+      }
+    ]
+  }
+]
