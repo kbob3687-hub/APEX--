@@ -3,6 +3,8 @@ from pathlib import Path
 import argparse, hashlib, io, json, tarfile, os, re, shutil, subprocess, sys, tempfile, zipfile
 from guard import check_name, inspect_file
 from playcheck import play
+from datetime import datetime, timezone
+from preflight import scan
 
 REPO='kbob3687-hub/APEX--'
 URL='https://github.com/'+REPO
@@ -14,7 +16,7 @@ def command(*args):return subprocess.check_output(args).decode('utf8').strip()
 def github(*args):return command('gh',*args,'--repo',REPO)
 def read(ref,name):return subprocess.check_output(['git','show',ref+':'+name])
 def verify_tag(tag):
-    must(re.fullmatch(r'(?:coast-)?v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?',tag),'Expected version tag')
+    must(re.fullmatch(r'(?:coast-)?v[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9]+(?:\.[a-z0-9]+)*)?',tag),'Expected version tag')
 def pack(dest,tag,ref,game,shots,title,description):
     verify_tag(tag)
     must(re.fullmatch('[0-9a-f]{40}',ref),'full SHA required')
@@ -86,16 +88,32 @@ tevy 植被原型采用 CC0，见 https://tevy.dev/
     (dest/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8')
     print(tag,archive.stat().st_size,sha(archive),flush=True)
 
-def verify(dest,folder):
+def metadata(dest):
     meta=json.loads((dest/'manifest.json').read_bytes())
+    verify_tag(meta['tag'])
+    must(re.fullmatch('[a-f0-9]{40}',meta.get('ref','')),'source commit')
+    must(meta['entry'] in ('Fuji.html','APEX.html'),'unknown entry')
     stem='APEX-'+meta['tag']
     must(set(meta['assets'])=={stem+s for s in ('.zip','.sha256','-drive.png','-view.png')},'asset list')
+    for digest in [meta['player'],meta['notes'],*meta['assets'].values()]:
+        must(re.fullmatch('[a-f0-9]{64}',digest),'invalid digest')
+    return meta
+
+def verify(dest,folder):
+    meta=metadata(dest)
+    stem='APEX-'+meta['tag']
     for name,d in meta['assets'].items():
         check_name(name)
+        must(not (folder/name).is_symlink(),'unexpected link')
         must(sha(folder/name)==d,'asset changed '+name)
     sums=(folder/(stem+'.sha256')).read_text('ascii').splitlines()
     must(len(sums)==3 and set(sums)=={d+'  '+n for n,d in meta['assets'].items() if not n.endswith('.sha256')},'checksum list')
     with zipfile.ZipFile(folder/(stem+'.zip')) as z:
+        must(len({n.casefold() for n in z.namelist()})==len(z.infolist()),'duplicate member')
+        for member in z.infolist():
+            check_name(member.filename)
+            must(member.filename.startswith(stem+'/') and not member.is_dir() and
+                 (member.external_attr>>16)&0o170000 != 0o120000,'unexpected archive entry')
         must(z.testzip() is None,'CRC mismatch')
         listing=z.read(stem+'/SHA256SUMS.txt').decode().splitlines()
         must(len(listing)+1==len(z.namelist()),'file count')
@@ -108,6 +126,12 @@ def verify(dest,folder):
             wanted.add(member)
         must(wanted==set(z.namelist()),'unlisted files')
         must(meta['player']+'  '+meta['entry'] in listing,'entry hash')
+        required=['开始.txt','启动游戏.cmd','LICENSE','source/three-LICENSE.txt','第三方声明.txt']
+        if meta['entry']=='Fuji.html':
+            required.extend(['travel/NOTICE.md','travel/License-COPDEM-30.pdf',
+                             'travel/assets/terrain/plan.gz','travel/src/region.js'])
+        must(all(stem+'/'+name in wanted for name in required),'missing launcher or credits')
+        must(meta['entry'].encode() in z.read(stem+'/启动游戏.cmd'),'incorrect launcher')
     return meta
 
 def remote(tag,ref):
@@ -118,6 +142,7 @@ def upload(dest):
     art=dest/'assets'
     m=verify(dest,art)
     must(command('git','rev-parse','HEAD')==m['ref'],'publish from the reviewed commit')
+    scan(m['ref'])
     must(command('git','ls-remote',URL+'.git','refs/heads/main').split()[0]==m['ref'],'push reviewed public main before release')
     for file in [dest/'notes.md',*(art/name for name in m['assets'])]:
         must(not file.is_symlink() and not inspect_file(file),'check release file '+file.name)
@@ -154,19 +179,25 @@ def upload(dest):
         github('release','upload',tag,str(art/name))
     v=details()
     must(validate(v)==set(m['assets']),'missing artifacts')
-    if v['isDraft']:github('release','edit',tag,'--draft=false','--latest')
+    if v['isDraft']:
+        flags=['--prerelease','--latest=false'] if '-' in tag.removeprefix('coast-') else []
+        github('release','edit',tag,'--draft=false',*flags)
     v=details()
     must(not v['isDraft'] and validate(v)==set(m['assets']),'not published')
     print(v['url'],flush=True)
 
 def download(dest,folder):
-    m=json.loads((dest/'manifest.json').read_bytes())
+    m=metadata(dest)
     tag=m['tag'];verify_tag(tag)
     must(remote(tag,m['ref']),'tag mismatch')
+    must(not folder.is_symlink() and not folder.is_junction(),'linked download directory')
     folder.mkdir(parents=True,exist_ok=True)
+    reused={}
     for name,digest in m['assets'].items():
         check_name(name)
         target=folder/name
+        must(not target.is_symlink(),'linked download')
+        reused[name]=target.stat().st_size if target.exists() else 0
         if not target.exists() or sha(target)!=digest:
             original=dest/'assets'/name
             if original.is_file() and shutil.which('curl'):
@@ -188,7 +219,16 @@ def download(dest,folder):
             if target.exists():
                 with z.open(e) as f:must(sha(target)==hashlib.file_digest(f,'sha256').hexdigest(),'different file on disk')
             else:z.extract(e,folder)
-    play(folder/stem/m['entry'],folder/'smoke')
+    smoke=folder/'smoke'
+    must(not smoke.is_symlink() and not smoke.is_junction(),'linked capture directory')
+    play(folder/stem/m['entry'],smoke)
+    result=json.loads((smoke/'play.json').read_bytes())
+    must(result['offline'] and not result['errors'] and result['sha256']==m['player'],'offline check failed')
+    receipt=dict(tag=tag,ref=m['ref'],assets=m['assets'],play=result,reused_bytes=reused,
+                 checked_at=datetime.now(timezone.utc).isoformat())
+    with tempfile.NamedTemporaryFile(dir=dest,delete=False) as tmp:
+        tmp.write(json.dumps(receipt,indent=2).encode())
+    os.replace(tmp.name,dest/'verified.json')
     print('Verified from GitHub',tag,flush=True)
 
 def main():
@@ -208,6 +248,7 @@ def main():
         must(not dest.exists(),'choose an unused release directory')
         must(not command('git','status','--porcelain'),'commit source changes first')
         ref=command('git','rev-parse','HEAD')
+        scan(ref)
         fuji=args.game=='fuji'
         name='Fuji.html' if fuji else 'APEX.html'
         with tempfile.TemporaryDirectory(prefix='apex-build-') as tmp:
@@ -223,11 +264,21 @@ def main():
             play(work/name,work/'captures')
             pack(dest,args.tag,ref,work/name,work/'captures',args.title,args.description)
             verify(dest,dest/'assets')
+            must(not inspect_file(dest/'notes.md'),'review notes for sensitive data')
     elif args.command=='publish':
         must(json.loads((dest/'manifest.json').read_bytes())['tag']==args.tag,'wrong tag')
         upload(dest)
     if args.command!='prepare':
-        must(json.loads((dest/'manifest.json').read_bytes())['tag']==args.tag,'wrong tag')
+        manifest=dest/'manifest.json'
+        catalog=json.loads(Path(__file__).with_name('catalog.json').read_bytes())
+        if args.command=='verify' and not manifest.exists() and args.tag in catalog:
+            dest.mkdir(parents=True,exist_ok=True)
+            with manifest.open('x',encoding='utf8') as out:
+                json.dump(catalog[args.tag],out,indent=2,ensure_ascii=False)
+        m=metadata(dest)
+        must(m['tag']==args.tag,'wrong tag')
+        if args.tag in catalog:
+            must(m==catalog[args.tag],'published manifest mismatch')
         if args.keep_check:download(dest,dest/'recheck')
         else:
             with tempfile.TemporaryDirectory(prefix='apex-check-') as tmp:download(dest,Path(tmp))

@@ -1,0 +1,125 @@
+name: APEX releases
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Choose prepare first. Publish requires the reviewed prepare run ID.
+        required: true
+        type: choice
+        options: [prepare, verify, publish]
+      tag:
+        description: Release tag
+        required: true
+        type: string
+      game:
+        description: Map for prepare
+        type: choice
+        options: [fuji, coast]
+      title:
+        description: Title for prepare
+        type: string
+      description:
+        description: Release notes for prepare
+        type: string
+      run_id:
+        description: Reviewed prepare run ID for publish
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install -r tools/release/requirements.txt
+          python tools/release/checks.py
+          python tools/release/preflight.py
+      - name: Validate dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          python -c 'import os,sys; sys.path.insert(0,"tools/release"); import ship; ship.verify_tag(os.environ["TAG"])'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: inputs.operation == 'prepare'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build and test offline
+        if: inputs.operation == 'prepare'
+        env:
+          GAME: ${{ inputs.game }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+        run: |
+          python tools/release/ship.py prepare "$TAG" --game "$GAME" --title "$TITLE" --description "$DESCRIPTION"
+      - name: Save candidate for review
+        if: inputs.operation == 'prepare'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-${{ inputs.tag }}
+          path: release-out/${{ inputs.tag }}/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Verify a catalogued release
+        if: inputs.operation == 'verify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/release/ship.py verify "$TAG"
+          cat "release-out/$TAG/verified.json"
+
+  publish:
+    needs: review
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'publish' && github.repository == 'kbob3687-hub/APEX--'
+    permissions:
+      contents: write
+      actions: read
+    concurrency: apex-publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tools/release/requirements.txt
+      - name: Publish the exact reviewed candidate and verify GitHub downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python tools/release/candidate.py "$TAG" "$BUILD"
+          python tools/release/ship.py publish "$TAG"
+          cat "release-out/$TAG/verified.json"
+      - name: Keep checksums and verification records
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: receipt-${{ inputs.tag }}
+          path: |
+            release-out/${{ inputs.tag }}/manifest.json
+            release-out/${{ inputs.tag }}/verified.json
+          retention-days: 30

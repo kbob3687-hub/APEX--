@@ -1,5 +1,5 @@
 """Run the actual unmodified file URL offline with desktop Chrome."""
-import hashlib, io, time, json, sys
+import hashlib, io, time, json, os, sys
 from pathlib import Path
 from PIL import Image, ImageStat, ImageChops
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,10 @@ def play(file,out):
     out.mkdir(exist_ok=True,parents=True)
     fuji=file.name.startswith('Fuji')
     with sync_playwright() as p:
-        b=p.chromium.launch(channel='chrome',headless=True,args=['--enable-gpu'])
+        args=['--enable-gpu']
+        if os.environ.get('GITHUB_ACTIONS')=='true':
+            args+=['--use-angle=swiftshader','--enable-unsafe-swiftshader']
+        b=p.chromium.launch(channel='chrome',headless=True,args=args)
         try:
             page=b.new_page(viewport={'width':1280,'height':720},offline=True)
             errors=[]

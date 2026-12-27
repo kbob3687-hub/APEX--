@@ -29,8 +29,8 @@ def ranged(url,original,target,digest,block=2*1024*1024,*,runner=subprocess.run)
             expected=f.read(end-left)
         for attempt in range(7):
             pos=left+len(data)
-            request=runner(['curl','--fail','--silent','--location','--proto','=https',
-                '--connect-timeout','18','--max-time','210','--speed-limit','512','--speed-time','25',
+            request=runner(['curl','-q','--fail','--silent','--location','--proto','=https',
+                '--connect-timeout','18','--max-time','90','--speed-limit','2048','--speed-time','25',
                 '--max-filesize',str(block),'--range',f'{pos}-{end-1}',url],capture_output=True)
             piece=request.stdout
             if piece and expected[len(data):len(data)+len(piece)]==piece:

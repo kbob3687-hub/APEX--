@@ -43,6 +43,13 @@ DETAILS={k:re.compile(p) for k,p in TEXT.items()}
 def check_stream(raw, name):
     check_name(name)
     ext=PurePosixPath(name.lower()).suffix
+    found=set()
+    if ext in ('.png','.jpg','.jpeg','.webp'):
+        from PIL import Image
+        with Image.open(raw) as image:
+            if any(key in image.getexif() for key in (34853,315,42033,42037,40093)):
+                found.add('private-exif')
+        raw.seek(0)
     plain=ext in TEXT_FORMAT or ext=='' or name.endswith('LICENSE')
     with contextlib.ExitStack() as close:
         data=raw
@@ -57,7 +64,6 @@ def check_stream(raw, name):
             elif head[:7]!=b'BLENDER':raise ValueError('Unknown .blend compression')
         if ext=='.gz':data=close.enter_context(gzip.GzipFile(fileobj=raw))
         tail=b''
-        found=set()
         while chunk:=data.read(BLOCK):
             buf=tail+chunk
             tail=buf[-512:]

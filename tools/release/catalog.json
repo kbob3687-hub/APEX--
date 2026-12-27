@@ -1,0 +1,58 @@
+{
+  "v5.1.1": {
+    "title": "世界旅行 · 富士北麓光影版",
+    "ref": "b29871f50e885da978dfa021fcab1a4dd3647a3f",
+    "entry": "Fuji.html",
+    "tag": "v5.1.1",
+    "player": "a82c093e3df6b3031ec534cc05539bee481df1c3486fcf6122a98361fc459406",
+    "assets": {
+      "APEX-v5.1.1-drive.png": "ad22f586359709003a20dd7e03d337bf2cb6bdada9f2fdc229fc5385f88bbca6",
+      "APEX-v5.1.1-view.png": "91a5c65cbabac45cd86fa8023bb73b7c2ee08dd4d90920ef40adee22247a6708",
+      "APEX-v5.1.1.sha256": "1481333e70a6aeb6209306e68a3e5c82822b5ce49cee97b156cfc69d04324533",
+      "APEX-v5.1.1.zip": "6b54e2cf8460e4983a4a381a272a05c64d2bfec69a447dd875d768c06541c50a"
+    },
+    "notes": "797caa2171c5a754801d1c9d52bd3a28afc802d6e717e28aa6fbda1a1fcd884d"
+  },
+  "v5.1.0": {
+    "title": "世界旅行 · 富士北麓",
+    "ref": "6cb1770ead4abc3299add11a1d50ce9f83a427e7",
+    "entry": "Fuji.html",
+    "tag": "v5.1.0",
+    "player": "066ce94a6afe75c26c05142490a6c634cd689df9f7c1d5574074f947d320689a",
+    "assets": {
+      "APEX-v5.1.0-drive.png": "8813d831308760eae880262867a49a17a77be062b4c9520ca0f5ffc4d838473c",
+      "APEX-v5.1.0-view.png": "4bc86ceaf41f21ed7a5e0a5edcc22c118d91c2c2365bc62b5d708a9da476838e",
+      "APEX-v5.1.0.sha256": "12e0ae573c550bc7e59d1513399c33e1f030a2b90a37bd3e293f5fbadc41a986",
+      "APEX-v5.1.0.zip": "c071f704544496852d381d9adaf77303fa6b9795daa5ba39867c840d4f8478b0"
+    },
+    "notes": "6d8c7065e4b16ddcfd02a989abfffa5a953d63d7e2477e388c8c8ea386c34b46"
+  },
+  "v4.0.0": {
+    "title": "APEX IV · 暮色海岸",
+    "ref": "f22ce8b0b89d72bb711dcdb4e0b60b41a612ddc0",
+    "entry": "APEX.html",
+    "tag": "v4.0.0",
+    "player": "22e7148561ede2e13f1acea4cd90b648f54211fc1d355c5fa9f46329b6fc64db",
+    "assets": {
+      "APEX-v4.0.0-drive.png": "0418df8531ccf1ca01bced648453ab35139ed9521a750dcd6b93e94bcdf65ae9",
+      "APEX-v4.0.0-view.png": "105268eec5077df029a3cffeb92cfdaa9a200aa83bb6c359c206c64c788cf63f",
+      "APEX-v4.0.0.sha256": "979bf42165be7ba0deb076f67c5e4a5d570f9b56a404a62379bbf0987035a707",
+      "APEX-v4.0.0.zip": "4e9fd828f0e99942a829bf6b966dbda0365a03daea8cb1a6aa7eaca0a5009ffa"
+    },
+    "notes": "7835f56ca619813e2d33e7cc542621e456f8f9034a3212458612f0f966927164"
+  },
+  "coast-v5.0.0": {
+    "title": "APEX V · 城市与海岸",
+    "ref": "5339ab33150f498928dd82eebde46151bf143399",
+    "entry": "APEX.html",
+    "tag": "coast-v5.0.0",
+    "player": "212fbf6bb2bea2a162d6a6ef318a9ff578bdf0aeffb9f901cb5c2a30ae0436db",
+    "assets": {
+      "APEX-coast-v5.0.0-drive.png": "60b517e0e72f059c4565bac39017b8410d3c4de8073046ed96117418abb17c31",
+      "APEX-coast-v5.0.0-view.png": "5d6366a908175c530152efa5c171f4c068d41a42dfd29c23e7f68419b3d6e783",
+      "APEX-coast-v5.0.0.sha256": "33982bd2e609ca68b5778d7eaafc99a7f8100de85c96d5a64c2ca6287a59ff31",
+      "APEX-coast-v5.0.0.zip": "c1064c056169d19c97eb2570b0eb949770741daeb32a7d5be113fcb2e4d17c06"
+    },
+    "notes": "3c07ea5b3e5bd7ba23591f88543f5f61c1d5622844d42b347a914915e50b9802"
+  }
+}
