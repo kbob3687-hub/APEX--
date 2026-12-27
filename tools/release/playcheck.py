@@ -48,9 +48,18 @@ def play(file,out):
                 page.keyboard.up('w')
             change=sum(ImageStat.Stat(ImageChops.difference(parked,driving).crop((180,130,1100,550))).mean)/3
             if change<1 or fuji and int(speed)<1:raise RuntimeError(('no driving',change,speed))
+            if fuji:
+                # The game rejects P while moving. R resets to the road in park.
+                page.keyboard.press('r')
+                page.wait_for_function("""() =>
+                    document.querySelector('#gear').textContent === 'P' &&
+                    Number(document.querySelector('#speed').textContent) <= 1
+                """, polling='raf')
             page.keyboard.press('p')
             page.wait_for_timeout(800)
-            if fuji:page.locator('#landShot').click()
+            if fuji:
+                page.locator('body[data-screen="photo"] #landShot').click()
+                page.locator('#landShot[aria-pressed="true"]').wait_for(state='visible')
             else:page.keyboard.press('h')
             page.wait_for_timeout(720)
             photo=shot('view')

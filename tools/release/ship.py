@@ -42,7 +42,7 @@ tevy 植被原型采用 CC0，见 https://tevy.dev/
         for name in ('travel/NOTICE.md','travel/License-COPDEM-30.pdf','travel/assets/terrain/plan.gz','travel/src/region.js'):
             files[name]=read(ref,name)
     elif tag!='v4.0.0':files['上路指南.txt']=read(ref,'上路指南.txt')
-    more='\n地图 © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright\n请保留 travel/NOTICE.md 的数据署名及授权要求。' if travel else ''
+    more='\n富士北麓须先停稳，再按 P 进入摄影模式。R 可将车辆复位至车道并驻车。\n地图 © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright\n请保留 travel/NOTICE.md 的数据署名及授权要求。' if travel else ''
     files['开始.txt']=(title+'\n'+description+'\n\n完整解压后双击「启动游戏.cmd」。也可用 Chrome 或 Edge 直接打开 '+game.name+'。需要 WebGL 2 与硬件加速。\nW 加速，S 制动，A / D 转向，空格手刹，P 拍照。'+more+'\n\n'+URL+'/tree/'+ref+'\n').encode('utf-8-sig')
     files[game.name]=game.read_bytes()
     files['SHA256SUMS.txt']=''.join(hashlib.sha256(v).hexdigest()+'  '+n+'\n' for n,v in sorted(files.items())).encode()
