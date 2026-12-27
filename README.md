@@ -34,7 +34,7 @@
 
 ## 版本维护
 
-[打包、草稿发布与回下载验证](tools/release/README.md) · [全部发行版](https://github.com/kbob3687-hub/APEX--/releases)
+[打包与发布说明](tools/release/README.md) · [GitHub Actions](https://github.com/kbob3687-hub/APEX--/actions/workflows/release.yml) · [历版校验清单](tools/release/catalog.json)
 
 ## 本地构建
 

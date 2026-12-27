@@ -31,13 +31,21 @@ def play(file,out):
                 return im
             shot('menu')
             start.click()
+            if fuji:page.locator('#speed').wait_for(state='visible')
             page.wait_for_timeout(900)
             parked=shot('parked')
             page.keyboard.down('w')
-            page.wait_for_timeout(2750)
-            speed=page.locator('#speed').inner_text() if fuji else None
-            driving=shot('drive')
-            page.keyboard.up('w')
+            try:
+                page.wait_for_timeout(2750)
+                if fuji:
+                    # Software rendering can take seconds per frame. Require actual movement.
+                    page.wait_for_function(
+                        "() => Number(document.querySelector('#speed').textContent) >= 10",
+                        polling='raf',timeout=180000)
+                speed=page.locator('#speed').inner_text() if fuji else None
+                driving=shot('drive')
+            finally:
+                page.keyboard.up('w')
             change=sum(ImageStat.Stat(ImageChops.difference(parked,driving).crop((180,130,1100,550))).mean)/3
             if change<1 or fuji and int(speed)<1:raise RuntimeError(('no driving',change,speed))
             page.keyboard.press('p')

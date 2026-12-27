@@ -7,12 +7,24 @@
 - 每轮美术改动先将母版、源纹理和处理脚本独立归档并记录哈希。新增素材需复核许可和署名。离线分发包含原始数据或衍生库时单独列出授权范围。文件扫描只能提供线索，无法替代人工核对。
 - 旧版原始提交与公开树对应关系见 [版本溯源](../../VERSIONS.md)。本地已有 `v5.0.0`，故公开版命名为 `coast-v5.0.0`。仅运行包可直接启动，GitHub 自动生成的源码归档需要构建。
 
-## 准备
+## GitHub 上打包和发布
+
+[打开 APEX releases](https://github.com/kbob3687-hub/APEX--/actions/workflows/release.yml)，在 `main` 选择 Run workflow。推送和拉取请求只运行检查。公开仓库的运行日志和候选包可能被其他人读取，提交前先检查许可和个人信息。
+
+1. 选择 `prepare`，填写新的 tag、地图、标题和介绍。脚本安装锁定的依赖、测试、离线试驾、生成截图并打包。此步不会创建标签或 Release。候选包 `candidate-版本号` 保留一天。
+2. 下载候选包，复核 `notes.md`、两张实机图、许可、校验文件和解压后的实际游戏。确认可公开后，从该次运行网址的末尾复制数字 ID。
+3. 再次选择 Run workflow，选 `publish`。填写相同的 tag 和上一步的 run_id。发布任务只接受本仓库这个工作流从同一个 main 提交生成的成功候选包。若 main 变更或候选过期，重新准备和审核。成功后保留小型清单和复验记录 30 天。
+4. 将回验通过的 `manifest.json` 按 tag 加入 [catalog.json](catalog.json)，只提交清单并更新 [版本溯源](../../VERSIONS.md)。此后可以选择 `verify`，只填 tag 即可独立复验。新版本加入目录前可使用下文的本地命令和保留的清单复验。
+
+公开前在本地执行 `python tools/release/preflight.py`。工具逐提交检查光影版公开快照之后的新增和修改文件，拦截构建成品、私有母版、过大的新文件（≥ 50 MiB）、个人路径和非匿名 Git 邮箱。已推送的敏感数据无法靠事后运行 CI 保护。先做本地复核，再推送。
+
+## 本地准备
 
 使用 Python 3.12、Node.js 22 或 24、Git、Chrome、已登录目标仓库的 GitHub CLI。在可信的干净检出目录执行。Windows 可将 `python` 替换为 `py -3.12`。
 
 ```sh
-python -m pip install Pillow playwright zstandard
+python -m pip install -r tools/release/requirements.txt
+python tools/release/checks.py
 python tools/release/ship.py prepare v5.2.0 --game fuji --title "世界旅行 · 示例" --description "替换为本次版本介绍"
 ```
 
@@ -29,7 +41,14 @@ python tools/release/ship.py verify v5.2.0
 
 `publish` 仅在显式运行时执行。创建附注标签，先建草稿，上传四项附件并比对 GitHub SHA-256，全部通过后才公开。若网络中断，使用原目录再次执行相同命令，已验证的附件将跳过。遇到不同标签指针、不同的现有附件或上传残留会停止，留给维护者检查。
 
-发布命令会自动回下载，第二条命令可随时单独复验。回验包括远端标签、文件哈希、ZIP CRC、包内清单、断网启动、加速与摄影画面变化。测试直接打开 HTML，未模拟 Windows 文件管理器。脚本只回收自己新建的临时目录。发布完成后保留小型清单和记录，复核远端与独立备份后再自行决定是否清理 `release-out` 中的副本。
+发布命令会自动回下载，第二条命令可随时单独复验。回验包括远端标签、文件哈希、ZIP CRC、包内清单、许可文件、断网启动、加速与摄影画面变化。测试直接打开 HTML，未模拟 Windows 文件管理器。脚本只回收自己新建的临时目录。成功后保留小型的 `manifest.json`、`notes.md` 和 `verified.json`。最后一个文件记录上次成功的时间、入口哈希、浏览器和复用了多少已下载的数据。检查本次命令的退出状态以区分之前的记录。确认已有独立备份后再决定是否清理大文件。
+
+已收录版本可从全新检出复验。以下命令在临时目录下载附件，运行结束后只在 `release-out` 保留清单和结果。
+
+```sh
+python tools/release/ship.py verify coast-v5.0.0
+python tools/release/ship.py verify v5.1.1
+```
 
 
 ## 弱网回验
