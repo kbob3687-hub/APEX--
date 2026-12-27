@@ -12,3 +12,8 @@
 - 原始提交 `9d10003889679750b38f1c2e809c8eb8bcf71b4b`
 - APEX.html　`212fbf6bb2bea2a162d6a6ef318a9ff578bdf0aeffb9f901cb5c2a30ae0436db`
 
+## v5.1.0　世界旅行 · 富士北麓
+
+- 原始提交 `1487e8a2d64a12ccd042e1ac2c13adcbd15901ab`
+- Fuji.html　`066ce94a6afe75c26c05142490a6c634cd689df9f7c1d5574074f947d320689a`
+

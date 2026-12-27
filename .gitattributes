@@ -10,3 +10,9 @@
 /APEX.html binary linguist-generated=true
 /验收/** linguist-generated=true
 /assets/** linguist-vendored=true
+
+/Fuji.html binary linguist-generated=true
+/travel/assets/** linguist-generated=true
+/travel/geo/*.tif binary linguist-vendored=true
+/travel/geo/*.json linguist-vendored=true
+*.gz binary

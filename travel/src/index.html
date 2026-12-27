@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111e23"><meta name="color-scheme" content="dark">
+<title>APEX V　世界旅行　/　富士北麓</title>
+<style>body{margin:0;background:#101e23;color:#faf7eb;font:16px "Microsoft YaHei UI",sans-serif;overflow:hidden}#road{display:block;width:100vw;height:100vh}#load{position:fixed;z-index:200;inset:0;background:#101e23;display:grid;place-content:center}#load[hidden],[hidden]{display:none!important}</style>
+</head><body data-screen="loading">
+<canvas id="road"></canvas>
+<div id="grain"></div>
+<section id="load">
+  <div class="arrival"><i data-i="crest"></i><div class="latin">APEX　/　WORLD TOUR</div>
+  <h1>富士北麓</h1><div class="loading"><b id="track"></b></div>
+  <span id="step">读取日本地图</span><button id="retry" hidden>重新打开</button></div>
+</section>
+<div id="app" hidden>
+<header id="mast">
+  <button class="logotype" id="brand" aria-label="旅行首页"><span>APEX</span><em>V</em></button><span class="separator"></span><span class="subbrand">世界旅行</span>
+  <nav><button data-go="album"><i data-i="album"></i>旅行相册<span id="tally"></span></button><button data-go="settings"><i data-i="gear"></i>设置</button><button class="bare" data-go="full" title="全屏　F"><i data-i="full"></i></button></nav>
+</header>
+<section class="page" id="home" hidden>
+  <div id="homeveil"></div>
+  <div class="hero">
+    <div class="locality"><span class="flag"></span> 日本 <b> / </b> 山梨县 </div>
+    <h1>富士北麓</h1>
+    <div class="caption">MOUNT FUJI<span></span>YAMANASHI</div>
+    <div id="homeStats"><span>79.65 <small>km</small></span> 实地路网 <b></b><span id="stampCount">0 / 15</span> 纪念章</div>
+    <div class="pair"><button class="primary" id="start">开始驾驶<i data-i="arrow"></i></button><button class="frost" data-go="map"><i data-i="map"></i>旅行地图</button></div>
+    <button class="link" id="continue" hidden></button>
+  </div>
+  <div id="selectHome"><button id="prevPlace" aria-label="上一个出发点"><i data-i="left"></i></button>
+  <button id="pickPlace" data-go="map"><small id="departure">出发地　 /　 01</small><strong id="placeTitle"></strong></button>
+  <button id="nextPlace" aria-label="下一个出发点"><i data-i="right"></i></button></div>
+  <div class="foot"><a href="APEX.html" class="toSea"><i data-i="left"></i> APEX V　暮色海岸</a>
+    <button data-go="help">驾驶操作 <kbd>?</kbd></button><span class="space"></span>
+    <button data-go="credits">地图与素材</button>
+  </div>
+</section>
+<section class="page" id="drive" hidden>
+  <div id="navCard" hidden><span id="nextTurn"></span><span><strong id="nextMetre"></strong><em id="nextTitle"></em></span><span id="routeLength"></span></div>
+  <div id="location"><i data-i="pin"></i><div><strong id="local"></strong><span id="roadName"></span></div></div>
+  <div id="timebox"><span id="climate"></span><strong id="clock"></strong></div>
+  <div id="actionbar"><button data-go="pause" aria-label="暂停"><i data-i="pause"></i></button><button data-go="album" title="旅行相册　L"><i data-i="album"></i></button>
+    <button data-go="photo" title="停车拍照　P"><i data-i="camera"></i></button>
+    <button data-go="map" title="旅行地图　M"><i data-i="map"></i></button></div>
+  <button id="inset" data-go="map" aria-label="旅行地图"><canvas id="mini" width="296" height="296"></canvas><span><kbd>M</kbd> 地图</span></button>
+  <div id="roadAdvice" hidden></div>
+  <div id="tach">
+    <svg viewBox="0 0 200 178"><path d="M30 155A88 88 0 1 1 170 155" class="dial"/><path id="revs" d="M30 155A88 88 0 1 1 170 155" pathLength="100"/><path d="M42 151A76 76 0 0 0 158 151" class="dial fuel"/><path id="nitro" pathLength="100" d="M42 151A76 76 0 0 0 158 151"/></svg>
+    <div class="tachtext"><div id="gear"></div><div id="speed">0</div><div class="latin">KM/H</div></div>
+    <div id="turns"></div>
+  </div>
+  <div id="driveKeys"><span><kbd>P</kbd>拍照</span><span><kbd>C</kbd>视角</span><span><kbd>Esc</kbd>菜单</span></div>
+  <div id="approach" hidden></div>
+  <div id="touch" hidden>
+    <div><button data-pedal="KeyA">‹</button><button data-pedal="KeyD">›</button></div><div><button data-pedal="Space">手刹</button><button data-pedal="KeyS">刹</button><button data-pedal="KeyW">油</button></div>
+  </div>
+</section>
+<section class="page" id="map" hidden>
+  <aside id="routes">
+    <div class="pagehead"><button class="back" data-go="back" aria-label="返回"><i data-i="left"></i></button><h2>旅行地图</h2><small id="mapCount"></small></div>
+    <div id="itinerary">
+      <div id="placeSelect"><span id="marker"></span><div><h3 id="chosen"></h3><small id="chosenJP"></small></div></div>
+      <p id="description"></p>
+      <div id="tripInfo"></div>
+      <div class="choice" id="routing"><button id="short">距离优先</button><button id="fast">时间优先</button></div>
+      <div class="pair"><button class="primary" id="navigate"><i data-i="navigate"></i>设为目的地</button><button class="secondary" id="fly">从这里出发</button></div>
+      <button id="stopNav" class="link" hidden>取消当前导航</button>
+    </div>
+    <div id="siteHeading">沿途景点<span>选择地点或点选道路</span></div>
+    <div id="sites"></div>
+  </aside>
+  <div id="paper">
+    <canvas id="atlas"></canvas><div class="mapTip">拖动平移　·　滚轮缩放　·　点击道路选点</div>
+    <div id="mapButtons"><button id="centre" title="回到我的车"><i data-i="locate"></i></button><button id="all" title="地图全貌"><i data-i="full"></i></button><button id="fit" title="整段路线"><i data-i="route"></i></button><button id="zoomIn" aria-label="放大">＋</button><button id="zoomOut" aria-label="缩小">−</button></div>
+    <a class="mapcredit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    <div id="north">N<span></span></div>
+  </div>
+</section>
+<section class="page" id="photo" hidden>
+  <div id="thirds"></div>
+  <div id="photoControls">
+   <div id="photoTop"><button class="back" data-go="back"><i data-i="left"></i></button><span><b id="photoName"></b><small id="photoPosition"></small></span>
+     <button class="frost" data-go="album"><i data-i="album"></i>旅行相册</button></div>
+   <div class="exif" id="exif"></div>
+   <div id="captureControls">
+     <div id="lensMode" class="choice"><button id="carShot">车身环绕</button><button id="landShot">风景镜头</button></div>
+     <div id="captureSet">
+       <button class="metal" id="gridBtn" title="参考线　G"><i data-i="grid"></i></button>
+       <button id="shutter" title="保存到相册　Enter" aria-label="拍照"><b></b></button>
+       <button class="metal" id="resetShot" title="重置构图　R"><i data-i="reset"></i></button>
+     </div>
+     <div id="adjust"><label>焦距<input type="range" min="14" max="94" step=".5" id="fov"></label><label>曝光<input type="range" min="-1.6" max="1.6" step=".05" id="ev"></label><label>时刻<input type="range" min="0" max="23.98" step=".01" id="solar"></label></div>
+   </div>
+   <div class="photoTip">拖动取景　·　滚轮变焦　·　W A S D 移动　·　Q E 升降　·　T 天气　·　H 隐藏界面</div>
+  </div>
+</section>
+<section class="page" id="album" hidden>
+  <div class="archivehead"><button class="back" data-go="back"><i data-i="left"></i></button>
+  <h2>旅行相册</h2><div class="choice"><button id="photos">照片</button><button id="passport">纪念章</button></div><span class="space"></span>
+  <button class="secondary" id="export"><i data-i="save"></i>导出旅册</button></div>
+  <div id="collection"></div>
+  <div id="viewer" hidden><div class="preview"><img id="original" alt="游戏实拍"></div>
+  <div class="viewbar"><button class="back" id="closeViewer"><i data-i="left"></i></button><div><b id="caption"></b><small id="metadata"></small></div>
+  <span class="space"></span><button id="older" title="上一张"><i data-i="left"></i></button><button id="newer" title="下一张"><i data-i="right"></i></button><button id="download"><i data-i="save"></i>原图</button><button id="remove">删除</button></div></div>
+</section>
+<section class="page shade" id="overlay" hidden>
+ <div id="sheet"><div class="pagehead"><button class="back" data-go="back"><i data-i="left"></i></button><h2 id="heading"></h2><small>APEX　/　JP</small></div><div id="content"></div></div>
+</section>
+<div id="notice" hidden role="status"></div><div id="perf" hidden></div>
+<div id="stampPopup" hidden></div>
+<a id="source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+</div>
+<!--CARTRIDGE-->
+</body></html>
