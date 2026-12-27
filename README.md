@@ -9,6 +9,10 @@
 |APEX V · 城市与海岸|四款车、城市车流、车库和驾驶舱|[coast-v5.0.0](https://github.com/kbob3687-hub/APEX--/releases/tag/coast-v5.0.0)|
 |APEX IV · 暮色海岸|原版海岸、漂移、计时与动态天气|[v4.0.0](https://github.com/kbob3687-hub/APEX--/releases/tag/v4.0.0)|
 
+## 版本维护
+
+[打包、草稿发布与回下载验证](tools/release/README.md) · [全部发行版](https://github.com/kbob3687-hub/APEX--/releases)
+
 ## 本地构建
 
 需要 Node.js 22 或 24 及 npm。在根目录依次执行 `npm ci`、`npm test` 和 `npm run build`，生成 `APEX.html`。`npm run build:hd` 使用高清资产。键盘 W 加速，S 制动，A 和 D 转向，空格手刹，P 拍照。更多操作见 [上路指南](上路指南.txt)。
