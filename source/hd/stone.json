@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Marble Cliff 06",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "license": "CC0 1.0",
+    "url": "https://polyhaven.com/a/marble_cliff_06",
+    "scale_mm": [
+      8140.669822692871,
+      8140.56396484375
+    ],
+    "files": [
+      {
+        "path": "source/hd/marble_cliff_06_diff_4k.jpg",
+        "bytes": 11165061,
+        "sha256": "d6e3b0a8e88b517dfd2a7d9e814c3bbd8e6f992bd1070f31eac45bd92970d8c1",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_cliff_06/marble_cliff_06_diff_4k.jpg"
+      },
+      {
+        "path": "source/hd/marble_cliff_06_nor_gl_4k.jpg",
+        "bytes": 9901973,
+        "sha256": "37e8ce9c28ba431af7178ce841961ec6381259163bf83b8168a87e3619151ae9",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_cliff_06/marble_cliff_06_nor_gl_4k.jpg"
+      },
+      {
+        "path": "source/hd/marble_cliff_06_disp_4k.jpg",
+        "bytes": 2018929,
+        "sha256": "b45f3f4b53b14d1397ed402976d024816310bcbaf98b72fc9ae0d444a12ffc9c",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_cliff_06/marble_cliff_06_disp_4k.jpg"
+      },
+      {
+        "path": "source/hd/marble_cliff_06_ao_4k.jpg",
+        "bytes": 8537193,
+        "sha256": "3ee5a488324990dab1cd48d80bc85a022bc7ddc1c1785e4d715656cfdd9ebef5",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_cliff_06/marble_cliff_06_ao_4k.jpg"
+      },
+      {
+        "path": "source/hd/marble_cliff_06_rough_4k.jpg",
+        "bytes": 5380157,
+        "sha256": "97fa8e5d04f4c8adf5dd5983b03b2805e5f21e484ab7e54212159fab6a8ab2b0",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/marble_cliff_06/marble_cliff_06_rough_4k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Aerial Rocks 02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "license": "CC0 1.0",
+    "url": "https://polyhaven.com/a/aerial_rocks_02",
+    "scale_mm": [
+      50000,
+      50000
+    ],
+    "files": [
+      {
+        "path": "source/hd/aerial_rocks_02_diff_4k.jpg",
+        "bytes": 9637440,
+        "sha256": "51bbf941f0f096d627811055bc826d04ea6506c0387c72a57267fcda10ae7e83",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_rocks_02/aerial_rocks_02_diff_4k.jpg"
+      },
+      {
+        "path": "source/hd/aerial_rocks_02_nor_gl_4k.jpg",
+        "bytes": 14721376,
+        "sha256": "b69bdd22166cb2696ba1bae203089316f370fb7cbf18574d8789b202337896cf",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_rocks_02/aerial_rocks_02_nor_gl_4k.jpg"
+      },
+      {
+        "path": "source/hd/aerial_rocks_02_disp_4k.jpg",
+        "bytes": 926338,
+        "sha256": "fffebf5a8dbe0d9f58bef24324815994f358501f7fd922f92576dfe35c567ee5",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_rocks_02/aerial_rocks_02_disp_4k.jpg"
+      },
+      {
+        "path": "source/hd/aerial_rocks_02_ao_4k.jpg",
+        "bytes": 6129791,
+        "sha256": "ad455647f8d6bab2527ad596b548f5fd76d641b0343945afc5a549dec5ccf571",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_rocks_02/aerial_rocks_02_ao_4k.jpg"
+      },
+      {
+        "path": "source/hd/aerial_rocks_02_rough_4k.jpg",
+        "bytes": 5292573,
+        "sha256": "c089e713c509a4d347c664932dbabd703bf5abb1468a5059f187f6df5c92d4ae",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/aerial_rocks_02/aerial_rocks_02_rough_4k.jpg"
+      }
+    ]
+  }
+]

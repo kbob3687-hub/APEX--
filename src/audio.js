@@ -1,4 +1,6 @@
 // All samples are generated locally. No network, worklet or decoded audio assets.
+import { streetsound } from './soundscape.js'
+import { cars } from './cars.js'
 const sat = (x) => Math.max(0, Math.min(1, x))
 const TAU = 2 * Math.PI
 const nominalRPM = 3000
@@ -8,12 +10,13 @@ function random(seed) {
 
 // Two banks of a cross-plane V8. Each sample period spans 35 complete 720° cycles.
 // The opposite bank reaches the listener later through a second exhaust path.
-function combustion(ctx) {
+function combustion(ctx,index=0) {
+  const spec=cars[index]
   const sr = ctx.sampleRate,
     cycles = 35
   const n = Math.round((sr * cycles * 120) / nominalRPM)
   const out = ctx.createBuffer(2, n, sr)
-  const bank = [0, 1, 1, 0, 1, 0, 0, 1]
+  const bank=spec.banks, count=bank.length
   const individual = [1.19, 0.93, 0.82, 0.94, 1.16, 1.065, 0.79, 1.025]
   const noise = random(5669)
   // Bake pressure impulses once per resonant frequency, then add fresh combustion
@@ -23,7 +26,7 @@ function combustion(ctx) {
     const impulse = new Float32Array(size)
     const envelope = new Float32Array(size)
     for (let i = 0; i < size; i++) {
-      const t = (i * (0.962 + k * 0.0095)) / sr
+      const t = (i * (0.962 + k * 0.0095)) / sr * spec.resonance
       const pressure = (Math.exp(-1160 * t) - Math.exp(-12800 * t)) * 1.16 - 0.35 * Math.exp(-352 * t)
       impulse[i] =
         pressure +
@@ -33,13 +36,13 @@ function combustion(ctx) {
     }
     return { impulse, envelope }
   })
-  for (let j = 0; j < 8 * cycles; j++) {
-    const start = (j * n) / (cycles * 8) + noise() * sr * 0.000115
-    const power = individual[j % 8] * (0.93 + 0.085 * noise())
+  for (let j = 0; j < count * cycles; j++) {
+    const start = (j * n) / (cycles * count) + noise() * sr * 0.000115
+    const power = individual[j % count]*Math.sqrt(8/count) * (0.93 + 0.085 * noise())
     const { impulse, envelope } = kernels[Math.floor((1 + noise()) * 4.5)]
     for (let ch = 0; ch < 2; ch++) {
-      const opposite = bank[j % 8] !== ch
-      const sent = Math.floor(start + (opposite ? sr * 0.00091 : 0) + n)
+      const opposite = bank[j % count] !== ch
+      const sent = Math.floor(start + (opposite ? sr * spec.bypass : 0) + n)
       const amp = power * (opposite ? 0.47 : 0.98)
       const a = out.getChannelData(ch)
       let turbulence = 0
@@ -139,8 +142,9 @@ export class MotorAudio {
   constructor() {
     this.ctx = null
     this._volume = 0.68
-    this._levels = { engine: 1, tyres: 1, ambient: 1, fx: 1, rain: 1 }
+    this._levels = { engine: 1, tyres: 1, ambient: 1, fx: 1, rain: 1, roadside:1 }
     this._paused = false
+    this.model=0
     this._lastHit = this._lastPower = this._cool = 0
   }
   // Allocate a silent, unconnected context during loading. First playback
@@ -158,6 +162,13 @@ export class MotorAudio {
       this.idle?.close?.().catch(()=>{})
       this.idle=this.prepared=null
     }
+  }
+  engine(index) {
+    if(index===this.model)return
+    this.model=index
+    this._lastPower=this._lastHit=0
+    this._spool=0
+    this._startMotor?.()
   }
   start() {
     const Audio = window.AudioContext || window.webkitAudioContext
@@ -205,7 +216,14 @@ export class MotorAudio {
     compressor.connect(master)
     const trim = eq('highpass', 34, 0.71)
     trim.connect(compressor)
-    const mix = gain(0.67, trim)
+    // Parallel dry / filtered bus keeps the exterior mix intact. Glass and
+    // seals attenuate high frequencies while leaving the engine fundamentals.
+    const mix = gain(.67)
+    const shell = eq('lowpass',1690,.69)
+    this._outside = gain(1,trim)
+    this._cabin = gain(0,trim)
+    mix.connect(this._outside)
+    mix.connect(shell).connect(this._cabin)
     const bus = gain(1, mix)
     this._echo = gain(0, mix)
     // Two different reflection intervals avoid a single pitched echo in the tunnel.
@@ -223,7 +241,19 @@ export class MotorAudio {
     const channels = (this._channels = {})
     for (const name of Object.keys(this._levels))
       channels[name] = gain(this._levels[name], name === 'ambient' || name === 'rain' ? mix : bus)
-    const motor = (this._source = loop(voices.motor))
+    const motor=gain(1)
+    const clips=[voices.motor]
+    this._startMotor=()=>{
+      if(this._source){
+        this._source.stop()
+        this._source.disconnect()
+      }
+      clips[this.model]??=combustion(c,this.model)
+      const source=this._source=loop(clips[this.model])
+      if(this.model)source.playbackRate.value=cars[this.model].idle/nominalRPM
+      source.connect(motor)
+    }
+    this._startMotor()
     const pipe = (this._pipe = eq('lowpass', 880, 0.58))
     const exhaustGain = (this._exhaust = gain(0, channels.engine))
     motor
@@ -247,6 +277,9 @@ export class MotorAudio {
     this._skid = band(972, 8.5, channels.tyres)
     this._edge = band(1620, 17, channels.tyres)
     this._jet = band(2920, 0.63, channels.fx)
+    this._compressor=band(1550,14,channels.engine)
+    this._release=band(1670,1.25,channels.engine)
+    this._spool=0
     this._intakeAir = band(1480, 0.62, channels.engine)
     this._scrape = band(2145, 1.1, channels.fx)
     this._wetTyres = band(2740, 0.83, channels.tyres)
@@ -257,6 +290,18 @@ export class MotorAudio {
       .connect(eq('highpass', 235, 0.67))
       .connect(this._roof)
       .connect(this._rain)
+    this._wipe = band(780,1.7,channels.rain)
+    this._horn = gain(0,channels.fx)
+    const partials = new Float32Array([0,1,.48,.28,.14,.09,.07,.024])
+    const reed = c.createPeriodicWave(new Float32Array(partials.length),partials)
+    for (const hz of [398.3,493.7]) {
+      const voice=c.createOscillator()
+      voice.setPeriodicWave(reed)
+      voice.frequency.value=hz
+      voice.connect(this._horn)
+      voice.start()
+    }
+    this.streets=streetsound(c,channels,hiss,eq,gain)
     this._shiftSound = voices.shift
     this._crashSound = voices.crash
     this.setPaused(this._paused)
@@ -286,26 +331,51 @@ export class MotorAudio {
     if (this._master)
       this._master.gain.setTargetAtTime(paused ? 0 : 0.86 * this._volume, this.ctx.currentTime, 0.035)
   }
-  update(dt, drive, input, tunnel = 0, rain = 0, wet = 0) {
+  update(dt, drive, input, tunnel = 0, rain = 0, wet = 0, sys={running:true},world=null) {
     const c = this.ctx
     if (!c || this._paused || c.state === 'suspended') return
     const t = c.currentTime
     const target = (param, value, smooth = 0.047) => param.setTargetAtTime(value, t, smooth)
+    const inside = !!sys.inside
+    target(this._outside.gain,inside ? 0 : 1,.084)
+    target(this._cabin.gain,inside ? .76 : 0,.084)
+    target(this._horn.gain,sys.horn ? .271 : 0,sys.horn?.009:.026)
+    const wipe=sys.phase ? Math.abs(Math.sin(TAU*sys.phase)) : 0
+    target(this._wipe.amp, wipe*(inside ? .14 : .046))
+    target(this._wipe.hz, 450+710*wipe)
+    if(sys.tick && sys.tick!==this._tick) this._oneShot(this._shiftSound,inside?.21:.068,sys.left||sys.right?3.5:2.59,'fx')
+    this._tick=sys.tick
+    if (sys.starting>0 && !this._crank) {
+      this._oneShot(this._shiftSound,.67,.67)
+      this._oneShot(this._shiftSound,.32,1.36)
+    }
+    this._crank=sys.starting
+    const firing = sys.running?1:sys.starting?.64:0
     const v = sat(Math.abs(drive.speed) / 79)
-    const rpm = sat((drive.rpm - 900) / 7700)
-    const power = drive.gear < 0 ? input.brake : input.throttle
+    const spec=cars[this.model]
+    const rpm=this.model?sat((drive.rpm-spec.idle)/(spec.redline-spec.idle)):sat((drive.rpm-900)/7700)
+    const power = !sys.running ? 0 : drive.gear < 0 ? input.brake : input.throttle
     const load = power * (drive.shifting > 0.038 ? 0.26 : 1)
     const nitro = drive.boosting ? 1 : 0
     const enclosed = sat(tunnel)
+    const coast=world?this.streets.update(dt,drive,world,enclosed,inside,wet,sys):1
     const slip = sat(drive.slip)
     const pulse = Math.sin(12.35 * t) * Math.sin(9.1 * t) + Math.sin(21 * t) * 0.55
     const pitch = (drive.rpm + (13 - 7 * rpm) * pulse) / nominalRPM
-    target(this._source.playbackRate, pitch, drive.shifting ? 0.022 : 0.033)
-    target(this._pipe.frequency, 740 + 1290 * rpm + 2340 * load + nitro * 1510)
-    target(this._exhaust.gain, 0.32 + 0.46 * rpm + 0.75 * load + 0.11 * nitro, 0.028)
-    target(this._intake.frequency, 585 + 475 * rpm + 75 * load)
-    target(this._induction.gain, 0.095 + load * (0.26 + 0.135 * rpm))
-    target(this._intakeAir.amp, 0.024 + 0.21 * load * rpm)
+    target(this._source.playbackRate, Math.max(.02,pitch), drive.shifting ? 0.022 : 0.033)
+    target(this._pipe.frequency,(740+1290*rpm+2340*load+nitro*1510)*spec.pipe)
+    target(this._exhaust.gain, firing * (0.32 + 0.46 * rpm + 0.75 * load + 0.11 * nitro), 0.028)
+    target(this._intake.frequency,(585+475*rpm+75*load)*spec.intake)
+    // A loaded turbo has finite inertia. Lift-off pressure escapes over the
+    // dump valve; its air noise is distinct from tyre slip on a wet curve.
+    const boost=load*spec.boost*sat((rpm-.11)*1.69)
+    this._spool+=(boost-this._spool)*(1-Math.exp(-dt*4.8))
+    target(this._compressor.amp,this._spool*.094)
+    target(this._compressor.hz,1280+2790*this._spool*spec.pipe)
+    target(this._release.amp,Math.max(0,this._spool-boost)*.36,.034)
+    target(this._release.hz,710+this._spool*1860)
+    target(this._induction.gain, firing * (0.095 + load * (0.26 + 0.135 * rpm)))
+    target(this._intakeAir.amp, firing * (0.024 + 0.21 * load * rpm))
     target(this._intakeAir.hz, 580 + 1140 * rpm)
     target(this._echo.gain, 0.025 + 0.34 * enclosed, 0.12)
     target(this._air.amp, (0.026 + 0.86 * Math.pow(v, 1.66)) * (1 - 0.68 * enclosed), 0.14)
@@ -314,7 +384,7 @@ export class MotorAudio {
       this._sea.amp,
       (0.094 + 0.035 * Math.sin(t * 1.25) + 0.018 * Math.sin(t * 2.28)) *
         (1 - 0.89 * enclosed) *
-        (1 - 0.86 * v),
+        (1 - 0.86 * v) * coast,
       0.13,
     )
     target(this._rain.gain, Math.sqrt(sat(rain)) * (0.97 + 0.56 * v) * (1 - 0.98 * enclosed), 0.11)

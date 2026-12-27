@@ -1,3 +1,4 @@
+import { fittings } from './stays.js'
 import { buildGallery } from './gallery.js'
 import { zinc, barrier } from './galvanized.js'
 import * as T from 'three'
@@ -76,12 +77,12 @@ function railings(r, a, b, iron, fill, cement, high) {
   }
 }
 function span(root, r, m) {
+  const kit=fittings(Parts,root,r,m)
   let [a, b] = r.bridge,
     L = b - a,
     P = r.flat,
     c = new Parts(),
-    i = new Parts(),
-    glint = new Parts()
+    i = new Parts()
   for (let j = 0; j < 72; j++) {
     let s = a + (L * j) / 72,
       t = s + L / 72
@@ -93,21 +94,21 @@ function span(root, r, m) {
     for (let side of [-1, 1]) {
       let p = (y) => P(s, side * (7.62 - y * 0.047), y)
       c.bar(P(s, side * 5, -37), p(-1.15), 3.6, 3.4, 0xd4d1c8)
-      c.bar(p(-1.15), p(51), 1.92, 2.68, 0xecebe8)
+      kit.tower(p(-1.15),p(51),1.92,2.68)
       i.bar(p(51), p(51.8), 1.95, 2.69, 0xc44c32)
-      glint.bar(p(51.95), p(52.4), 0.3, 0.3, 0xff4222)
+      kit.aircraft(p(51.95))
       for (let dir of [-1, 1])
         for (let k = 0; k < 12; k++) {
           let t = s + dir * (18 + k * 8)
-          i.bar(p(23 + k * 2.43), P(t, side * 6.56, -0.32), 0.114, 0.114, 0xebe3d4)
+          kit.cable(p(23+k*2.43),P(t,side*6.56,-.32),0xebe3d4)
         }
     }
-    c.bar(P(s, -6.5, 18), P(s, 6.5, 18), 1.95, 1.3, 0xf8f3ed)
-    c.bar(P(s, -5.15, 49.6), P(s, 5.15, 49.6), 2.38, 2.16, 0xf8f3ed)
+    kit.crossbar(P(s, -6.5, 18), P(s, 6.5, 18), 1.95, 1.3, 0xf8f3ed)
+    kit.crossbar(P(s, -5.15, 49.6), P(s, 5.15, 49.6), 2.38, 2.16, 0xf8f3ed)
   }
   c.mesh(root, m.cement, true)
   i.mesh(root, m.iron, true)
-  glint.mesh(root, m.fill)
+  kit.install()
 }
 function tunnel(root, r, m) {
   let [a, b] = r.tunnel,
@@ -121,7 +122,11 @@ function tunnel(root, r, m) {
     return P(s, (6.56 + d) * cos(ang), 3.12 + (5.23 + d) * sin(ang))
   }
   let n = Math.ceil((b - a) / 6)
-  buildGallery(Parts,root,r,m.cement)
+  const vault=new T.Group()
+  vault.name='A0 gallery fixtures'
+  vault.userData.coveredCenter=P((a+b)/2,0,3)
+  root.add(vault)
+  buildGallery(Parts,vault,r,m.cement)
   for (let k = 0; k < n; k++) {
     let s = mix(a, b, k / n),
       t = mix(a, b, (k + 1) / n)
@@ -176,9 +181,67 @@ function tunnel(root, r, m) {
     if (k) stone.strip(base - 33, 33)
   }
   c.mesh(root, m.cement, true)
-  i.mesh(root, m.iron)
-  f.mesh(root, m.fill)
+  i.mesh(vault, m.iron).name='A0 tunnel supports'
+  f.mesh(vault, m.fill).name='A0 tunnel lamps'
   stone.mesh(root, m.rock, true)
+}
+// A centre rib on black glass-bead tape. Both faces are clipped on the
+// same plane as the backplate. Reversing the approach reverses left/right.
+function chevronFinish(m){
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=512
+  const g=canvas.getContext('2d')
+  const rand=random(480)
+  g.fillStyle='#2d2d29'
+  g.fillRect(0,0,512,512)
+  const ochre=g.createLinearGradient(0,0,0,512)
+  ochre.addColorStop(0,'#ffca30')
+  ochre.addColorStop(.71,'#ffb918')
+  ochre.addColorStop(1,'#db9316')
+  g.fillStyle=ochre
+  g.fillRect(9,9,494,494)
+  g.beginPath()
+  for(const [x,y] of [[70,26],[249,26],[452,256],[249,486],[70,486],[273,256]])g.lineTo(x,y)
+  g.closePath()
+  g.fillStyle='#15191b'
+  g.fill()
+  for(let i=0;i<5100;i++){
+    const x=rand()*512,y=rand()*512
+    g.fillStyle=i%3?'rgba(41,35,22,.06)':'rgba(250,240,224,.123)'
+    g.fillRect(x,y,.93+rand()**6*2,1+rand()**8*4)
+  }
+  for(const x of [27,485])for(const y of [36,476]){
+    g.beginPath();g.arc(x,y+2,7,0,2*PI);g.fillStyle='#6e541e';g.fill()
+    g.beginPath();g.arc(x,y,5,0,2*PI);g.fillStyle='#c8c3ac';g.fill()
+    g.fillStyle='#5a5446';g.fillRect(x-3,y-1,6,2)
+  }
+  const map=new T.CanvasTexture(canvas)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=4
+  const facing=new T.MeshStandardMaterial({map,side:T.DoubleSide,vertexColors:true,roughness:.416,metalness:.084})
+  facing.name='Curve delineator'
+  m.returns={origin:{value:new T.Vector4()},axis:{value:new T.Vector3()}}
+  facing.customProgramCacheKey=()=> 'glass-bead-tape'
+  facing.onBeforeCompile=s=>{
+    s.uniforms.bulb=m.returns.origin
+    s.uniforms.aimBeam=m.returns.axis
+    s.fragmentShader='uniform vec4 bulb;uniform vec3 aimBeam;\n'+s.fragmentShader.replace(
+      '#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      vec3 eyeRay=vViewPosition*mat3(viewMatrix);
+      vec3 target=cameraPosition-eyeRay;
+      vec3 delta=target-bulb.xyz;
+      float r=max(.4,length(delta));
+      vec3 d=delta/r;
+      float upSlope=d.y-aimBeam.y;
+      float main=smoothstep(.881,.986,dot(d,aimBeam));
+      float cone=1.-smoothstep(.071,.264,abs(upSlope));
+      float response=smoothstep(.71,.984,dot(normalize(eyeRay),-d));
+      float returnPower=response*cone*main*bulb.w/(1.+.00161*r*r);
+      totalEmissiveRadiance+=returnPower*diffuseColor.rgb;
+    `)
+  }
+  return facing
 }
 function signs(root, r, m) {
   const cv = document.createElement('canvas')
@@ -239,50 +302,26 @@ function signs(root, r, m) {
     let d = Math.sign(v.curve),
       x = -6.72 * d
     if (r.clearance(s, x)) continue
-    posts.bar(P(s, x, -1.8), P(s, x, 1.82), 0.07, 0.08, 0x747576)
-    panels.bar(P(s, x, 1.1), P(s, x, 1.97), 0.79, 0.035, 0xfbb627)
-    let p = (dx, y) => P(s - 0.026, x + dx * d, 1.53 + y)
-    panels.quad(p(-0.28, 0.37), p(0.009, 0.37), p(0.32, 0), p(0.045, 0), 0x201f22)
-    panels.quad(p(-0.28, -0.37), p(0.009, -0.37), p(0.32, 0), p(0.045, 0), 0x201f22)
+    const axis=V(v.fx,0,v.fz)
+    const right=V(-v.fz*d,0,v.fx*d)
+    const origin=P(s,x,1.635)
+    const plate=(u,y,z=0)=>origin.clone().addScaledVector(right,u).addScaledVector(axis,z).addScaledVector(up,y)
+    posts.bar(P(s,x,-1.8),plate(0,-.419),.081,.065,0x787e7c,axis)
+    posts.bar(plate(0,-.58),plate(0,-.4),.103,.083,0x616468,axis)
+    posts.bar(plate(-.423,0),plate(.423,0),.067,.893,0x676962)
+    for(const k of [-1,1]){
+      const pt=(u,y)=>plate(u,y,k*.041)
+      panels.quad(pt(-.409,-.435),pt(.409,-.435),pt(.409,.435),pt(-.409,.435),0xffffff,1,1,.83+.11*sin(s*.206))
+    }
     last = s
   }
   posts.mesh(root, m.iron)
-  panels.mesh(root, m.fill)
+  const signs=panels.mesh(root,chevronFinish(m))
+  signs.name='Glass-bead chevrons'
+  signs.userData.detailRadius=201
 }
 function landmarks(scene, r, m) {
-  let tower = new Parts(),
-    white = new Parts(),
-    red = new Parts(),
-    lit = new Parts(),
-    x = -253,
-    z = -473
-  const ring = (b, h, y, R, r, col) => {
-    for (let j = 0; j < 24; j++) {
-      let p = (n, y, u) => V(x + cos((n * PI) / 12) * u, y, z + sin((n * PI) / 12) * u)
-      b.quad(p(j, h, R), p(j + 1, h, R), p(j + 1, y, r), p(j, y, r), col, 0.6, 2)
-    }
-  }
-  ring(white, 0, 31, 6.6, 3.4, 0xf7f4df)
-  ring(red, 22, 27, 4.29, 3.88, 0xd74c30)
-  ring(tower, 31, 32, 5.2, 5.2, 0x363333)
-  ring(lit, 32, 35, 3.1, 3.1, 0xffe09e)
-  ring(red, 35, 38, 4, 0.2, 0xa33420)
-  for (let j = 0; j < 10; j++) {
-    let a = (j * PI) / 5
-    tower.bar(
-      V(x + 3 * cos(a), 31, z + 3 * sin(a)),
-      V(x + 3 * cos(a), 35, z + 3 * sin(a)),
-      0.29,
-      0.29,
-      0x242529,
-    )
-  }
-  white.bar(V(x + 4, 12, z), V(x + 18, 12, z), 10, 12, 0xe1d9c5)
-  red.bar(V(x + 3, 18, z), V(x + 19, 18, z), 11, 1.35, 0xb14e31)
-  white.mesh(scene, m.cement)
-  red.mesh(scene, m.iron)
-  tower.mesh(scene, m.iron)
-  lit.mesh(scene, m.fill)
+  // The light station is assembled from Headlands.blend in waterfront.js.
   let sails = new Parts()
   for (let [x, z, s] of [
     [-130, -235, 1],

@@ -1,0 +1,53 @@
+"""Public-road traffic smoke, with natural controller input and an offline browser."""
+from coast_run import Run
+with Run() as r:
+    r.k.press('Enter')
+    r.wait(980)
+    def info(name):
+        data=r.js("apex.traffic()")
+        r.save(name+'.json',data)
+        print('traffic',name,data['total'],data['drawn'],data['stats'], data['tri'])
+        return data
+    r.pose(1,532,5,2.42,16,0)
+    t=info('start')
+    assert t['drawn']>0 and t['total']>30
+    r.shot('avenue')
+    r.k.down('w')
+    r.wait(1170)
+    r.k.up('w')
+    r.time('approach',3200)
+    r.k.down('s')
+    r.wait(1040)
+    r.k.up('s')
+    r.shot('queue')
+    info('wait')
+    r.k.press('1')
+    r.shot('tail',1610)
+    r.k.press('Escape')
+    r.p.locator('#tune').click()
+    r.p.locator('#traffic').select_option(index=0)
+    r.p.locator('#apply').click()
+    r.k.press('Escape')
+    r.wait(350)
+    assert info('off')['total']==0
+    r.js("apex.density(3)")
+    r.pose(1,770,5,2.6,22,1)
+    r.shot('night')
+    r.time('nightroll',4500)
+    r.shot('night2')
+    assert info('night-cars')['total']>t['total']
+    r.pose(3,315,0,4,15,0)
+    r.shot('sea')
+    r.k.down('w')
+    r.time('searoll',4600)
+    r.k.up('w')
+    r.shot('bridge')
+    info('traffic')
+    r.pose(4,283,5,2.34,15,0)
+    r.shot('district',650)
+    info('city')
+    r.k.press('Escape')
+    r.p.locator('#home').click()
+    r.k.press('t')
+    r.wait(950)
+    assert info('race')['total']==0

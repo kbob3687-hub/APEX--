@@ -1,3 +1,5 @@
+import { areaName } from './access.js'
+import { radar,formatDistance } from './cartography.js'
 import css from './style.css'
 import { paints } from './vehicle.js'
 import { clamp, PI, sin, cos, angle } from './route.js'
@@ -14,7 +16,7 @@ export function layout() {
   $('ui').innerHTML = `
  <div id="film"></div><div id="vignette"></div>
  <section id="menu">
- <div id="top"><div class="mark"><i></i><i></i><i></i></div><div class="eyebrow">COASTAL DRIVE　 /　 04</div>
+ <div id="top"><div class="mark"><i></i><i></i><i></i></div><div class="eyebrow">COASTAL DRIVE　 /　 05</div>
  <button class="icon" id="fs" title="全屏 F">${icon('M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5')}</button>
  <button class="icon" id="explore">路网地图　M</button><button class="icon" id="settings">${icon('M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11M8 4v4m4-4v4m1 2v4m4-4v4M6 16v4m4-4v4')} 设置</button></div>
  <div id="wordmark">
@@ -28,15 +30,16 @@ export function layout() {
  <div id="edition">暮色海岸<i></i><small>AFTERGLOW</small></div></div>
  <div id="choices">
  <button class="entry primary" id="free">${icon('M9 3 3 21M15 3l6 18M12 4v3m0 4v3m0 4v3')}自由驾驶<span>ENTER　↗</span></button>
+ <button class="entry" id="garageEntry">${icon('M2 10 12 3 22 10V21H2ZM6 21V11H18V21M6 15H18M6 18H18')}私人车库<span>G</span></button>
  <button class="entry" id="time">${icon('M20 14a8 8 0 1 0-16 0 8 8 0 1 0 16 0M9 2h6m-3 0v3m7 2 2-2M12 14l3-4')}计时挑战<span>5.88 KM</span></button>
  <button class="entry" id="tour">${icon('M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0')}观景巡航<span>AUTO</span></button>
  </div>
  <div id="bottom"><button id="help"><kbd>H</kbd>驾驶指南</button><div id="model"><strong>VELA <em style="color:var(--gold)">S</em></strong><small>V8　 /　 RWD　 /　 7 SPEED</small></div></div>
  </section>
  <section id="hud" hidden>
- <div id="mentor" hidden></div><div id="nav" hidden></div><div id="slide" hidden></div><div id="hudtop"><span id="mode"></span><span id="section"></span></div>
+ <div id="discovery" hidden></div><div id="mentor" hidden></div><div id="nav" hidden></div><div id="slide" hidden></div><div id="hudtop"><span id="mode"></span><span id="section"></span></div>
  <canvas id="bend" hidden width="416" height="80" role="img"></canvas><div id="race" hidden><div id="timer"></div><div id="split"></div><div id="delta"></div></div>
- <canvas width="444" height="396" id="map"></canvas>
+ <div id="status"></div><canvas width="444" height="396" id="map"></canvas>
  <canvas width="552" height="392" id="meter"></canvas>
  <div id="hint"><span><kbd>C</kbd> 视角</span><span><kbd>Shift</kbd> 氮气</span><span><kbd>M</kbd> 地图</span><span><kbd>P</kbd> 摄影</span><span><kbd>Esc</kbd> 暂停</span></div></section>
  <div id="count" hidden></div><div id="photo" hidden><div id="phint">拖动环绕　滚轮变焦　<kbd>H</kbd>隐藏界面 <button id="save">保存照片</button><button id="closephoto">返回驾驶</button></div></div>
@@ -76,12 +79,13 @@ export function options(settings, profiles, back, reload, volume, paint, environ
     '驾驶设置',
     `
  <div class="tuning"><section><h3>驾驶与环境</h3><label class="row">画质预设<select id="quality">${profiles.map(({ name, height }, i) => '<option value="' + i + '">' + name + '　·　' + height + 'p</option>').join('')}</select></label>
+ <label class="row">社会交通<select id="traffic"><option>关闭</option><option>稀疏</option><option>日常</option><option>繁忙</option></select></label>
  <label class="row">变速箱<select id="trans"><option value="0">自动</option><option value="1">手动</option></select></label>
  <label class="row">时段<select id="period"><option>黄昏</option><option>夜晚</option><option>清晨</option><option>正午</option><option>昼夜循环 · 16 分钟</option></select></label>
  <label class="row">天气<select id="weather"><option>晴朗</option><option>小雨</option><option>大雨</option></select></label>
  <label class="row">前照灯<select id="lamps"><option>自动</option><option>开启</option><option>关闭</option></select></label>
  <div class="row">车身颜色<div>${paints.map((v, i) => '<button class="swatch" title="' + names[i] + '" style="background:#' + v.toString(16).padStart(6, '0') + '"></button>').join('')}</div></div>
- </section><section><h3>声音混合</h3>${['主音量', '引擎与换挡', '轮胎与路面', '氮气与撞击', '海浪与风声', '雨声'].map((label, i) => '<label class="row">' + label + '<input type="range" id="' + ['volume', 'engine', 'tyres', 'fx', 'ambient', 'rain'][i] + '" min="0" max="100"><output></output></label>').join('')}</section></div>
+ </section><section><h3>声音混合</h3>${['主音量', '引擎与换挡', '轮胎与路面', '氮气、碰撞与鸣笛', '风浪与海鸟', '雨声', '社会车辆'].map((label, i) => '<label class="row">' + label + '<input type="range" id="' + ['volume', 'engine', 'tyres', 'fx', 'ambient', 'rain','roadside'][i] + '" min="0" max="100"><output></output></label>').join('')}</section></div>
  <div class="note">分辨率为渲染上限，随窗口调整。切换画质将重新载入游戏并返回主菜单。${__HD__ ? '当前已载入 4K 素材。' : ''}</div><hr>`,
     [
       [
@@ -98,14 +102,14 @@ export function options(settings, profiles, back, reload, volume, paint, environ
   $('quality').value = settings.q
   $('trans').value = +settings.manual
   $('panel').classList.add('wide')
-  for (let name of ['period', 'weather', 'lamps']) {
+  for (let name of ['period', 'weather', 'lamps', 'traffic']) {
     $(name).selectedIndex = settings[name]
     $(name).onchange = () => {
       settings[name] = $(name).selectedIndex
       environment(name)
     }
   }
-  for (let name of ['volume', 'engine', 'tyres', 'fx', 'ambient', 'rain']) {
+  for (let name of ['volume', 'engine', 'tyres', 'fx', 'ambient', 'rain','roadside']) {
     let el = $(name)
     el.value = Math.round(settings[name] * 100)
     el.nextElementSibling.value = el.value
@@ -127,13 +131,18 @@ export function options(settings, profiles, back, reload, volume, paint, environ
 }
 export function guide(back) {
   let keys = [
-    ['W / S', '加速 / 刹车，停稳后按住 S 倒车'],
+    ['W / S', '加速 / 刹车，刹停后松开再按 S 倒车'],
     ['A / D', '转向，方向键也可驾驶'],
     ['空格 / Shift', '手刹漂移 / 氮气加速'],
     ['Q / E', '手动降挡 / 升挡'],
-    ['C / B', '切换视角 / 按住回望'],
+    ['C / B / 1', '切换视角 / 按住回望 / 驾驶舱'],
+    ['[　]　或拖动', '车内看左右，− / ＋ 调节座高'],
+    ['I / N', '停车点火或熄火 / 按住鸣笛'],
+    [',　.　/', '左转灯 / 右转灯 / 双闪，再按关闭'],
+    ['Y / O / K', '雨刷 / 远光 / 驾驶手套'],
     ['M / U', '路网地图 / 低速掉头'],
-    ['Z', '自由驾驶岔路引导，按方向键接管'],
+    ['G / J', '车库或导航回家 / 切换路线领航'],
+    ['Z', '分岔口引导，按方向键接管'],
     ['T / V / L', '驾驶时切换时段 / 天气 / 前照灯'],
     ['R', '回到路中，计时模式重新发车'],
     ['P / H', '摄影模式 / 隐藏仪表'],
@@ -143,11 +152,13 @@ export function guide(back) {
   dialog(
     '驾驶指南',
     keys.map(([k, v]) => '<div class="row"><kbd>' + k + '</kbd>' + v + '</div>').join('') +
-      '<p class="note">选地图 03 松涛双弯。加速至约 95 km/h，转向同时轻点空格，松手刹后保持油门。反向点按方向键收小侧滑角，松油回正。练习中按 X 原地重试双弯。巡航中操控车辆即可接管。</p>',
+      '<p class="note">地图选 03 松涛双弯，进入漂移练习。Kite R 约 70 km/h，Vela S 约 95 km/h。给油入弯时轻点空格，松手刹，车尾甩出后反向点按方向键，角度变小就松油回正。Kite R 车内可看侧滑角。按 X 重试双弯。</p>',
     [['return', '返回', 'ESC', back]],
   )
 }
-export function hud(route, net) {
+export function hud(route, net,graph,nav,traffic,prefs) {
+  const radarDraw=radar(graph,nav,traffic,prefs)
+  let lastDirection
   const map = $('map').getContext('2d'),
     meter = $('meter').getContext('2d')
   const paths = net.roads.map((r) => Array.from({ length: 231 }, (_, i) => r.sample((i * r.length) / 230)))
@@ -207,7 +218,7 @@ export function hud(route, net) {
     let g = meter
     g.clearRect(0, 0, 552, 392)
     g.lineCap = 'butt'
-    let rev = clamp(d.rpm / 8600)
+    let rev = clamp(d.rpm / d.spec.redline)
     // Graduated sweep with the last 1,000 rpm in red.
     for (let j = 0; j <= 52; j++) {
       let a = 2.93 + j * 0.0528,
@@ -306,10 +317,21 @@ export function hud(route, net) {
     if (hidden) return
     const race = mode === 'race'
     $('hint').hidden = t > 12
-    $('mode').textContent = race ? '计时挑战' : mode === 'tour' ? '观景巡航' : '自由驾驶'
-    $('section').textContent = route.area(d.s)[2]
-    const fork = mode === 'free' && net.query(d.s)
-    $('nav').hidden = !fork
+    const activity=race?'计时挑战':mode==='tour'?'观景巡航':'自由驾驶'
+    const region=areaName(net,d)||route.area(d.s)[2]
+    if($('mode').textContent!==activity)$('mode').textContent=activity
+    if($('section').textContent!==region)$('section').textContent=region
+    const instruction=mode==='free'&&nav.event()
+    const fork = mode === 'free' && !instruction && net.query(d.s)
+    $('nav').hidden = !fork&&!instruction
+    if(instruction) {
+      const {side,away,text,detail}=instruction
+      const arrow=side<0?'↖':side>0?'↗':'↑'
+      const dist=away<4?'现在':formatDistance(away)
+      const hint=nav.assisted?'领航中'+(nav.waiting?'　'+nav.waiting:''):'按 J 开启领航'
+      const label=`<b>${arrow}　${dist}　${text}</b><small>${detail}　<span>${hint}</span></small>`
+      if(lastDirection!==label)$('nav').innerHTML=lastDirection=label
+    } else lastDirection=''
     if (fork)
       $('nav').textContent =
         (net.chosen ? '引导中  ' : 'Z  驶入  ') +
@@ -359,6 +381,7 @@ export function hud(route, net) {
     }
     if ($('bend').hidden === warn) $('bend').hidden = !warn
     if (!$('meter').hidden) meterDraw(d)
-    mapDraw(d, race)
+    if(mode==='free')radarDraw(map,d)
+    else mapDraw(d, race)
   }
 }

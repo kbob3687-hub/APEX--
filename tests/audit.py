@@ -1,208 +1,282 @@
-"""After transferring a clean APEX IV release, run with Python 3.9+."""
-import csv, json, hashlib, struct, math
+"""Validate an unedited V release, offline, using only the Python 3.12 standard library."""
 from pathlib import Path
 from urllib.parse import unquote
-import re
+from audit_iv import digest, load, size, check_bakes
+from album_v import html, seconds, fields, same_lens, original, version_fields
+from trip_report import report as drive_report
+from collect_v import captures
+from verify_v import groups
+import hashlib, math, re, statistics, struct
+
 root=Path(__file__).resolve().parents[1]
-qa=root/'验收'
-
-def digest(p):
-    h=hashlib.sha256()
-    with p.open('rb') as f:
-        for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
-    return h.hexdigest()
-def load(p):
-    return json.loads(p.read_text(encoding='utf8'))
-def size(p):
-    with p.open('rb') as f: b=f.read(24)
-    assert b[:8]==b'\x89PNG\r\n\x1a\n',p
-    return list(struct.unpack('>II',b[16:]))
-def verify(path,sha):
-    assert root in path.resolve().parents and digest(path)==sha,path
-
-def check_bakes():
-    masters=sorted((root/'source/cycles/master').glob('*.json'))
-    assert len(masters)==9
-    for p in masters:
-        m=load(p)
-        assert m['engine']=='Cycles' and not m['draft'] and m['passes']
-        if p.stem=='gallery':
-            assert m['passes'][0]['filter']==['DIRECT','INDIRECT']
-        else:
-            kinds={x['name'] for x in m['passes']}
-            assert kinds>={'BASE','NORMAL','ROUGHNESS'} and kinds&{'AO','AO_LOCAL'}
-            assert all(x['selected_to_active'] for x in m['passes'])
-        for f in m['files']:
-            verify(root/f['name'],f['sha256'])
-            assert size(root/f['name'])==f['size'],p
-    for rec in load(qa/'Blender/lookdev.json'):
-        verify(qa/'Blender'/rec['file'],rec['sha256'])
-        assert size(qa/'Blender'/rec['file'])==[rec['width'],rec['height']]
-    m=load(root/'source/cycles/asphalt.json')
-    verify(root/'source/cycles'/m['file'],m['sha256'])
-    surface=load(root/'source/coast/fit.json')
-    verify(root/surface['input'],surface['sha256'])
-    lift=load(root/'assets/cycles/slope.json')
-    assert len(lift)==surface['candidates'] and sum(h is not None for h in lift.values())==surface['kept']
-    assert surface['belowAfter']==surface['unanchoredAfter']==0
-    assert min(row['edgeCover'] for row in surface['stations'])>=.06
-    print('Bakes, scan placement and preview images OK')
-def compare_frames(file,stats):
-    with file.open(encoding='utf8') as stream:
-        frames=sorted(float(x['frame_ms']) for x in csv.DictReader(stream))
-    assert len(frames)==stats['frames'] and frames[0]>0,file
-    assert abs(1e3*len(frames)/sum(frames)-stats['fps'])<.012,file
-    assert abs(frames[math.ceil(.95*len(frames))-1]-stats['p95'])<.101,file
-    assert abs(frames[-1]-stats['worst'])<.101,file
-
-def check_runs(height,tier,n,html):
-    path=qa/str(height)
-    base,now=[load(path/v/'shots.json') for v in ('v3','v4')]
-    assert digest(root/html)==now['sha256']
-    assert now['size']==base['size']==[round(height*16/9),height]
-    assert now['q']==base['q']==tier
-    assert not now['errors'] and not base['errors']
-    assert len(base['shots'])==n and list(base['shots'])==list(now['shots'])
-    assert now['browser']==base['browser'] and now['gpu']==base['gpu']
-    for k,a in base['shots'].items():
-        b=now['shots'][k]
-        assert a['pose']==b['pose'] and a['args']==b['args'],k
-        for param in ('s','x','road','view','hour','dir','wet','kmh'):
-            assert a['state'][param]==b['state'][param],(k,param)
-        for v,row in [('v3',a),('v4',b)]:
-            f=path/v/(k+'.png')
-            verify(f,row['sha256'])
-            assert size(f)==now['size']
-    maps=load(path/'v4/verified.json')
-    diagnostics=load(path/'v4/inspected/shots.json')
-    report=load(qa/'regression'/('inspection.json' if height==720 else 'inspectionHD.json'))
-    assert report['sha256']==now['sha256']==diagnostics['sha256']
-    assert set(diagnostics['shots'])==set(report['comparisons'])==set(now['shots'])
-    for k,sample in diagnostics['shots'].items():
-        player=now['shots'][k]
-        assert player['args']==sample['args'] and player['pose']==sample['pose']
-        assert 'audit' in sample and 'audit' not in player
-        assert sample['sha256']==report['comparisons'][k]['audited']
-        assert player['sha256']==report['comparisons'][k]['regular']
-        if sample['sha256']!=player['sha256']:
-            verify(path/'v4/inspected'/(k+'.png'),sample['sha256'])
-    assert len(maps)==18 and len({x['name'] for x in maps})==17
-    for tex in maps:
-        assert tex['n']==48 and max(tex['peak'])<=(1 if '_base' in tex['name'] else 0)
-    perf=qa/('perf'+str(height))
-    pair=load(perf/'pair.json')
-    assert pair['sha256']=={'A':base['sha256'],'B':now['sha256']}
-    assert pair['q']==tier and pair['size']==now['size']
-    expected=[(i+1,letter,scenario) for i,letter in enumerate(pair['sequence']) for scenario in ('coast','forest','tunnel')]
-    assert set(pair['sequence'])==set('AB')
-    assert [(r['run'],r['build'],r['case']) for r in pair['runs']]==expected
-    for r in pair['runs']:
-        assert r['end']['resolution']==now['size'] and r['audio']=='running'
-        assert r['end']['quality']==tier and r['end']['gpu']==pair['gpu']
-        compare_frames(perf/r['file'],r['stats'])
-    print(height,'p',n,'pairs,',len(maps),'textures and',len(expected),'runs OK')
-def check_release():
-    assert __debug__, 'Run without -O'
-    if not (root/'APEX-4K.html').is_file():
-        raise SystemExit('Full audit requires APEX-4K.html. Run npm ci and npm run build:hd first.')
-    lines=(root/'SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines()
-    names=set()
-    for entry in lines:
-        sha,name=entry.split('  ',1)
-        assert name not in names
-        names.add(name)
-        file=root/name
-        verify(file,sha)
-        if name.endswith('.md'):
-            for link in re.findall(r'\]\(([^)]+)\)',file.read_text(encoding='utf8')):
+qa=root/'验收'/'V'
+def check_files():
+    entries={}
+    for line in (root/'SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines():
+        key,file=line.split('  ',1)
+        path=(root/file).resolve()
+        assert root in path.parents and file not in entries and re.fullmatch('[0-9a-f]{64}',key),file
+        entries[file]=key
+        if file=='APEX-4K.html' and not path.exists():
+            print('Optional HD player absent. The HD sources and evidence remain checked.')
+            continue
+        assert digest(path)==key,file
+        if file.endswith('.md'):
+            for link in re.findall(r'\]\(([^)]+)\)',path.read_text(encoding='utf8')):
                 if link.startswith(('http://','https://','#')):continue
-                assert (file.parent/unquote(link.split('#')[0])).exists(),(name,link)
-    assert {'APEX.html','APEX-4K.html','启动 APEX.cmd','验收/对比.html','验收/帧率.html','QA.md','source/model/VelaS.blend'}<=names
-    print('Release manifest OK',len(names))
-    check_bakes()
-    check_runs(720,1,18,'APEX.html')
-    check_runs(1080,3,8,'APEX-4K.html')
-    main=load(qa/'720/v4/shots.json')['sha256']
-    effects=load(qa/'720/v4/channels.json')
-    if (qa/'slope/channels.json').is_file():
-        add=load(qa/'slope/shots.json')
-        assert add['sha256']==main and not add['errors']
-        for name,row in add['shots'].items():
-            verify(qa/'slope'/(name+'.png'),row['sha256'])
-        effects.update(load(qa/'slope/channels.json'))
-    layers={}
-    for test in effects.values():
-        assert test['control_delta']==0
-        for obj,changes in test.items():
-            if isinstance(changes,dict):
-                for ch,v in changes.items():
-                    if v['changed']:layers.setdefault(obj,set()).add(ch)
-    for key in ['caliper','rotor','sidewall','aggregate','rail','stone0','stone1','stone2']:
-        assert layers.get(key,set())>={'base','normal','ao','roughness'},key
-    for key in ['gallery','aggregate']:assert 'lamp' in layers[key]
+                dest=(path.parent/unquote(link.split('#')[0])).resolve()
+                assert dest.exists(),(file,link)
+    assert {'素材来源.txt','APEX.html','APEX-4K.html','启动 APEX.cmd','启动 APEX 4K.cmd','上路指南.txt',
+            'README.md','QA-V.md','DEVELOPMENT-V.md','source/model/VelaS.blend',
+            'source/model/Helms.blend','source/model/Workshop.blend','source/grove/Canopy_HD.blend',
+            '验收/V/海岸手记.html','验收/V/record.json','LICENSE','source/three-LICENSE.txt'}<=entries.keys()
+    assert (root/'APEX.html').stat().st_size<100*1024**2
+    for src in ['assets','source','src','tests','验收/V']:
+        for f in (root/src).rglob('*'):
+            if f.is_file() and not ('__pycache__' in f.parts or f.suffix in ('.log','.tmp','.blend1','.pyc')):
+                assert f.relative_to(root).as_posix() in entries,f
+    print(len(entries),'SHA-256 entries and local documentation links OK')
+    return entries
+
+def check_materials(entries):
+    for group in [load(root/'source/hd/sky.json'),load(root/'source/hd/forest.json'),
+                  *load(root/'source/hd/stone.json')]:
+        assert group['license'].startswith('CC0')
+        for f in group['files']:assert f['sha256']==entries[f['path']],f
+    for rec in load(root/'source/grove/manifest.json')['sources']:
+        assert rec['sha256']==entries['source/grove/'+rec['file']]
+    for glb in (root/'assets').glob('*_ao.glb'):
+        with glb.open('rb') as f:magic,v,n=struct.unpack('<4sII',f.read(12))
+        assert magic==b'glTF' and v==2 and n==glb.stat().st_size,glb
+    for item in ['helm','cockpit_v','touring','neighbours_close','gloves_lod','quayside','headlands']:
+        assert f'assets/{item}_ao.glb' in entries,item
+    print('High-resolution originals, vegetation and runtime AO geometry OK')
+
+def verify_report(path,hashes):
+    registry={}
+    for group,scripts in groups.items():
+        for item in scripts:
+            pair,*flags=item.split()
+            source,_,label=pair.partition(':')
+            if group=='hd':
+                flags.extend(['-q','3','--width','1920','--height','1080'])
+            registry[label or source]=(group,source,flags)
+    recorded=[]
+    for stamp in path.glob('*/run.json'):
+        test=stamp.parent.name
+        entry=load(stamp)
+        assert entry['exit']==0 and entry['sha256']==hashes[entry['file']],test
+        recorded.append(test)
+        group,src,flags=registry[test]
+        assert (entry['group'],entry['test'],entry['args'])==(group,src,flags),test
+        a,b=root/'tests'/(src+'.py'),root/'tests/coast_run.py'
+        assert hashlib.sha256(a.read_bytes()+b.read_bytes()).hexdigest()==entry['script_sha256'],test
+        result=load(stamp.with_name('play.json' if test=='play' else 'result.json'))
+        assert not result.get('errors') and not result.get('failure') and result['sha256']==entry['sha256'],test
+        if group=='hd':
+            assert result['quality']==3 and result['buffer']==[1920,1080]
+        for shot in captures.get(test,[]):
+            pic=stamp.with_name(shot+'.png')
+            assert size(pic)==result['size'] and digest(pic)==result['shots'][shot]['sha256'],pic
+        if test in ['shutter','exportHD']:
+            assert result['first']['hash']!=result['again']['hash']==result['second']['hash']
+        if test=='play':
+            assert not result['debug'] and not result['requests'] and len(result['volume_controls'])==7
+        if test=='density':
+            assert len(result['stops'])==16
+            for key,(pre,post) in result['stops'].items():
+                assert pre['total']==post['total'] and post['info']['kmh']==0
+                data=load(stamp.with_name(key+'.json'))
+                assert data['summary']==result['timings'][key]
+                dt=[s[0] for s in data['samples']]
+                assert abs(1000*len(dt)/sum(dt)-data['summary']['fps'])<.006
+        if test=='time_trial':
+            saved,lap=result['scores'],result['lap']
+            assert saved['best']==saved['after_reload']==lap['simSeconds'] and not saved['second']
+            assert len(saved['splits'])==58 and lap['state']=='finish'
+            rows=load(stamp.with_name('lap.json'))['frames']
+            assert len(rows)==lap['frames'] and abs(sum(row[0] for row in rows)-lap['ms'])<.01
+        if test=='player_v':
+            assert result['plain'] and result['traffic']==2 and 8 in result['found']
+        if test.startswith('q') or test=='hd1080':
+            for label in ['coast','forest','port']:
+                run=load(stamp.with_name(label+'.json'))
+                dt=sorted(s[0] for s in run['samples'])
+                stats=result['timings'][label]
+                assert stats==run['summary'] and len(dt)==stats['frames']
+                assert abs(stats['fps']-1000*len(dt)/sum(dt))<.006
+                assert stats['p95']==dt[math.ceil(.95*len(dt))-1]
+                assert stats['end']!=stats['start']
+    required={k for k,v in registry.items() if v[0]!='drive'}
+    assert set(recorded)==required,set(recorded)^required
+    moves=load(path/'moving_view/moving.json')
+    assert len(moves)==120 and all(r['g']['peak']<=1 and r['clock']['motion']<=.85 for r in moves)
+    for name,file in [('portal','visibility'),('field_view','view'),('fieldLow','view')]:
+        rows=load(path/name/(file+'.json'))
+        assert len(rows)>=50 and all(r['peak']<=1 for r in rows)
+        assert sum(r['gross'][1]-r['net'][1] for r in rows)>0
+    shots=load(path/'camera_clearance/survey.json')
+    assert len(shots)>=180 and all(row.get('hit',0)<=.001 for row in shots)
+    print(len(recorded),'player, rendering and feature checks OK')
+
+def verify_routes():
+    total=0
+    for name in ['day','storm']:
+        legs=load(qa/'routes'/(name+'.json'))
+        expected={(x,y) for x in range(17) for y in range(17) if x!=y}
+        for row in legs:
+            expected.remove((row['from'],row['to']))
+            assert row['status']=='OK'
+            line=row['line']
+            assert 'hits 0 ' in line and ' tr 0 ' in line and ' red 0 ' in line and line.endswith(' true')
+            total+=int(re.search(r'travel (\d+)',line).group(1))
+        assert not expected
+    for direction in ['right','left']:
+        hold=[r for r in load(qa/'drift/controls.json') if r['side']==direction]
+        assert len(hold)==4 and not any(r['wall'] for r in hold)
+        assert abs(hold[1]['angle'])>12 and abs(hold[-1]['angle'])<5
+        assert hold[1]['head']==round(hold[1]['angle'])
+    print('544 routes,',total,'rounded metres and both handbrake recoveries OK')
+
+def verify_drives(data,expected):
+    def stats(rows,report):
+        times=sorted(v[0] for v in rows)
+        assert times[0]>0 and len(times)==report['n']
+        assert abs(1000*len(rows)/sum(times)-report['fps'])<.006
+        assert times[int(.95*len(times))]==report['p95'] and times[int(.99*len(times))]==report['p99']
+        assert statistics.median(times)==report['p50']
+        assert report['slower50ms']==sum(x>50.1 for x in times)
+    for label in ['day','wet']:
+        p=qa/label
+        stamp=load(p/'run.json')
+        assert stamp['exit']==0 and stamp['sha256']==expected and stamp['group']=='drive'
+        assert hashlib.sha256(b''.join((root/'tests'/fn).read_bytes() for fn in ('travel.py','coast_run.py'))).hexdigest()==stamp['script_sha256']
+        assert drive_report(p)==load(qa/'routes'/'performance.json')[label]
+        scenes=load(p/'result.json')
+        route=load(p/'arrival.json')
+        trip=load(p/'trip.json')
+        frames=load(p/'frames.json')
+        assert scenes['sha256']==expected and not scenes['errors'] and 'failure' not in scenes
+        assert scenes['buffer']==scenes['size']==[1280,720] and scenes['quality']==1
+        assert route==scenes['journey'] and trip==scenes['coverage']
+        assert route['arrived']==14 and not route['assisted'] and route['trip']>8060
+        assert route['stage']==3 and route['hits']==trip['maxHit']==0 and trip['stopped']>1
+        assert trip['roads']==[4,1,0,3,0,2]
+        assert abs(sum(f[0] for f in frames)/1000-trip['elapsed'])<.01
+        stats(frames,trip['all'])
+        for idx,v in trip['roadsData'].items():
+            stats([f for f in frames if f[1]==int(idx)],v)
+        assert data[label]['fps']==seconds(frames)[1]
+        assert data[label]['mean']==trip['all']['fps']
+        assert len(data[label]['shots'])==len(scenes['shots'])
+        assert len(scenes['shots'])==23
+        for a in data[label]['shots']:
+            file=qa/a['path']
+            assert a['build']==expected and size(file)==scenes['size']
+            assert digest(file)==a['sha256']==scenes['shots'][file.stem]['sha256']
+        print(label,trip['all']['n'],'frames,',trip['all']['fps'],'fps, p95',trip['all']['p95'],'ms')
+
+def verify_gallery(hashes):
+    data=load(qa/'record.json')
+    assert html(data)==(qa/'海岸手记.html').read_text(encoding='utf8')
+    assert len(data['compare'])>=15
+    for pair in data['compare']:
+        a,b=pair['a'],pair['b']
+        for field in fields:assert a['state'].get(field)==b['state'].get(field),pair['pose']
+        for asset in [a,b]:
+            path=qa/asset['path']
+            assert size(path)==[1280,720] and digest(path)==asset['sha256'],path
+        assert a['build']!=b['build']==hashes['APEX.html']
+    assert len(data['versions'])>=6
+    iv,v=load(qa/'IV/result.json'),load(qa/'V/result.json')
+    assert iv['sha256']==original and v['sha256']==hashes['APEX.html']
+    for field in ['gpu','browser','size','quality','buffer']:assert iv[field]==v[field]
+    for pair in data['versions']:
+        tag=pair['pose']
+        i,j=iv['shots'][tag],v['shots'][tag]
+        assert i['command']==j['command']==pair['command'] and same_lens(i['camera'],j['camera']),tag
+        for field in version_fields:assert i['state'][field]==j['state'][field],tag
+        for asset,shot,run in [(pair['a'],i,iv),(pair['b'],j,v)]:
+            path=qa/asset['path']
+            assert asset['state']==shot['state'] and asset['build']==run['sha256']
+            assert size(path)==[1280,720] and digest(path)==asset['sha256']==shot['sha256']
+    verify_drives(data,hashes['APEX.html'])
+    print('Comparison originals and viewer OK')
+
+def verify_extra(hashes):
+    console=load(qa/'checks/logic.json')
+    assert all(digest(root/name)==v for name,v in console['sources'].items())
+    commands=console['commands']
+    for fn in load(root/'package.json')['scripts']['test'].split(' && '):
+        call=fn.split()
+        assert commands[Path(call[1]).stem]['argv']==call
+    assert all(c['exit']==0 for c in commands.values())
+    for tier in range(4):
+        assert commands['quarter'+str(tier)]['argv']==['node','source/model/quarter.mjs','--verify',str(tier)]
+        assert commands['clearance'+str(tier)]['argv']==['node','tests/clearance.mjs',str(tier)]
+    assert commands['traffic']['argv'][-1]=='500' and commands['traffic_clearance']['argv'][-1]=='2100'
+    assert hashes['tests/fixtures/v8_iv.js']=='45d933f251b2ecf096ce32467ab229cb8a4785cd2b9fd02e7fb58a2f0b26e03f'
     a,b=load(qa/'sound/parity.json')
-    assert len(a)==len(b)==2
-    for x,y in zip(a,b):assert len(x['sig'])==10 and x['sig']==y['sig'] and x['sr']==y['sr']
-    r=load(qa/'lap/result.json')
-    caption=load(qa/'regression/caption.json')['APEX.html']
-    curve=load(qa/'首弯/summary.json')
-    from check_prime import preload_check
-    preload_check(root)
-    earlier=load(qa/'预热/changes.json')['APEX.html']['original']
-    assert curve['hashes']['C']==earlier and curve['hashes']['A']==caption['released']
-    assert r['sha256']==caption['measured'] and r['state']=='finish' and not r['errors']
-    compare_frames(qa/'lap/frames.csv',r['stats'])
-    play=load(qa/'实玩/play.json')
-    assert play['sha256']==digest(root/'APEX.html') and not play['debug'] and not play['errors'] and not play['requests']
-    lap=load(qa/'lapRelease/result.json')
-    assert lap['sha256']==curve['hashes']['A'] and lap['state']=='finish' and not lap['errors']
-    compare_frames(qa/'lapRelease/frames.csv',lap['stats'])
-    actual=load(qa/'lapPatched/result.json')
-    assert actual['sha256']==earlier and not actual['errors'] and actual['state']=='finish'
-    assert not actual['hits'] and actual['resolution']==[1280,720]
-    compare_frames(qa/'lapPatched/frames.csv',actual['stats'])
-    flow=load(qa/'lapFlow/result.json')
-    assert flow['sha256']==earlier and not flow['errors'] and flow['state']=='finish'
-    assert flow['quality']==0 and not flow['hits'] and flow['resolution']==[1067,600]
-    compare_frames(qa/'lapFlow/frames.csv',flow['stats'])
-    for label,quality,resolution in [('lapPrime',1,[1280,720]),('lapQuiet',1,[1280,720]),('lapEconomy',0,[1067,600])]:
-        final=load(qa/label/'result.json')
-        assert final['sha256']==main==play['sha256'] and not final['errors'] and final['state']=='finish'
-        assert final['quality']==quality and not final['hits'] and final['resolution']==resolution
-        compare_frames(qa/label/'frames.csv',final['stats'])
-    from check_seconds import summary as per_second
-    assert load(qa/'regression/seconds.json')==per_second(qa)
-    for h in (720,1080):
-        match=load(qa/'regression'/('prior'+str(h)+'.json'))
-        assert not any(r['changed'] for r in match['matched'].values())
-        now=load(qa/str(h)/'v4/shots.json')
-        assert match['released']==now['sha256'] and set(now['shots'])==set(match['matched'])
-        for key,item in match['matched'].items():assert now['shots'][key]['sha256']==item['after']
-    import turn_chart
-    assert (qa/'首弯.html').read_text(encoding='utf8')==turn_chart.render()
-    assert load(qa/'首弯/logic.json')['samples']==41679
-    print('First bend records and updated lap OK')
-    for folder,build in [('实玩','APEX.html'),('实玩高清','APEX-4K.html')]:
-        session=load(qa/folder/'play.json')
-        assert session['sha256']==digest(root/build)
-        assert not session['debug'] and not session['errors'] and not session['requests']
-        for name in ('menu','settings','coast','forest','night','photo'):
-            source=qa/folder/(name+'.png')
-            verify(source,session[name])
-            assert size(source)==[1280,720]
-    keys=load(qa/'regression/keyboard.json')
-    assert not keys['errors'] and not keys['hit'] and keys['peak']>=12
-    assert abs(keys['beforeCounter'][3])>abs(keys['afterCounter'][3])
-    controls=load(qa/'regression/cpu.json')
-    for name in ('src/drive.js','src/network.js','src/route.js'):verify(root/name,controls[name])
-    import chart
-    body=(qa/'帧率.html').read_text(encoding='utf8')
-    data=json.loads(body.split('const records=',1)[1].split(';\nconst $=',1)[0])
-    assert data==chart.gather(),'Frame viewer does not match CSV'
-    import plates,cost
-    plates.verify(root)
-    assert cost.compare(qa/'材质开销',root/'APEX.html')==load(qa/'材质开销/summary.json')
-    print('Live layers, ablation timings, audio parity and lap OK')
+    assert {row['sr'] for row in a}=={44100,48000}
+    for x,y in zip(a,b,strict=True):
+        assert len(x['sig'])==10 and x['sig']==y['sig'] and x['sr']==y['sr']
+    mix=load(qa/'sound/mix.json')
+    assert mix['delta']<.00002 and min(mix['deltaV8'])>.001 and mix['mute']==mix['rainDry']==0
+    for key in ['APEX','APEX-4K']:
+        assert digest(qa/'launch'/(key+'.png'))==load(qa/'launch'/(key+'.json'))['png']
+    print(len(commands),'Node checks, audio parity and both launch images OK')
+
+def verify_repeats(hashes):
+    perf=qa/'performance'
+    expected=hashes['APEX.html']
+    for label in ['earlier','observed']:
+        runs=perf/label
+        summary=load(runs/'performance.json')
+        for k in ['day','wet']:
+            report=drive_report(runs/k)
+            assert report==summary[k]
+            assert (report['sha256']==expected)==(label=='observed')
+    for label in ['replica','observed']:
+        for parent in (perf/label).iterdir():
+            if not parent.is_dir():continue
+            stamp=load(parent/'run.json')
+            result=load(parent/'result.json')
+            assert stamp['exit']==0 and stamp['sha256']==result['sha256']==expected
+            assert not result.get('errors') and not result.get('failure')
+            if label=='observed':
+                host=load(parent/'device.json')
+                assert not host['error'] and len(host['samples'])>2
+                assert all(0<=r[1]<=100 and r[2]>0 for r in host['samples'])
+            if parent.name.startswith('q'):
+                assert result['quality']==int(parent.name[1:])
+                for scene in ['coast','forest','port']:
+                    bench=load(parent/(scene+'.json'))
+                    dt=[s[0] for s in bench['samples']]
+                    assert bench['summary']==result['timings'][scene]
+                    assert abs(1000*len(dt)/sum(dt)-bench['summary']['fps'])<.006
+    for experiment in ('duoCells','duoSun'):
+        parent=perf/experiment
+        meta=load(parent/'result.json')
+        for scene,report in meta['paired'].items():
+            rows=load(parent/(scene+'.json'))['rows']
+            assert len(rows)%16==0 and len(rows)>=224
+            blocks=[rows[i:i+16] for i in range(0,len(rows),16)]
+            def cost(b,state):return sum(row[1] for row in b if row[0]==state)
+            diff=[100*(cost(b,1)/cost(b,0)-1) for b in blocks]
+            assert round(statistics.median(diff),2)==report['gpu'][2]
+    print('Repeated runs, earlier builds and paired GPU timings OK')
+
 if __name__=='__main__':
-    if not __debug__:raise RuntimeError('Run this checker without -O')
-    check_release()
+    if not __debug__:raise RuntimeError('Run without -O')
+    hashes=check_files()
+    check_bakes()
+    check_materials(hashes)
+    verify_gallery(hashes)
+    verify_routes()
+    verify_report(qa/'checks',hashes)
+    for name in ['APEX','APEX-4K']:
+        item=load(qa/'launch'/(name+'.json'))
+        assert item['sha256']==hashes[name+'.html'] and not item['issues'] and item['digits'][0]!=item['digits'][1]
+    verify_extra(hashes)
+    verify_repeats(hashes)
+    print('APEX V release verified')

@@ -188,7 +188,7 @@ function branch(def, parent) {
       heading,
       fx: sin(heading),
       fz: -cos(heading),
-      bank: mix(u.bank, v.bank, f),
+      bank: mix(u.bank, v.bank, f)*(def.id===4?1-smooth(255,303,s)*smooth(645,601,s):1),
       curve: mix(u.curve, v.curve, f),
       grade: mix(u.grade, v.grade, f),
       limit: 5.03,
@@ -211,7 +211,20 @@ function branch(def, parent) {
     if (x > 0 && gap(s) < 165) v.y -= smooth(165, 34, gap(s)) * 6
     return v
   }
+  // The main loop curves away from both ends of the ridge bypass. Limit
+  // the first trees using physical separation, also when approaching from B.
+  const medians=type==='ridge'?[a,b].map(c=>Array.from({length:151},(_,k)=>parent.sample(c+4*k-300))):null
   function density(s, x) {
+    if(medians&&x>0&&gap(s)<176){
+      if(gap(s)<60||x>21.25)return 0
+      const p=flat(s,x)
+      let dist2=1e6
+      for(const k of medians[s>length*.5?1:0])
+        dist2=Math.min(dist2,(p.x-k.x)**2+(p.z-k.z)**2)
+      const margin=smooth(14,29,Math.sqrt(dist2))*smooth(60,102,gap(s))
+      return margin*clamp(.76+.337*noise(s*.011,x*.081))
+    }
+    if(type==='ridge' && x<0&&Math.abs(s-454)<86)return 0
     if (bridge(s) || gap(s) < (x > 0 ? 176 : 65) || urban(s)) return 0
     return type === 'ridge' ? clamp(0.68 + 0.35 * noise(s * 0.011, x * 0.081)) : 0.43
   }
@@ -253,9 +266,21 @@ export function createNetwork(base) {
     alignment = null
     d.reset(dir * s, x)
   }
+  function rebase(d) {
+    const newYaw=angle(d.yaw+Math.PI)
+    d.course=newYaw+angle(d.course-d.yaw)
+    d.yaw=newYaw
+    dir=-dir
+    d.x=-d.x
+    d.s=-d.s
+    chosen=pending=false
+    alignment=null
+  }
   function reverse(d) {
+    const heading=d.yaw
     dir = -dir
     d.reset(-d.s, -d.x)
+    d.yaw=d.course=heading
     chosen = false
     alignment = null
   }
@@ -358,7 +383,7 @@ export function createNetwork(base) {
     // characteristic used by Drive. Damping is relative to the moving lane.
     const target =
       3.1 * (aim - d.x) + 3.1 * (aimRate - vx) + (p.curve * v2) / (1 - p.curve * d.x) + 9.81 * p.bank
-    const cap = (13.7 + 0.00063 * v2) * 0.975
+    const cap = (13.7 + 0.00063 * v2) * 0.975 * (d.spec?.grip??1)
     const feed = smooth(4, 16, speed) * clamp(0.41 * p.curve * v2 - 2.75 * vx, -0.68 * cap, 0.68 * cap)
     const diff = target - feed
     const raw = clamp(diff / (cap - 0.68 * feed * Math.sign(diff)), -1, 1)
@@ -429,7 +454,7 @@ export function createNetwork(base) {
     route,
     total,
     place,
-    reverse,
+    reverse, rebase,
     sample,
     native,
     transition,
@@ -442,6 +467,7 @@ export function createNetwork(base) {
     get dir() {
       return dir
     },
+    cancelChoice(){ chosen=pending=false;alignment=null },
     get chosen() {
       return chosen
     },

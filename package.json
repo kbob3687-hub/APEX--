@@ -1,10 +1,10 @@
 {
   "name": "apex-vela",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "test": "node tests/drive.mjs && node tests/drift.mjs && node tests/network.mjs",
+    "test": "node tests/drive.mjs && node tests/drift.mjs && node tests/network.mjs && node tests/chassis.mjs && node tests/gauges.mjs && node tests/nursery.mjs && node tests/turn_logic.mjs && node tests/shadow_kernel.mjs && node tests/apron.mjs && node tests/terrain.mjs && node tests/water.mjs && node tests/portico.mjs && node tests/sun_schedule.mjs && node tests/journey.mjs",
     "build": "node build.mjs",
     "build:hd": "node build.mjs --hd"
   },

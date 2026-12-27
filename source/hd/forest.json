@@ -1,0 +1,66 @@
+{
+  "asset": "Forest Leaves 02",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "license": "CC0 1.0",
+  "url": "https://polyhaven.com/a/forest_leaves_02",
+  "width_m": 3,
+  "files": [
+    {
+      "path": "source/hd/forest_leaves_02_diffuse_4k.jpg",
+      "bytes": 5749081,
+      "sha256": "e713aa7e0d7cf16705dd3ad5c32d72e5495b45957b5264a3f3b448111e9e9178",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/forest_leaves_02/forest_leaves_02_diffuse_4k.jpg"
+    },
+    {
+      "path": "source/hd/forest_leaves_02_nor_gl_4k.jpg",
+      "bytes": 8627256,
+      "sha256": "0666140761d688ae6b246103676ee0d131588ee29326edec4803c50c61fa9d9b",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/forest_leaves_02/forest_leaves_02_nor_gl_4k.jpg"
+    },
+    {
+      "path": "source/hd/forest_leaves_02_rough_4k.jpg",
+      "bytes": 2559680,
+      "sha256": "53ee3c8a54c68423d95b88786ae02a5478f39a7e8b30a2bfb3851bd4e7f7a8e1",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/forest_leaves_02/forest_leaves_02_rough_4k.jpg"
+    },
+    {
+      "path": "source/hd/forest_leaves_02_ao_4k.jpg",
+      "bytes": 4088402,
+      "sha256": "382a0f6bb376dcb3ff35a8bdef79159e996089a0de16bdb23a2da700f76c2236",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/forest_leaves_02/forest_leaves_02_ao_4k.jpg"
+    },
+    {
+      "path": "source/hd/forest_leaves_02_disp_4k.jpg",
+      "bytes": 912447,
+      "sha256": "6bcb981052f84aa4609cb0224cc1b7ebe337a8c21ea2a04c9950a5db5ae4a14c",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/forest_leaves_02/forest_leaves_02_disp_4k.jpg"
+    },
+    {
+      "path": "assets/forest/forest_leaves_02_diffuse_1k.jpg",
+      "bytes": 924872,
+      "sha256": "0ef24f9d702cce118e3758a181efe764ff61fa4f81c36082d00ac2e2c8790f42"
+    },
+    {
+      "path": "assets/forest/humus.png",
+      "bytes": 3524750,
+      "sha256": "8df728ca02d508d2c77158f70cfce435bf0119b79ee18aeab23a3d1d3ef90ea6"
+    },
+    {
+      "path": "assets/forest/litter_height.png",
+      "bytes": 123653,
+      "sha256": "88427432becbccc000f7953b41df614503151f2e591d104056d877a825c57954"
+    },
+    {
+      "path": "source/hd/humus.png",
+      "bytes": 13259665,
+      "sha256": "6b0373bed4c190cbf977756fc737aad883902f43a76fb237765393ce177e0428"
+    },
+    {
+      "path": "source/hd/litter_height.png",
+      "bytes": 422792,
+      "sha256": "3fa748b2cabba28d8226b8f13d7ef63184fd6faad1952be114c96320fdfb272c"
+    }
+  ]
+}

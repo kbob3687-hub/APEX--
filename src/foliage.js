@@ -58,9 +58,9 @@ function translucency(shader, leaves) {
  #include <opaque_fragment>`,
     )
 }
-export function roundedAtlas(shader) {
+export function roundedAtlas(shader,atlas) {
   shader.vertexShader =
-    'attribute vec4 plot; attribute vec2 rootShift;\n' +
+    'attribute vec4 plot; attribute vec2 rootShift; attribute vec2 soilGradient;\n' +
     shader.vertexShader
       .replace('#include <uv_vertex>', '#include <uv_vertex>\nvMapUv=plot.xy+vMapUv*plot.zw;')
       .replace(
@@ -75,6 +75,9 @@ export function roundedAtlas(shader) {
  float flip=instanceMatrix[0].x<0.?-1.:1.;
  transformed.xz=right*(position.x+rootShift.x)*flip;
  transformed.y+=rootShift.y;
+ vec2 spread=(mat3(instanceMatrix)*vec3(transformed.x,0.,transformed.z)).xz;
+ float slope=dot(soilGradient,spread)*(32767./15400.)/max(.05,instanceMatrix[1].y);
+ transformed.y+=clamp(slope,-1.08,1.08)*(1.-.44*position.y);
  if(treeMix>=1.)transformed=vec3(0.);
  #ifdef LAMBERT
    vec2 n=normalize(forward+lateral*flip*position.x*2.63);
@@ -82,28 +85,53 @@ export function roundedAtlas(shader) {
  #endif`,
       )
   if (!shader.fragmentShader.includes('#define LAMBERT')) return
+  // Reconstruct the rotation of the photographed view, including mirrored
+  // instances. Integrate sky visibility in indirect light only. The direction
+  // of the direct sun comes entirely from the game.
+  shader.uniforms.canopyBend={value:atlas}
+  const frame='varying vec3 treeRight,treeEye;varying vec2 shoot;\n'
+  shader.vertexShader=frame+shader.vertexShader.replace('vNormal=normalize(mat3(viewMatrix)',`
+    shoot=vec2(position.y,instanceMatrix[1].y);
+    treeRight=mat3(viewMatrix)*vec3(lateral.x*flip,0.,lateral.y*flip);
+    treeEye=mat3(viewMatrix)*vec3(forward.x,0.,forward.y);
+    vNormal=normalize(mat3(viewMatrix)`)
+  shader.fragmentShader=frame+'uniform sampler2D canopyBend;\n'+shader.fragmentShader
   // A crown integrates light over several metres. A shadow sampled on the
   // central plane at grazing incidence would leave long stripes of solid black.
   // Weaken that term on the baked views only. Full meshes and sun shadows
   // cast onto the terrain remain unchanged.
   const crownLights = T.ShaderChunk.lights_fragment_begin.replace(
     'directionalLightShadow.shadowIntensity,',
-    'directionalLightShadow.shadowIntensity * .33,',
+    'directionalLightShadow.shadowIntensity*mix(.993,.33,smoothstep(1.5,5.,shoot.y)),',
   )
   shader.fragmentShader = shader.fragmentShader
     .replace('#include <lights_fragment_begin>', crownLights)
     .replace(
       '#include <color_fragment>',
       `#include <color_fragment>
+       vec3 sampleField=texture2D(canopyBend,vMapUv).rgb;
        vec3 c=greenHue(diffuseColor.rgb);
        float warmWood=smoothstep(.009,.1,c.r-c.g);
-       diffuseColor.rgb=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(1.08,.99,.91),warmWood*.75);`,
+       diffuseColor.rgb=1.19*mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(1.08,.99,.91),warmWood*.64);
+       float grass=1.-smoothstep(.87,2.653,shoot.y);
+       diffuseColor.rgb*=mix(vec3(1.),vec3(.626,.7,.529)*(.237+.771*smoothstep(.061,.662,shoot.x)),grass);`,
     )
-    .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal*=faceDirection;')
+    .replace('#include <normal_fragment_begin>',`
+       #include <normal_fragment_begin>
+       vec2 bend=(sampleField.rg-.5)/.487;
+       vec3 bent=treeRight*bend.x+viewMatrix[1].xyz*bend.y+treeEye*sqrt(max(.019,1.-dot(bend,bend)));
+       normal=normalize(mix(normal*faceDirection,bent,.627));
+    `)
+    .replace('#include <aomap_fragment>',`
+       #include <aomap_fragment>
+       float access=smoothstep(0.,.631,sampleField.b);
+       reflectedLight.indirectDiffuse*=.499+.522*access;
+       reflectedLight.directDiffuse*=.437+.683*access;
+    `)
   translucency(shader, 'true')
 }
 
-export function nearBranches(shader, maps) {
+export function nearBranches(shader,maps,botanical=false) {
   shader.uniforms.pineBark = { value: maps[0] }
   shader.uniforms.pineNormal = { value: maps[1] }
   shader.vertexShader =
@@ -125,7 +153,7 @@ export function nearBranches(shader, maps) {
  // turning black simply because their backing polygons face away.
  vec3 outward=mat3(instanceMatrix)*vec3(position.x,1.9,position.z);
  vec3 crownN=normalize(mat3(viewMatrix)*outward);
- if(vMapUv.x<.5||vMapUv.y>.5||(vMapUv.x>.75&&vMapUv.y<.25))
+ if(${botanical?'vMapUv.x>=0.':'vMapUv.x<.5||vMapUv.y>.5||(vMapUv.x>.75&&vMapUv.y<.25)'})
     vNormal=normalize(mix(vNormal,crownN,.44));
  `,
     )
@@ -143,10 +171,11 @@ export function nearBranches(shader, maps) {
         '#include <map_fragment>',
         `
  vec2 cell=floor(vMapUv*4.);
- bool bark=(cell.x>=2.&&cell.y<2.&&cell.x-cell.y<3.);
+ bool blade=${botanical?'vMapUv.x<-.6':'false'};
+ bool bark=${botanical?'vMapUv.x<0.&&!blade':'(cell.x>=2.&&cell.y<2.&&cell.x-cell.y<3.)'};
  vec2 detail=vec2(trunk.x+trunk.z,trunk.y)*vec2(.65,.52);
  vec2 dx=dFdx(detail),dy=dFdy(detail);
- vec4 swatch=texture2D(map,vMapUv);
+ vec4 swatch=blade?vec4(1.):texture2D(map,vMapUv);
  vec3 relief=vec3(0.,0.,1.);
  if(bark){
    // Blend two vertical projections of the CC0 pine scan. Tilted branches
@@ -158,12 +187,13 @@ export function nearBranches(shader, maps) {
    vec3 color=mix(textureGrad(pineBark,b,dx,dy).rgb,textureGrad(pineBark,a,dx,dy).rgb,ratio);
    relief=mix(textureGrad(pineNormal,b,dx,dy).xyz,textureGrad(pineNormal,a,dx,dy).xyz,ratio)*2.-1.;
    float lum=dot(color,vec3(.27,.62,.11));
-   bool pale=cell.y==0.;
-   vec3 tint=pale?vec3(1.79,1.83,1.44):cell.x==3.?vec3(1.26,1.63,1.18):vec3(.73,1.26,.91);
-   color=mix(color,vec3(lum),pale?.95:.72)*tint;
+   bool pale=cell.y==0. && cell.x==2.;
+   vec3 tint=pale?vec3(1.482,1.56,1.26):cell.x==3.?vec3(.82,.911,.628):vec3(.672,.639,.591);
+   color=mix(color,vec3(lum),pale?.89:.542)*tint;
+   color*=.831+.256*grainShift;
    color*=mix(.47,1.,smoothstep(.29,2.53,trunk.y+grainShift));
    swatch=vec4(color,1.);
- }else{
+ }else if(!blade){
    swatch.rgb=greenHue(swatch.rgb);
  }
  diffuseColor*=swatch;`,

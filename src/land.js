@@ -1,5 +1,12 @@
+import {embankment,cutSurface} from './roadcut.js'
+import {fieldSamples} from './strata.js'
+import {floorMaterial} from './woodland.js'
+import {massGrid,islandGrid} from './topography.js'
 import * as T from 'three'
-import { clamp, mix, smooth, noise, random, PI, sin, cos, abs, min, max } from './route.js'
+import { clamp, mix, smooth, noise, PI, sin, cos, abs, min, max } from './route.js'
+import { distanceMesh } from './scenery.js'
+import { outcrops,reliefTile } from './uplands.js'
+import { islands as archipelago } from './islets.js'
 import { pavement } from './pavement.js'
 import { detritus, fringe, seal, verge } from './verge.js'
 import { stoneSurface } from './erosion.js'
@@ -28,6 +35,7 @@ export function materials(quality) {
   })
   const land = new T.MeshLambertMaterial({ map: texture(grass), vertexColors: true, side: T.DoubleSide })
   stoneSurface(rock, land.map, quality)
+  const woods=floorMaterial(rock,land.map,quality)
   const shoulder = verge(texture(gravel), road.map, land.map, rock.map, quality)
   const cement = new T.MeshLambertMaterial({
     map: texture(concrete),
@@ -43,7 +51,8 @@ export function materials(quality) {
     side: T.DoubleSide,
   })
   const fill = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })
-  return { road, rock, land, shoulder, cement, iron, fill }
+  const strata=fieldSamples(),bank=embankment(strata,rock,land,quality)
+  return { strata, bank, road, rock, woods, land, shoulder, cement, iron, fill }
 }
 export class Batch {
   constructor() {
@@ -86,18 +95,24 @@ export class Batch {
   }
 }
 const _color = new T.Color()
-function stripTerrain(r, mat, start, end, root) {
+function stripTerrain(r, mat, start, end, root, quality) {
   let road = new Batch(),
     sides = new Batch(),
     rock = new Batch(),
+    cliff = new Batch(),
     land = new Batch()
   let n = Math.ceil((end - start) / 2.5)
+  // The forest planting surface ends at 78 m. Below that edge continue
+  // the actual profile to the sea instead of leaving the mesh suspended.
+  const feet=[0,.154,.334,.51,.674,.813,.927,1]
+  const forest=[]
   let offsets = [6.43, 7.4, 8.5, 10, 12.2, 15, 19, 24, 31, 40, 51, 64, 78]
   for (let j = 0; j <= n; j++) {
     let s = mix(start, end, j / n),
       p = r.sample(s),
       tr = smooth(-6, 12, r.depth(s)),
       t = r.forest(s)
+    forest.push(t)
     let base = road.p.length / 3
     const sealed = seal(r, s),
       left = -fringe(s, -1, sealed),
@@ -118,7 +133,8 @@ function stripTerrain(r, mat, start, end, root) {
       }
     }
     for (let side of [-1, 1]) {
-      let b = side < 0 ? land : rock,
+      const outer=side<0
+      let b = outer ? land : rock,
         base = b.p.length / 3
       for (let u of offsets) {
         let v = r.at(s, u * side)
@@ -128,64 +144,61 @@ function stripTerrain(r, mat, start, end, root) {
         let k = (0.82 + 0.24 * nn + 0.12 * q) * (1 - 0.38 * smooth(9, 6.4, u))
         b.add(v, s / (side > 0 ? 12 : 8), (u * 0.87 + v.y * (side > 0 ? 0.48 : -0.23)) / 9, tint, k)
       }
-      if (j) b.strip(base - offsets.length, offsets.length, side < 0)
+      if (j) b.strip(base - offsets.length, offsets.length, outer)
+      if(outer){
+        const edge=r.at(s,-78)
+        const first=cliff.p.length/3
+        const run=19+11*noise(edge.x*.017,edge.z*.022)+min(max(0,edge.y)*.143,7.2)
+        for(const f of feet){
+          const stone=noise(edge.x*.174+3*f,edge.z*.148+f)
+          const slip=(run+3.64*stone)*f
+          const v=edge.clone()
+          v.x+=p.fz*slip; v.z-=p.fx*slip
+          v.y=mix(v.y,min(-7.5,edge.y-8),f)+Math.sin(f*PI)*stone*4.37
+          cliff.add(v,s/9,v.y/11,0xd2d4c4,.94+.17*stone)
+        }
+        if(j)cliff.strip(first-feet.length,feet.length,true)
+      }
     }
   }
   road.mesh(root, mat.road)
   detritus(sides, r, start, end, n, mat.shoulder.defines.VERGE_LEVEL)
   sides.mesh(root, mat.shoulder)
-  rock.mesh(root, mat.rock, false).userData.hillside = true
-  land.mesh(root, mat.land).userData.hillside = true
+  const rugged=end>4310&&start<5400||start<940||end>r.length-200
+  const covered=forest.some(v=>v>.007)
+  for(const bank of [rock,land]){
+    if(!covered&&bank===rock&&!(start>r.bridge[0]&&end<r.bridge[1])){
+      cutSurface(r,start,end,rock,root,mat.bank,quality)
+      continue
+    }
+    const o=bank.mesh(root,covered?mat.woods:bank===rock||rugged?mat.rock:mat.land)
+    o.userData.hillside=true
+    if(!covered)continue
+    const bio=[]
+    for(let j=0;j<forest.length;j++){
+      for(const x of offsets){
+        // Wet leaves, stones and small gaps around the shoulder.
+        const pocket=.94+.127*noise(j*.073+start,x*.156)
+        bio.push(clamp(forest[j]*pocket*smooth(6.51,7.33,x)),
+            mix(start,end,j/n)/6144,.5+(bank===rock?x:-x)/160)
+      }
+    }
+    o.geometry.setAttribute('biome',new T.Float32BufferAttribute(bio,3))
+  }
+  const lip=cliff.mesh(root,mat.rock)
+  lip.name='Tidal rim'
+  lip.geometry.computeBoundingBox()
+  lip.visible=lip.geometry.boundingBox.max.y>-.15
 }
 function mountains(scene, r, mat, quality) {
-  // Build an inner mountain massif behind the road cuts. Signed nearest
-  // centreline distance keeps the surface clear of switchbacks and the bay.
-  const samples = []
-  for (let s = 0; s < r.length; s += 12) samples.push(r.sample(s))
-  const nx = quality > 1 ? 208 : 155,
-    nz = quality > 1 ? 234 : 174
-  const b = new Batch(),
-    rnd = random(504)
-  for (let j = 0; j <= nz; j++) {
-    for (let i = 0; i <= nx; i++) {
-      let x = -120 + (1670 * i) / nx + 4 * rnd(),
-        z = -1390 + (2130 * j) / nz + 4 * rnd(),
-        best = Infinity,
-        p
-      for (let q of samples) {
-        let d = (q.x - x) ** 2 + (q.z - z) ** 2
-        if (d < best) {
-          best = d
-          p = q
-        }
-      }
-      let u = Math.sqrt(best),
-        inside = (x - p.x) * -p.fz + (z - p.z) * p.fx > 0
-      let n = noise(x * 0.006, z * 0.006),
-        f = noise(x * 0.023, z * 0.023),
-        g = noise(x * 0.067, z * 0.067)
-      let h =
-        p.y -
-        35 +
-        smooth(22, 80, u) * 51 +
-        min(u, 360) * (0.45 + 0.225 * n) +
-        min(1, u / 110) * (f * 32 + g * 13 + 42 * n)
-      if (!inside || (p.s > r.bridge[0] - 20 && p.s < r.bridge[1] + 20))
-        h = mix(-26, h, smooth(85, 222, u) * Number(inside))
-      let tint = new T.Color(0x6f7456).lerp(new T.Color(0x98989a), smooth(120, 292, h) + 0.12 * f)
-      b.add(new T.Vector3(x, h, z), (x + 0.38 * h) / 38, (z + 0.61 * h) / 37, tint, 0.92 + g * 0.23 + n * 0.1)
-    }
-  }
-  // Relax abrupt ridges where opposite road segments meet.
-  for (let pass = 0; pass < 4; pass++) {
-    let z = b.p.slice()
-    for (let j = 1; j < nz; j++)
-      for (let i = 1; i < nx; i++) {
-        let c = (i + j * (nx + 1)) * 3 + 1,
-          d = (nx + 1) * 3
-        if (z[c] > 64) b.p[c] = (z[c] * 3 + z[c - d] + z[c + d] + z[c - 3] + z[c + 3]) / 7
-      }
-  }
+  // The offline field follows the five road alignments. Keeping the mesh
+  // coarse is safe because its metric, higher-resolution normal field still
+  // receives the moving sun on the same surface.
+  const tile=reliefTile(0)
+  const b=new Batch()
+  const {nx,nz}=massGrid(tile,quality,(x,y,z)=>{
+    b.add(new T.Vector3(x,y,z),tile.u(x),tile.v(z),0xe6e6dd,.76+.11*noise(x*.015,z*.013))
+  })
   // Tile the mesh for frustum culling. All draws share a continuous surface,
   // including vertex normals. The full index is retained for forest seeding.
   const tiles = [],
@@ -205,105 +218,83 @@ function mountains(scene, r, mat, quality) {
             d = k - 1
           b.i.push(a, d, a + 1, a + 1, d, d + 1)
         }
-      tiles.push({ start, count: b.i.length - start, sphere: box.getBoundingSphere(new T.Sphere()) })
+      tiles.push({ x0,z0,start, count: b.i.length - start, sphere: box.getBoundingSphere(new T.Sphere()) })
     }
-  const mt = new T.MeshLambertMaterial({ map: mat.rock.map, vertexColors: true, side: T.DoubleSide })
-  const massif = b.mesh(scene, mt, false, false)
-  massif.name = 'Massif'
-  const { normal, color } = massif.geometry.attributes
-  const granite = new T.Color(0xa4a5a8),
-    shade = new T.Color()
-  for (let i = 0; i < normal.count; i++) {
-    const { x, y, z } = v.fromArray(b.p, i * 3)
-    const gullies = noise(x * 0.037 + y * 0.013, z * 0.031)
-    const exposed = smooth(0.79, 0.35, normal.getY(i) + gullies * 0.13)
-    shade.fromBufferAttribute(color, i).lerp(granite, 0.68 * exposed)
-    shade.multiplyScalar(0.94 + 0.15 * gullies)
-    color.setXYZ(i, shade.r, shade.g, shade.b)
-  }
-  for (const { start, count, sphere } of tiles) {
+  const mt=outcrops(mat.rock,mat.land,quality,mat.strata)
+  const massif=b.mesh(scene,mt,false,false)
+  massif.name='Massif'
+  massif.userData.topography=0
+  for (const { start, count, sphere, x0, z0 } of tiles) {
     const g = start ? new T.BufferGeometry() : massif.geometry
+    const ridge=start?new T.Mesh(g,mt):massif
     if (start) {
       for (const key in massif.geometry.attributes) g.setAttribute(key, massif.geometry.attributes[key])
       g.setIndex(massif.geometry.index)
-      scene.add(new T.Mesh(g, mt))
+      ridge.name='Inland ridge'
+      scene.add(ridge)
     }
     g.setDrawRange(start, count)
     g.boundingSphere = sphere
+    if(quality<3)distanceMesh(ridge,min(nx-x0,spanX),min(nz-z0,spanZ),nx+1,z0*(nx+1)+x0,quality?2:3,true)
   }
-  const islandMaterial = new T.MeshLambertMaterial({
-    map: mat.rock.map,
-    vertexColors: true,
-    side: T.DoubleSide,
-  })
-  // Mist settles in coves. Keep the top ridges visible instead of clipping
-  // the whole island to one colour at long range in exponential fog.
-  for (const m of [islandMaterial]) {
-    m.onBeforeCompile = (shader) => {
-      shader.vertexShader =
-        'varying vec3 coastWorld;\n' +
-        shader.vertexShader.replace(
-          '#include <begin_vertex>',
-          '#include <begin_vertex>\ncoastWorld = position;',
-        )
-      shader.fragmentShader =
-        'varying vec3 coastWorld;\n' +
-        shader.fragmentShader.replace(
-          '#include <fog_fragment>',
-          ` 
-       #ifdef USE_FOG
-       float heights=clamp((coastWorld.y+3.)*.0065,0.,1.);
-       float haze=fogDensity*length(coastWorld-cameraPosition);
-       float extinction=exp(-heights*1.07);
-       float through=exp(-haze*haze*extinction);
-       #ifndef TONE_MAPPING
-       through=sqrt(through);
-       #endif
-       through=max(through,heights*.22*(1.-smoothstep(1250.,2650.,vFogDepth)));
-       vec3 hazeColor=fogColor*(1.+.045*exp(-abs(coastWorld.y)*.04)-.065*heights);
-       gl_FragColor.rgb=mix(hazeColor,gl_FragColor.rgb,through);
-       #endif
-       `,
-        )
+  // All islands keep fixed contours, so trees never jump from one
+  // triangle to another as the player crosses the strait.
+  for(let k=0;k<=archipelago.length;k++) {
+    const tile=reliefTile(k+1),islands=new Batch()
+    const hue=new T.Color(archipelago[k]?.[5]??0x818375).lerp(new T.Color(0xe2e6eb),.83)
+    const {nx:w,nz:d,index:cliffs}=islandGrid(tile,k,quality,(X,Y,Z)=>{
+      islands.add(v.set(X,Y,Z),tile.u(X),tile.v(Z),hue,.81+.096*noise(X*.017,Z*.012))
+    })
+    if(cliffs)islands.i=cliffs
+    else for(let j=0;j<d;j++)islands.strip(j*(w+1),w+1,true)
+    const island=islands.mesh(scene,mt,false,false)
+    // All positions (including the seabed) contributed to the original
+    // vertex normals. Now exclude only faces completely below the opaque
+    // ocean and fit the culling volume to the surviving visual surface.
+    const g=island.geometry,bounds=new T.Box3(),indices=[]
+    const p=g.attributes.position,index=g.index.array
+    for(let j=0;j<index.length;j+=3){
+      const a=index[j],b=index[j+1],c=index[j+2]
+      if(Math.max(p.getY(a),p.getY(b),p.getY(c))<-.4)continue
+      indices.push(a,b,c)
+      bounds.expandByPoint(v.fromBufferAttribute(p,a))
+      bounds.expandByPoint(v.fromBufferAttribute(p,b))
+      bounds.expandByPoint(v.fromBufferAttribute(p,c))
     }
-  }
-  for (let [x, z, rx, rz, h, tint] of [
-    [-670, -870, 335, 423, 82, 0x9b8785],
-    [-880, -70, 234, 247, 62, 0x968484],
-    [-1310, -325, 627, 540, 115, 0xaa999a],
-    [-240, -2180, 638, 340, 216, 0x897f7e],
-    [1210, -2520, 1410, 567, 280, 0x887982],
-    [2650, -545, 730, 1620, 345, 0x928890],
-    [870, 1790, 1425, 666, 268, 0x988690],
-    [-900, 1412, 750, 800, 210, 0x8a8182],
-    [-253, -473, 76, 117, 22, 0x9c816e],
-  ]) {
-    // Independent bounds keep islands behind the camera out of the draw.
-    const islands = new Batch()
-    const rings = quality > 1 ? 26 : 18,
-      segments = quality > 1 ? 182 : 112
-    const hue = new T.Color(tint).lerp(new T.Color(0x88929a), 0.49)
-    for (let j = 0; j <= rings; j++) {
-      const base = islands.p.length / 3
-      for (let i = 0; i <= segments; i++) {
-        const a = (2 * PI * i) / segments,
-          d = j / rings
-        const rr = d * (1 + 0.13 * sin(a * 5 + x) + 0.097 * cos(a * 7 + z) + 0.041 * cos(a * 13 + x))
-        const X = x + cos(a) * rx * rr,
-          Z = z + sin(a) * rz * rr
-        const fault = noise((X + 0.37 * Z) / 211, Z / 129)
-        const spur = 1 - abs(noise(X * 0.009 + fault * 0.23, Z * 0.012))
-        const gullies = noise(X * 0.016 + Z * 0.009, Z * 0.022)
-        const detail = noise(X * 0.049, Z * 0.04)
-        const Y =
-          -9 + h * (1 - d ** 1.65) * (0.73 + 0.34 * fault + 0.23 * spur + 0.14 * gullies + 0.068 * detail)
-        const light =
-          (0.78 + 0.25 * spur + 0.13 * gullies + 0.076 * detail) * (0.53 + 0.47 * smooth(-1, h * 0.29, Y))
-        islands.add(v.set(X, Y, Z), (X + 0.68 * Y) / 34, (Z + 0.36 * Y) / 31, hue, light * 2.9)
+    g.setIndex(indices)
+    g.boundingBox=bounds
+    bounds.getBoundingSphere(g.boundingSphere)
+    island.name='Offshore island'
+    if(k===archipelago.length){
+      // Each sector keeps the shared normal field and full index buffer so
+      // the habitat pass can sample the unbroken terrain once.
+      const bins=Array.from({length:12},()=>({box:new T.Box3(),i:[]}))
+      for(let j=0;j<indices.length;j+=3){
+        const id=indices[j]
+        const bin=bins[Math.min(2,Math.floor(id%(w+1)*3/w))+3*Math.min(3,Math.floor(Math.floor(id/(w+1))*4/d))]
+        for(let m=0;m<3;m++){
+          bin.i.push(indices[j+m])
+          bin.box.expandByPoint(v.fromBufferAttribute(p,indices[j+m]))
+        }
       }
-      if (j) islands.strip(base - segments - 1, segments + 1)
+      g.setIndex(bins.flatMap(b=>b.i))
+      let offset=0
+      for(const {i,box} of bins){
+        if(!i.length)continue
+        const tile=offset?new T.Mesh(new T.BufferGeometry(),mt):island
+        if(offset){
+          for(const [key,a] of Object.entries(g.attributes))tile.geometry.setAttribute(key,a)
+          tile.geometry.setIndex(g.index)
+          tile.name='Inland ridge'
+          scene.add(tile)
+        }
+        tile.geometry.setDrawRange(offset,i.length)
+        tile.geometry.boundingSphere=box.getBoundingSphere(new T.Sphere())
+        tile.geometry.boundingBox=box
+        offset+=i.length
+      }
     }
-    islands.mesh(scene, islandMaterial, false, false)
+    island.userData.topography=k+1
   }
 }
 export function landscape(scene, r, m, quality) {
@@ -315,7 +306,7 @@ export function landscape(scene, r, m, quality) {
       b = ((j + 1) * r.length) / n,
       root = new T.Group()
     scene.add(root)
-    stripTerrain(r, m, a, b, root)
+    stripTerrain(r, m, a, b, root, quality)
     chunks.push({ root, a, b, mid: (a + b) / 2 })
   }
   return chunks

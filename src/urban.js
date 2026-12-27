@@ -1,55 +1,12 @@
 import * as T from 'three'
+import { bluffs } from './bluffs.js'
+import { glazing,showcases } from './interior.js'
 import { promenade } from './promenade.js'
 import { Batch } from './land.js'
 import { Parts } from './works.js'
 import { random, mix, clamp, sin, cos, PI } from './route.js'
 
-// Build two independent window maps. Lit suites stay fixed as twilight falls.
-function facadeMap(night, glass) {
-  let size = 768,
-    c = document.createElement('canvas')
-  c.width = c.height = size
-  const g = c.getContext('2d'),
-    rand = random(382)
-  const fill = (x, y, w, h, col) => {
-    g.fillStyle = col
-    g.fillRect(x, y, w, h)
-  }
-  fill(0, 0, size, size, night ? '#030304' : glass ? '#415663' : '#c0b3a2')
-  for (let j = 0; j < 8; j++)
-    for (let i = 0; i < 8; i++) {
-      let x = i * 96,
-        y = j * 96,
-        lit = rand() > 0.55,
-        pad = glass ? 1 : 10,
-        v = glass ? 4 : 16
-      let a = rand(),
-        b = rand(),
-        k = rand()
-      if (night && !lit) continue
-      if (!night) {
-        fill(x + pad - 2, y + v - 2, 100 - 2 * pad, 104 - 2 * v, '#242835')
-        fill(x + pad + 1, y + 99 - v, 96 - 2 * pad, 5, '#eee1cf')
-      }
-      let grad = g.createLinearGradient(x, y, x + 45, y + 96)
-      grad.addColorStop(0, night ? (b > 0.52 ? '#fdd9a1' : '#ffeccb') : a > 0.4 ? '#91a7aa' : '#5b7582')
-      grad.addColorStop(1, night ? (k < 0.4 ? '#ea9560' : '#ccb8a5') : '#253442')
-      fill(x + pad, y + v, 96 - pad * 2, 96 - v * 2, grad)
-      if (k > 0.42) {
-        fill(x + pad, y + v, 96 - pad * 2, 38 * a, night ? '#6c5346' : '#51656f')
-        for (let k = 0; k < 38 * a; k += 5) fill(x + pad, y + v + k, 96 - pad * 2, 1, '#0003')
-      }
-      if (b > 0.6) fill(x + pad, y + v, 15, 96 - v * 2, night ? '#aa764f' : '#9d9fa0')
-      fill(x + 47, y + v, 3, 96 - 2 * v, '#222533')
-      fill(x + pad, y + v + 14, 96 - pad * 2, 3, '#303639')
-      fill(x + 56, y + 77 - v, 17, k * 12, '#11141a66')
-    }
-  let tex = new T.CanvasTexture(c)
-  tex.wrapT = tex.wrapS = T.RepeatWrapping
-  tex.colorSpace = T.SRGBColorSpace
-  tex.anisotropy = 4
-  return tex
-}
+import { apartments } from './residence.js'
 const V = (x, y, z) => new T.Vector3(x, y, z)
 function brandSheet() {
   const c = document.createElement('canvas')
@@ -84,19 +41,9 @@ function brandSheet() {
 }
 
 export function town(scene, net, m, q) {
-  const cubes = [false, true].map(
-    (glass) =>
-      new T.MeshStandardMaterial({
-        map: facadeMap(false, glass),
-        emissiveMap: facadeMap(true, glass),
-        emissive: 0xffe2bf,
-        emissiveIntensity: 0.12,
-        metalness: glass ? 0.48 : 0.04,
-        roughness: glass ? 0.25 : 0.85,
-        vertexColors: true,
-        side: T.DoubleSide,
-      }),
-  )
+  const cubes = [false,true].map(apartments)
+  const windows=m.showcases??=showcases(),shopfront=new Batch()
+  const sheet=m.esplanade
   const facade = [new Batch(), new Batch()],
     stone = new Parts(),
     edge = new Parts(),
@@ -125,11 +72,11 @@ export function town(scene, net, m, q) {
     }
     placed.push([origin.x, origin.z, len])
     function B(x, z, y) {
-      return V(origin.x + z * p.fx - x * p.fz, p.y + y, origin.z + z * p.fz + x * p.fx)
+      return V(origin.x + z * p.fx - x * p.fz, origin.y + y, origin.z + z * p.fz + x * p.fx)
     }
     let col = g ? 0x9fb1c3 : tint[Math.floor(rand() * tint.length)]
-    let uvX = Math.floor(rand() * 8) / 8,
-      uvY = Math.floor(rand() * 8) / 8
+    let uvX = Math.floor(rand() * 1024) / 8,
+      uvY = Math.floor(rand() * 1024) / 8
     function wall(X, Z, D, L, lo, hi, b, color = col) {
       const corners = [
         [X - D * 0.5, Z - L * 0.5],
@@ -213,6 +160,23 @@ export function town(scene, net, m, q) {
           1 - (i + (j > 1 ? 0.02 : 0.98)) / 8,
         )
       shop.strip(base, 2)
+      const windowFrame=(x,y,h)=>B(-side*(.076-y),x*side,.18+h*.657)
+      glazing(shopfront,windowFrame,len*.926,[0,2,4,5,1,2,3,1][i])
+      // Recessed glazing and shallow entrance apron follow the building's
+      // foundation. The street surface rises with the cambers on both roads.
+      const lip=(v,a,h,w,t,color)=>edge.bar(B(-side*v,-len*a,h),B(-side*v,len*a,h),w,t,color)
+      lip(.65,.455,.181,1.38,.12,0xb2afa4)
+      lip(.815,.482,2.598,.095,.113,0x313a40)
+      lip(2.029,.478,2.68,.075,.046,0x434447)
+      lip(.15,.466,.297,.152,.139,0x625f53)
+      const mid=sheet.local(r,s,side*(depth-.61))
+      sheet.ground(mid,0,len*.944,1.34,.76,1.5)
+      sheet.pool(sheet.local(r,s,side*(depth-1.81)),0,len*.837,.69,.55,5.52,i===4||i===7)
+      for(let k of [-1,1]){
+        const z=side*k*.47
+        edge.bar(B(-side*.193,z,.292),B(-side*.193,z,2.44),.096,.087,0x44454a)
+        edge.bar(B(-side*.26,z,.884),B(-side*.26,z,1.388),.038,.041,0xc4a275)
+      }
       edge.bar(
         B(-side * 1.01, -len * 0.49, 2.76),
         B(-side * 1.01, len * 0.49, 2.76),
@@ -233,7 +197,7 @@ export function town(scene, net, m, q) {
   for (let r of [net.roads[1], net.roads[4]]) {
     for (let side of [-1, 1]) {
       for (let s = 193; s < r.length - 170; s += 22 + rand() * 14) {
-        if (side < 0 && (r.clearance(s, -9) || (r.id === 4 && s < 390) || rand() > 0.62)) continue
+        if (side < 0 && (r.clearance(s, -9) || (r.id === 4 && s < 621) || rand() > 0.62)) continue
         const high = r.id === 4 || (s > 730 && s < 1020)
         building(
           r,
@@ -265,7 +229,7 @@ export function town(scene, net, m, q) {
   for (let r of [net.roads[1], net.roads[4]]) {
     for (let s = 130; s < r.length - 130; s += 10) {
       for (let side of [-1, 1]) {
-        if (side < 0 && r.clearance(s, -10)) continue
+        if (side < 0 && (r.clearance(s, -10)||(r.id===4 && s>298 && s<568))) continue
         const x = side * (r.id === 4 ? 24 : 33)
         const a = (u, h) => r.flat(s, u, h),
           b = (u, h) => r.flat(s + 10, u, h)
@@ -275,14 +239,19 @@ export function town(scene, net, m, q) {
       }
     }
   }
+  const banks=bluffs(scene,city,net,m,q,placed)
   promenade(city, net, m, q)
   for (let i = 0; i < 2; i++) facade[i].mesh(city, cubes[i], true, true)
   stone.mesh(city, m.cement, true)
-  edge.mesh(city, m.iron, q >= 2)
+  const trim=edge.mesh(city, m.iron, q >= 2)
+  if(trim){trim.name='Downtown window trim';trim.userData.detailRadius=174}
+  const glass=shopfront.mesh(city,windows.pane,false,true)
+  if(glass){glass.name='Waterfront show windows';glass.userData.detailRadius=154}
   const sign = new T.MeshBasicMaterial({ map: brandSheet(), side: T.DoubleSide })
-  shop.mesh(city, sign, false, false)
-  return (day, pos) => {
+  shop.mesh(city, sign, false, false).name='Avenue sign'
+  return (day, pos, cam) => {
     city.visible = pos.z < -545 && pos.x < 1540
+    banks(cam,day)
     for (const f of cubes) f.emissiveIntensity = 0.012 + (1 - day) ** 1.4 * 1.05
   }
 }

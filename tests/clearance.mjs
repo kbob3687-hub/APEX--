@@ -26,7 +26,7 @@ const { outputFiles } = await build({
   platform: 'node',
   bundle: true,
   write: false,
-  loader: { '.bin': 'binary', '.jpg': 'empty', '.png': 'empty', '.webp': 'empty' },
+  loader: { '.glb': 'binary', '.bin': 'binary', '.jpg': 'empty', '.png': 'empty', '.webp': 'empty' },
 })
 const src = await import(
   'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64')
@@ -35,7 +35,7 @@ const { T } = src
 // Only the paint functions are stubbed. The production mesh generators, road
 // samples and instance matrices run unchanged, using the bundled Three.js.
 T.TextureLoader.prototype.load = () => new T.Texture()
-const ctx = new Proxy({}, { get: (o, key) => (key in o ? o[key] : () => ctx) })
+const ctx = new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})}, { get: (o, key) => (key in o ? o[key] : () => ctx) })
 globalThis.document = { createElement: () => ({ getContext: () => ctx }) }
 const scene = new T.Scene(),
   base = src.createRoute(),
@@ -43,7 +43,7 @@ const scene = new T.Scene(),
 const materials = src.materials(quality),
   chunks = src.landscape(scene, base, materials, quality)
 src.infrastructure(scene, base, materials, chunks, quality)
-src.createGrove(scene, base, quality)
+src.createGrove(scene, base, quality, false, null, materials.woods.userData.imprint)
 src.districts(scene, net, materials, quality, [720, 880, 1150, 1570][quality])
 scene.updateMatrixWorld(true)
 

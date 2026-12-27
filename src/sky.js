@@ -1,16 +1,23 @@
 import * as T from 'three'
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js'
+import { skyBlend } from './daylight.js'
+import daylightPlate from '../assets/sky_chroma_2k.jpg'
 import panorama from '../assets/qwantani_sunset_puresky_2k.hdr'
 import { noise, random } from './route.js'
 export const sunDir = new T.Vector3(-0.444, 0.108, -0.889).normalize()
 const skyCode = `
-uniform sampler2D panorama;
+uniform sampler2D panorama,dayPlate;
 uniform vec3 sun;
 uniform vec3 moon;
 uniform sampler2D weatherMap;
 uniform float clock, daylight, solar, noon, overcast, twilight;
 float field(vec2 coord){
  return texture2D(weatherMap,coord).b;
+}
+// Longitude wraps at the back meridian. Explicit wrapped derivatives keep
+// the sampler off the last (average-colour) mip at that one-pixel seam.
+vec2 sphericalSlope(vec2 d){
+  return vec2(d.x-floor(d.x+.5),d.y);
 }
 vec3 clouds(vec3 ray){
  float a=atan(ray.z,ray.x)-atan(sun.z,sun.x);
@@ -32,11 +39,23 @@ vec3 clouds(vec3 ray){
    weather=field(deck)*.77+field(deck*3.32-vec2(.02,.00047*clock))*.23;
  }
  float horizon=exp(-y*4.3);
+ // Latitude is fitted through the measured (disc-free) corona. Preserve
+ // the true horizon as the sun rotates. Apply wind only to the cloud deck.
+ vec3 cirrus=vec3(0.);
+ if(noon>.001 || overcast>.001 || twilight>.001){
+   float altitude=asin(clamp(y,.0,1.))*.63661977;
+   float key=clamp(asin(clamp(sun.y,0.,1.))*.63661977,.271,.784);
+   float t=mix(altitude*.532116/key, .532116+(altitude-key)*.467884/(1.-key),step(key,altitude));
+   float shift=(.5-weather)*.0036*smoothstep(.016,.134,y);
+   vec2 layer=vec2(.595165+a*.15915494+shift,clamp(t+shift*.73,.002,.999));
+   cirrus=(exp2(5.*textureGrad(dayPlate,layer,sphericalSlope(dFdx(layer)),sphericalSlope(dFdy(layer))).rgb)-1.)*.125;
+ }
  if(noon>.001){
    vec3 blue=mix(vec3(.045,.181,.51),vec3(.72,1.17,1.56),horizon);
-   float puff=smoothstep(.51,.68,weather);
-   blue=mix(blue,vec3(1.26,1.44,1.59)*(.55+weather)+.28*pow(horizon,6.),puff*.86);
-   blue+=vec3(1.35,1.23,.91)*(.6*exp(-d*4.)+exp(-d*19.)*2.);
+   float gaps=smoothstep(.04,.32,cirrus.b-cirrus.r);
+   vec3 skyLight=cirrus*mix(vec3(2.38,2.26,2.21),vec3(1.73,2.12,2.29),gaps);
+   blue=mix(blue,skyLight,.82*smoothstep(.001,.124,y)+.11);
+   blue+=vec3(1.35,1.23,.91)*(.32*exp(-d*4.)+exp(-d*19.)*1.28);
    blue+=vec3(9.,8.,6.)*(1.-smoothstep(.011,.013,d));
    sky=mix(sky,blue,noon);
  }
@@ -44,7 +63,7 @@ vec3 clouds(vec3 ray){
  if(daylight<.999){
    float align=distance(ray,moon);
    vec2 starUV=vec2(.5+atan(ray.z,ray.x)*.15915494,.5+asin(clamp(y,0.,1.))*.31831);
-   float stars=texture2D(weatherMap,starUV*vec2(13.,6.5),-1.5).a;
+   float stars=textureGrad(weatherMap,starUV*vec2(13.,6.5),sphericalSlope(dFdx(starUV))*vec2(4.596194,2.298097),sphericalSlope(dFdy(starUV))*vec2(4.596194,2.298097)).a;
    float twinkle=.7+.3*sin(1.68*clock+starUV.x*835.);
    night+=vec3(.5,.66,.8)*stars*stars*twinkle*(1.-horizon)*.9*(1.-daylight);
    night+=vec3(.09,.16,.25)*exp(-align*8.)+vec3(.46,.55,.75)*exp(-align*48.);
@@ -53,13 +72,14 @@ vec3 clouds(vec3 ray){
    night+=lunar*vec3(.78,.9,1.)*(.18+detail*1.4);
    float red=exp(-distance(ray.xz,normalize(sun.xz))*2.15);
    vec3 lastLight=mix(vec3(.13,.097,.23),vec3(1.,.26,.066),red)*twilight;
-   night+=lastLight*exp(-y*7.8);
+   night+=lastLight*exp(-y*7.8)*(.84+.58*smoothstep(.198,.85,cirrus.g));
  }
  sky=mix(night,sky,daylight);
  if(overcast>.001){
    float glow=exp(-distance(ray,solar>.5?sun:moon)*2.9);
    vec3 steel=mix(vec3(.24,.31,.395),vec3(.52,.65,.73),horizon);
-   steel*=.6+.85*smoothstep(.17,.86,weather);
+   float bank=smoothstep(.076,.864,dot(cirrus,vec3(.415,.43,.155)));
+   steel*=.485+.54*smoothstep(.17,.86,weather)+.534*bank;
    steel+=glow*vec3(.32,.36,.4)*smoothstep(.44,.83,weather);
    steel=mix(steel*vec3(.043,.079,.137),steel,daylight);
    sky=mix(sky,steel,overcast); sky=mix(sky,mix(vec3(.018,.031,.052),vec3(.39,.46,.51),daylight),overcast*.88*exp(-y*13.));
@@ -77,7 +97,7 @@ function skyMat(uniforms, sea = false) {
     fragmentShader: `
    varying vec3 world;
 
-   uniform sampler2D ripples;
+   uniform sampler2D ripples, tidalBand;
    ${skyCode}
    void main(){
     vec3 v=world-cameraPosition;
@@ -113,6 +133,20 @@ function skyMat(uniforms, sea = false) {
     float path=exp(-180.*pow(length(normalize(source.xz)-normalize(d.xz)),2.));
     float glint=texture2D(ripples,p*vec2(.018,.057)+clock*.009,-1.85).g;
     col+=tint*vec3(1.8,2.14,2.31)*path*(1.-noon)*smoothstep(.49,.7,glint)*(1.-smoothstep(260.,1200.,dist));
+    vec2 zone=(p+vec2(443.,1856.))/3072.;
+    if(dist<931. && min(zone.x,zone.y)>.0 && max(zone.x,zone.y)<1.){
+      float wash=texture2D(tidalBand,zone).r;
+      if(wash>.035){
+        float curl=field(p*.025+clock*.0035);
+        float foam=field(p*.102-vec2(.007,.015)*clock);
+        float breaker=sin(wash*34.+4.6*curl-clock*1.59)*.136+.035;
+        float spread=smoothstep(.12,.88,wash+.13*curl);
+        float lace=smoothstep(.48,.9,foam*.68+curl*.39+breaker)*spread;
+        float light=.054+daylight*(1.-.31*overcast);
+        col=mix(col,vec3(.037,.213,.217)*light,.61*spread);
+        col+=lace*vec3(.74,.93,.98)*light*(1.-smoothstep(455.,931.,dist));
+      }
+    }
     // Churning water breaks up around the shoal and the lighthouse.
     vec2 shoal=(p+vec2(253.,473.))/vec2(76.,117.);
     float lee=length(shoal);
@@ -193,7 +227,11 @@ function waveTexture() {
   tex.needsUpdate = true
   return tex
 }
-export function createSky(scene, renderer, quality) {
+export async function createSky(scene, renderer, quality) {
+  const plate=await new T.TextureLoader().loadAsync(daylightPlate)
+  plate.wrapS=T.RepeatWrapping
+  plate.colorSpace=T.NoColorSpace
+  plate.name='Kloofendal latitudes (log radiance)'
   const src = new RGBELoader().parse(panorama.buffer)
   const hdr = new T.DataTexture(src.data, src.width, src.height, T.RGBAFormat, T.HalfFloatType)
   hdr.flipY = true
@@ -211,7 +249,9 @@ export function createSky(scene, renderer, quality) {
     overcast: { value: 0 },
     twilight: { value: 0 },
     panorama: { value: hdr },
+    dayPlate:{value:plate},
     ripples: { value: waveTexture() },
+    tidalBand:{value:null},
   }
   uniforms.weatherMap = uniforms.ripples
   const sky = new T.Mesh(new T.SphereGeometry(4000, 24, 16), skyMat(uniforms))
@@ -267,10 +307,22 @@ export function createSky(scene, renderer, quality) {
   const env = pmrem.fromCubemap(tmp.texture)
   scene.environment = env.texture
   scene.environmentIntensity = 0.38
+  const baseSun=uniforms.sun.value
+  const mid=baseSun.clone()
+  mid.y=0
+  mid.normalize().multiplyScalar(.672)
+  mid.y=.741
+  uniforms.sun.value=mid.normalize()
+  uniforms.noon.value=1
+  capture.update(renderer,envScene)
+  const blue=pmrem.fromCubemap(tmp.texture)
   uniforms.overcast.value = 1
   capture.update(renderer, envScene)
   const storm = pmrem.fromCubemap(tmp.texture)
+  uniforms.sun.value=baseSun
+  uniforms.noon.value=0
   uniforms.overcast.value = 0
+  const lighting=skyBlend(renderer,env,blue,storm)
   tmp.dispose()
   pmrem.dispose()
   deck.geometry.dispose()
@@ -305,6 +357,7 @@ export function createSky(scene, renderer, quality) {
     sea,
     env,
     storm,
+    lighting,
     uniforms,
     update(p, forward, time, tunnel, portrait) {
       let half = portrait ? 16 : span

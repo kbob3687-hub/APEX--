@@ -1,0 +1,42 @@
+[
+  {
+    "path": "assets/strata/marble_cliff_06_diff_1k.jpg",
+    "size": 586154,
+    "sha256": "e23c318aa3c6a1b50a6515fb54da3f43609a69cea7f0546072bc4e4712c54206"
+  },
+  {
+    "path": "assets/strata/marble_cliff_06_surface.png",
+    "size": 2604588,
+    "sha256": "e9635bc849f1f116ab3349d5dd3fddf0d03c46cb05356ab06d4d9725f95a798e"
+  },
+  {
+    "path": "source/hd/marble_cliff_06_surface.png",
+    "size": 9109460,
+    "sha256": "f57bc260df0e691923a8c16c69809048d0954c356460db58cceb719361964bd4"
+  },
+  {
+    "path": "assets/strata/marble_cliff_06_relief.bin",
+    "size": 36864,
+    "sha256": "ffe8ed61c92607c18100e393a13d2b7c1a7b24792a2434524f5b69ce4ecfdc7a"
+  },
+  {
+    "path": "assets/strata/aerial_rocks_02_diff_1k.jpg",
+    "size": 647798,
+    "sha256": "3f34e0778a3008f372aaba2de41f846c9ff5d8ebed8457ab9e1da8a723e60f9a"
+  },
+  {
+    "path": "assets/strata/aerial_rocks_02_surface.png",
+    "size": 3045775,
+    "sha256": "6dc7ad4822cf93b182edd5b2cea918a5f20937266cf6a5f7b095efd9ad944e17"
+  },
+  {
+    "path": "source/hd/aerial_rocks_02_surface.png",
+    "size": 11607028,
+    "sha256": "deeb5f5a69a4370bed234c729f86e98cbe6777a0ebc9909cfddeab26902a1b3a"
+  },
+  {
+    "path": "assets/strata/aerial_rocks_02_relief.bin",
+    "size": 36864,
+    "sha256": "629333d5abd89ea4a153ea3889c134d0be61a0a03b8c7bfbe9d56e310de63640"
+  }
+]

@@ -29,6 +29,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(30000)
     start=time.perf_counter()
     page.goto(args.build.resolve().as_uri(),wait_until='domcontentloaded',timeout=100000)
+    page.wait_for_selector('#load',state='hidden',timeout=135000)
     page.wait_for_selector('#free',state='visible',timeout=100000)
     stats=dict(browser=browser.version,ready_seconds=round(time.perf_counter()-start,3),sha256=hashlib.sha256(args.build.read_bytes()).hexdigest())
     stats['debug']=page.evaluate("Boolean(window.apex?.benchmark)")
@@ -43,7 +44,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(350)
     slider=page.locator('input[type=range]')
     ids=slider.evaluate_all('a=>a.map(el=>el.id)')
-    assert len(ids)>=6
+    assert ids==['volume','engine','tyres','fx','ambient','rain','roadside']
     stats['volume_controls']=ids
     initial=slider.evaluate_all('a=>a.map(el=>el.value)')
     for index in range(len(ids)):

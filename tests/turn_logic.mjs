@@ -1,6 +1,7 @@
 /** Run from the project root with Node and the normal Three.js dependency.
  * Replay logged positions through the actual HUD with a minimal DOM/Canvas.
  * Rendering of the arrow itself is checked separately in Chrome. */
+import { cars } from '../src/cars.js'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -21,11 +22,13 @@ function make(file) {
     id, hidden:id!=='meter', getContext:()=>ctx,style:{},
     textContent:'',getAttribute(key){return this[key]},setAttribute(key,v){this[key]=v},
   }
-  const env=vm.createContext({$:get,clamp,fmt:()=>'',angle,PI:Math.PI,sin:Math.sin,cos:Math.cos})
+  // The advisory labels must still match without a destination. Map/radar
+  // drawing and region titles are tested separately in the browser.
+  const env=vm.createContext({radar:()=>noop,areaName:()=>'',$:get,clamp,fmt:()=>'',angle,PI:Math.PI,sin:Math.sin,cos:Math.cos})
   const code=vm.runInContext('('+source.slice(start+7).trim()+')',env,{filename:file})
-  const draw=code(route,net)
+  const draw=code(route,net,null,{event:()=>null})
   return (s,speed,mode)=>{
-    draw({s,speed,rpm:2200,gear:3,yaw:0,slipAngle:0,nitro:1},mode,30,0,0,false,{off:1,duration:0})
+    draw({s,speed,spec:cars[0],rpm:2200,gear:3,yaw:0,slipAngle:0,nitro:1},mode,30,0,0,false,{off:1,duration:0})
     if(get('bend').hidden)return ''
     if(get('bend')['aria-label'])return get('bend')['aria-label']
     const turn=get('turn').textContent

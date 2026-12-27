@@ -1,7 +1,12 @@
+import { reliefTile,ridgeFog } from './uplands.js'
 import * as T from 'three'
 import { barkScan, nearBranches, crownEnvelope, roundedAtlas } from './foliage.js'
+import { undergrowth } from './bracken.js'
 import { sedges } from './sedge.js'
-import canopyUrl from '../assets/grove/canopy.webp'
+import nursery from '../assets/grove/nursery.bin'
+import sprays from '../assets/grove/sprays.webp'
+import canopyUrl from '../assets/grove/silva.webp'
+import visibility from '../assets/grove/bent.png'
 import branchUrl from '../assets/grove/branches.webp'
 import tiles from '../assets/grove/tiles.json'
 import crowns from '../assets/grove/trees.json'
@@ -28,11 +33,24 @@ function loadMap(url) {
   tex.anisotropy = 2
   return tex
 }
+const header=new DataView(nursery.buffer,nursery.byteOffset).getUint32(0,true)
+const specimens=JSON.parse(new TextDecoder().decode(nursery.subarray(4,4+header)))
+const greens=new Set(['hazel-shrub','juniper-shrub','young-spruce'])
+const blades=new Set(['meadow-grass-patch','lavender-clump','red-oat-grass-clump','wildflower-patch'])
 function readMesh(name) {
-  const [v, i] = crowns[name]
-  const decode = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer
-  const m = new Int16Array(decode(v)),
-    data = new Float32Array(m.length)
+  let m,index
+  if(name.startsWith('close/')){
+    const [start,n,count]=specimens[name.slice(6)]
+    const offset=nursery.byteOffset+4+header+start*2
+    m=new Int16Array(nursery.buffer,offset,n*11)
+    index=new Uint16Array(nursery.buffer,offset+n*22,count)
+  }else{
+    const [v,i]=crowns[name]
+    const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer
+    m=new Int16Array(decode(v))
+    index=new Uint16Array(decode(i))
+  }
+  const data=new Float32Array(m.length)
   for (let j = 0; j < m.length; j++) data[j] = m[j] / (j % 11 < 3 ? 1024 : 30000)
   const geo = new T.BufferGeometry(),
     buf = new T.InterleavedBuffer(data, 11)
@@ -43,7 +61,7 @@ function readMesh(name) {
     ['color', 3, 8],
   ])
     geo.setAttribute(key, new T.InterleavedBufferAttribute(buf, n, k))
-  geo.setIndex(new T.BufferAttribute(new Uint16Array(decode(i)), 1))
+  geo.setIndex(new T.BufferAttribute(index,1))
   geo.computeBoundingSphere()
   return geo
 }
@@ -53,7 +71,11 @@ const shared = new WeakMap()
 function library(scene) {
   let ref = shared.get(scene)
   if (!ref) {
-    ref = { atlas: loadMap(canopyUrl), twigs: loadMap(branchUrl), bark: barkScan(), meshes: {}, users: 0 }
+    const moment=new T.TextureLoader().load(visibility)
+    moment.anisotropy=2
+    moment.colorSpace=T.NoColorSpace
+    moment.name='Canopy · direction & sky access'
+    ref = { moment, wind:{value:new T.Vector4()}, sprays:loadMap(sprays), atlas: loadMap(canopyUrl), twigs: loadMap(branchUrl), bark: barkScan(), meshes: {}, users: 0 }
     shared.set(scene, ref)
   }
   ref.users++
@@ -73,7 +95,39 @@ function cloneCrown(ref, name, capacity) {
 }
 // The same screen-space pattern in both LODs makes the change gradual,
 // including the shadow pass. Fully replaced cards collapse to one point.
-function treeTransition(shader, card) {
+// One advected gust field, used in the visible and depth programs. The
+// camera can turn and the impostor can rotate without moving the root.
+// t is simulation time: photo accumulation and pause freeze the same leaves.
+export function windField(scene){return shared.get(scene)?.wind??{value:new T.Vector4()}}
+export function windAt(scene,t,rain,p){
+  const v=shared.get(scene)?.wind
+  if(v)v.value.set(t,.36+1.16*rain,p.x,p.z)
+}
+function breeze(shader,wind){
+  shader.uniforms.windFront=wind
+  shader.vertexShader='uniform vec4 windFront;\n'+shader.vertexShader.replace(
+    '#include <project_vertex>',`
+    vec2 rootXZ=instanceMatrix[3].xz;
+    vec2 dx=rootXZ-windFront.zw;
+    float range=1.-smoothstep(3900.,23872.,dot(dx,dx));
+    if(range>0.){
+      float h=max(0.,transformed.y*instanceMatrix[1].y);
+      float phase=dot(rootXZ,vec2(.127,-.076))-windFront.x*1.742;
+      vec2 leaf=(mat3(instanceMatrix)*transformed).xz;
+      float carrier=.66+.31*sin(phase*.497)+.195*sin(.976*phase+dot(leaf,vec2(.61,.43)));
+      float flutter=sin(phase*1.711+dot(leaf,vec2(1.96,-1.43))+.764*h);
+      float power=range*windFront.y*smoothstep(.021,.69,h)*(.051+.0094*min(h,19.));
+      vec2 shift=power*(vec2(.79,-.58)*carrier+vec2(.64,.189)*flutter*.417);
+      // Convert a displacement in metres through the nonuniform instance scale.
+      vec2 vx=instanceMatrix[0].xz,vz=instanceMatrix[2].xz;
+      transformed.x+=dot(vx,shift)/max(.005,dot(vx,vx));
+      transformed.z+=dot(vz,shift)/max(.005,dot(vz,vz));
+    }
+    #include <project_vertex>
+    `)
+}
+function treeTransition(shader,card,wind) {
+  breeze(shader,wind)
   shader.vertexShader =
     'attribute float treeMix; varying float lodMix;\n' +
     shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\nlodMix = treeMix;')
@@ -95,9 +149,9 @@ function treeTransition(shader, card) {
        }`,
     )
 }
-function patchCards(shader) {
-  treeTransition(shader, true)
-  roundedAtlas(shader)
+function patchCards(shader,ref) {
+  treeTransition(shader,true,ref.wind)
+  roundedAtlas(shader,ref.moment)
 }
 // Sample the same two triangles as each land.js strip cell, even on crags where
 // interpolating a height function at the root would put it above the drawn mesh.
@@ -120,6 +174,8 @@ function plantingSurface(route, branch) {
     along = new T.Vector3(),
     normal = new T.Vector3()
   return (s, x) => {
+    const ledge=x>0&&route.cutPoint?.(s,x)
+    if(ledge)return ledge
     const side = Math.sign(x),
       u = Math.abs(x),
       row = ocean && s > route.length * 0.5 ? (s - route.length + section) / step + farBank : s / step,
@@ -145,13 +201,14 @@ function plantingSurface(route, branch) {
 }
 // Regenerate distant stands from the actual mountain triangles. This also
 // follows changes to the shape and resolution of the central ridge.
-function seedHighlands(mesh, route, quality) {
+function seedHighlands(mesh, route, quality, island=false) {
   if (!mesh?.geometry.index) return []
   const { index, attributes } = mesh.geometry
+  const tile=reliefTile(mesh.userData.topography)
   const rng = random(80351),
     bins = new Map(),
     roads = new Set()
-  const density = [0.52, 0.72, 0.9, 1][quality] / 145
+  const density = island?[.39,.61,.93,1.26][quality]/54:[.39,.58,.84,1.08][quality]/104
   // Broad exclusion near the track. The road-facing 78 m strip has its own forest.
   for (let s = 0; s < route.length; s += 17) {
     const p = route.sample(s),
@@ -174,14 +231,18 @@ function seedHighlands(mesh, route, quality) {
     const x = (a.x + b.x + c.x) / 3,
       y = (a.y + b.y + c.y) / 3,
       z = (a.z + b.z + c.z) / 3
-    if (y < 45 || y > 360 || roads.has(Math.floor(x / 25) * 10000 + Math.floor(z / 25))) continue
+    if(island){
+      const dx=Math.max(0,Math.abs(x-857)-877),dz=Math.max(0,Math.abs(z+407)-1253)
+      if(y<9||y>280||dx*dx+dz*dz>[742,951,1268,1621][quality]**2)continue
+    }else if (y < 45 || y > 360 || roads.has(Math.floor(x / 25) * 10000 + Math.floor(z / 25))) continue
     ab.subVectors(b, a)
     ac.subVectors(c, a)
     normal.crossVectors(ab, ac)
     const area = Math.abs(normal.y) * 0.5,
       flatness = Math.abs(normal.normalize().y)
-    const canopy = 0.57 + noise(x * 0.009, z * 0.009) * 0.93 + noise(x * 0.028, z * 0.028) * 0.39
-    const weight = smooth(0.36, 0.8, flatness) * smooth(340, 210, y) * smooth(45, 94, y) * Math.max(0, canopy)
+    const growth=tile.habitat(x,z)
+    const stand=smooth(.184,.91,growth+.147*noise(x*.024,z*.026))
+    const weight=smooth(.4,.868,flatness)*smooth(341,195,y)*smooth(island?5:37,island?19:77,y)*stand
     const count = Math.floor(area * weight * density + rng())
     for (let j = 0; j < count; j++) {
       const u = Math.sqrt(rng()),
@@ -190,13 +251,14 @@ function seedHighlands(mesh, route, quality) {
         .clone()
         .addScaledVector(ab, u * (1 - v))
         .addScaledVector(ac, u * v)
+      if(island&&p.y<7)continue
       const key = Math.floor(p.x / 520) * 100 + Math.floor(p.z / 530)
       if (!bins.has(key)) bins.set(key, [])
       const pine = noise(x * 0.014, z * 0.014) * 0.17
       const r = rng() + pine,
         type = r < 0.44 ? SPRUCE : r < 0.63 ? PINE + '1' : r < 0.79 ? PINE : PLANE
-      const scale = (0.53 + 0.61 * rng()) * (1 - 0.32 * smooth(220, 350, y))
-      p.y -= 1.3
+      const scale = (0.471 + 0.538 * rng()) * (1 - 0.32 * smooth(220, 350, y))
+      p.y -= island?1.881:1.21
       const gain = (type === SPRUCE ? 1.85 : 1.14) * (0.75 + 0.46 * rng())
       bins.get(key).push({
         type,
@@ -204,9 +266,9 @@ function seedHighlands(mesh, route, quality) {
         x: 150,
         p,
         scale,
-        width: 0.91 + rng() * 0.46,
+        width: (island?1.356:1.09) + rng() * .416,
         yaw: rng() * Math.PI * 2,
-        tint: new T.Color(gain * 1.04, gain * 0.99, gain * 1.11),
+        tint: new T.Color(gain * .74, gain * .819, gain * .835),
       })
     }
   }
@@ -269,8 +331,8 @@ function woodlandShade(scene) {
 export function createVerge(scene, route, quality = 1) {
   return createGrove(scene, route, quality, true)
 }
-export function createGrove(scene, route, quality = 1, branch = false) {
-  const [far, near, replace, edge, fill] = presets[quality]
+export function createGrove(scene, route, quality = 1, branch = false, garden = null, imprint = null) {
+  const [far, near, replace, edge, fill] = garden ? [[272,76,20,12,0],[376,95,29,12,0],[515,144,52,12,0],[700,214,86,12,0]][quality] : presets[quality]
   const groundPoint = plantingSurface(route, branch)
   const shade = branch ? null : woodlandShade(scene)
 
@@ -289,7 +351,15 @@ export function createGrove(scene, route, quality = 1, branch = false) {
     depthPacking: T.RGBADepthPacking,
     side: T.DoubleSide,
   })
-  canopy.onBeforeCompile = depth.onBeforeCompile = patchCards
+  canopy.onBeforeCompile = depth.onBeforeCompile = s=>patchCards(s,ref)
+  const skyline=canopy.clone()
+  skyline.alphaToCoverage=quality>0
+  skyline.alphaTest=quality?.224:.273
+  skyline.onBeforeCompile=shader=>{
+    patchCards(shader,ref)
+    shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',ridgeFog)
+  }
+  skyline.customProgramCacheKey=()=>'silva-crown'
   const woody = new T.MeshLambertMaterial({
     map: twigs,
     alphaTest: quality ? 0.28 : 0.35,
@@ -303,10 +373,25 @@ export function createGrove(scene, route, quality = 1, branch = false) {
     depthPacking: T.RGBADepthPacking,
     side: T.DoubleSide,
   })
-  woodShadow.onBeforeCompile = (shader) => treeTransition(shader, false)
+  woodShadow.onBeforeCompile = (shader) => treeTransition(shader,false,ref.wind)
   woody.onBeforeCompile = (shader) => {
-    treeTransition(shader, false)
+    treeTransition(shader,false,ref.wind)
     nearBranches(shader, ref.bark)
+  }
+  // The new atlas contains leaf cards only. Negative U denotes solid
+  // bark or a tapered blade. Use that convention for the depth pass too.
+  const botanical=woody.clone(),leafDepth=woodShadow.clone()
+  leafDepth.map=botanical.map=ref.sprays
+  botanical.customProgramCacheKey=()=> 'botanical'
+  botanical.onBeforeCompile=s=>{
+    treeTransition(s,false,ref.wind)
+    nearBranches(s,ref.bark,true)
+  }
+  leafDepth.customProgramCacheKey=()=> 'botanical-depth'
+  leafDepth.onBeforeCompile=s=>{
+    treeTransition(s,false,ref.wind)
+    s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',
+      'if(vMapUv.x>=0.)diffuseColor.a*=texture2D(map,vMapUv).a;')
   }
   const forest = new T.Group()
   forest.name = branch ? 'BranchGrove' : 'Grove'
@@ -318,14 +403,18 @@ export function createGrove(scene, route, quality = 1, branch = false) {
     color = new T.Color()
   function crownBatch(name) {
     if (trees[name]) return trees[name]
-    const capacity = branch ? 72 : 160
-    const mesh = new T.InstancedMesh(cloneCrown(ref, name, capacity), woody, capacity)
+    const compact=blades.has(name)||greens.has(name)
+    const prepared=compact||quality>=2
+    const key=prepared?'close/'+name:name
+    const capacity=compact?(branch?140:320):branch?72:160
+    const mesh = new T.InstancedMesh(cloneCrown(ref,key,capacity),prepared?botanical:woody,capacity)
     mesh.renderOrder = 2
-    mesh.customDepthMaterial = woodShadow
+    mesh.customDepthMaterial = prepared?leafDepth:woodShadow
     mesh.count = 0
     mesh.name = name
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
-    mesh.castShadow = mesh.receiveShadow = true
+    mesh.receiveShadow=true
+    mesh.castShadow=quality>1||!compact
     mesh.frustumCulled = false
     forest.add(mesh)
     return (trees[name] = mesh)
@@ -345,34 +434,54 @@ export function createGrove(scene, route, quality = 1, branch = false) {
   function addBatch(rows, center, ground, ridge = false) {
     if (!rows.length) return
     const g = cross.clone(),
-      mesh = new T.InstancedMesh(g, canopy, rows.length)
+      mesh = new T.InstancedMesh(g,ridge?skyline:canopy,rows.length)
     const plots = new Float32Array(rows.length * 4),
+      gradients=new Int16Array(rows.length*2),
       shift = new Float32Array(rows.length * 2)
     const swaps = []
     rows.forEach(({ type, s, x, p, scale, width, yaw, tint }, k) => {
       const [u, v, w, h, W, H, cx, cy] = tiles[type]
       plots.set([u / 2048, 1 - (v + h) / 2048, w / 2048, h / 2048], k * 4)
       shift.set([cx / W, cy / H - 0.5], k * 2)
+      // The middle of a tuft is embedded in the ground. Also fit the left
+      // and right edges of its card to the local tangent plane in the shader.
+      if(H*scale<4.9&&p.flatness>.39){
+        const bend=-15400*smooth(4.9,1.17,H*scale)/p.flatness
+        gradients[2*k]=Math.max(-32767,Math.min(32767,Math.round(bend*p.nx)))
+        gradients[2*k+1]=Math.max(-32767,Math.min(32767,Math.round(bend*p.nz)))
+      }
       obj.position.copy(p)
       obj.rotation.set(0, yaw, 0)
       obj.scale.set(W * scale * width, H * scale, W * scale * width)
       obj.updateMatrix()
       mesh.setMatrixAt(k, obj.matrix)
       mesh.setColorAt(k, tint)
-      if (crowns[type] && Math.abs(x) < edge) {
+      const herb=blades.has(type),shrub=greens.has(type)
+      const eligible=quality>=2?specimens[type]:crowns[type]||quality&&(herb||shrub)
+      if(eligible&&Math.abs(x)<edge+(herb||shrub?3:0)){
+        const reach=herb?[0,13.7,21,33][quality]:shrub?[0,18.6,35,49][quality]:replace
         const tree = crownBatch(type)
         obj.scale.set(scale * width, scale, scale * width)
         obj.rotation.set(0.032 * Math.sin(yaw * 5), yaw, 0.048 * Math.cos(yaw * 3), 'YXZ')
         obj.updateMatrix()
+        if(herb&&p.flatness>.45){
+          // Keep blades upright. Shear the root plane itself, in the same
+          // world-space tangent plane used by the previous projection.
+          const e=obj.matrix.elements
+          e[1]=-(p.nx*e[0]+p.nz*e[2])/p.flatness
+          e[9]=-(p.nx*e[8]+p.nz*e[10])/p.flatness
+          e[13]+=.027+scale*H*(.046+.22*(1-p.flatness))
+        }
         const sphere = tree.geometry.boundingSphere.clone().applyMatrix4(obj.matrix)
         sphere.radius += 1.1
-        swaps.push({ s, k, p, type, model: obj.matrix.clone(), sphere, fade: 0, tint })
+        swaps.push({ s,k,p,type,model:obj.matrix.clone(),sphere,fade:0,tint,reach,compact:herb||shrub })
       }
     })
     g.setAttribute(
       'treeMix',
       new T.InstancedBufferAttribute(new Float32Array(rows.length), 1).setUsage(T.DynamicDrawUsage),
     )
+    g.setAttribute('soilGradient',new T.InstancedBufferAttribute(gradients,2,true))
     g.setAttribute('plot', new T.InstancedBufferAttribute(plots, 4))
     g.setAttribute('rootShift', new T.InstancedBufferAttribute(shift, 2))
     mesh.customDepthMaterial = depth
@@ -381,13 +490,21 @@ export function createGrove(scene, route, quality = 1, branch = false) {
     mesh.computeBoundingSphere()
     mesh.boundingSphere.radius += 8
     mesh.renderOrder = ridge ? 5 : ground ? 3 : 4
+    if (garden && !ground) mesh.layers.enable(2)
     mesh.name = ridge ? 'Highland' : ground ? 'Verge' : 'Canopy'
     forest.add(mesh)
-    if (!ridge) groups.push({ mesh, center, ground, swaps })
+    groups.push({ mesh, center, ground, swaps, ridge })
   }
 
+  if(garden){
+    // The same terrain LOD is evaluated in world distance across side streets.
+    for(const block of garden){
+      addBatch(block.crowns,0,false)
+      addBatch(block.shrubs,0,true)
+    }
+  }
   // Stable seeds per biome strip preserve the major landmarks when quality changes.
-  for (let sector = 0; sector < sectors; sector++) {
+  if(!garden) for (let sector = 0; sector < sectors; sector++) {
     const start = span * sector,
       center = start + span * 0.5,
       stands = [],
@@ -403,6 +520,7 @@ export function createGrove(scene, route, quality = 1, branch = false) {
         const slope = 1 - p.flatness
         if (H < 5 && slope > 0.48 && type !== 'juniper-shrub') return
         if (rows !== verge) shade?.root(p, H)
+        else imprint?.(s,x,H)
         p.y -= Math.min(1.64, H * (0.072 + 0.22 * slope)) + (rows === verge ? 0.04 : H < 5 ? 0.13 : 0.16)
         const gain =
           pick(0.86, 1.16) * bright * (H > 5 ? 1 : 0.84) * (0.95 + 0.17 * noise(s * 0.041, x * 0.13))
@@ -416,7 +534,8 @@ export function createGrove(scene, route, quality = 1, branch = false) {
           scale,
           width,
           yaw: pick(-Math.PI, Math.PI),
-          tint: new T.Color(gain * autumn * 1.06, gain * 0.94, gain * pick(0.84, 1.02)),
+          tint: new T.Color(gain * (type.startsWith(PINE)?.703+.169*autumn:autumn*1.02),
+            gain * (type.startsWith(PINE)?1.028:.94),gain*pick(.828,1.02)),
         })
       }
 
@@ -534,6 +653,25 @@ export function createGrove(scene, route, quality = 1, branch = false) {
           type === 'juniper-shrub' ? 0.91 : 1.06,
         )
       }
+      // Coppices and spruce regeneration under gaps in the forest canopy.
+      // These never need the full mesh. One existing verge draw per sector.
+      if(!branch){
+        rng=random(22581+sector*2233+side*392)
+        for(let t=rng();t<span;t+=pick(.9,2.96)){
+          const spot=start+t, off=pick(12.4,side>0?48:27)
+          if(route.forest(spot)<rng()*.91+.068)continue
+          const k=noise(spot*.092,off*.082)
+          if(k<-.33)continue
+          const rich=pick(.66,1.08)
+          const n=2+Math.floor(rng()*4)
+          for(let j=0;j<n;j++){
+            const s=wrap(spot+pick(-4.21,4.21)), x=side*Math.max(10.58,off+pick(-4.2,4.2))
+            if(route.sample(s).curve*x>.72||!density(s,x))continue
+            const type=k>.18&&rng()<.34?'young-spruce':rng()<.64?'hazel-shrub':'juniper-shrub'
+            plant(verge,type,s,x,(type==='hazel-shrub'?pick(.19,.6):pick(.41,1.31))*rich,pick(.82,1.42),pick(.72,1.08))
+          }
+        }
+      }
       rng = random(52781 + sector * 541 + side * 218)
       for (let t = rng(); t < span; t += pick(0.39, 1.4) / fill) {
         const s = wrap(start + t),
@@ -573,8 +711,15 @@ export function createGrove(scene, route, quality = 1, branch = false) {
   if (!branch)
     for (const rows of seedHighlands(scene.getObjectByName('Massif'), route, quality))
       addBatch(rows, 0, false, true)
+  if(!branch){
+    for(const o of scene.children){
+      if(o.name!=='Offshore island')continue
+      for(const rows of seedHighlands(o,route,quality,true))addBatch(rows,0,false,'islet')
+    }
+  }
   shade?.bake()
-  const grass = sedges(quality, forest, route, density, groundPoint)
+  const ferns = branch||garden?null:undergrowth(forest,route,groundPoint,quality,imprint)
+  const grass = garden?null:sedges(quality, forest, route, density, groundPoint)
   const frustum = new T.Frustum(),
     clip = new T.Matrix4(),
     eye = new T.Vector3()
@@ -587,14 +732,15 @@ export function createGrove(scene, route, quality = 1, branch = false) {
         clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
       )
     }
+    if(camera)ferns?.update(s,frustum,eye)
     grass?.update(s, dist, camera && eye)
     for (const name in trees) trees[name].count = 0
     for (const group of groups) {
       const { mesh, center, ground, swaps } = group
-      const d = dist(center, s) - span * 0.5
+      const d = group.ridge?0:dist(center, s) - span * 0.5
       // Route distance is approximate on parallel or split roads. Also test
       // actual distance to avoid submitting expensive nearby LODs in other valleys.
-      const reach = ground ? near : far
+      const reach = group.ridge?[688,971,1266,1760][quality]:ground ? near : far
       const bounds = mesh.boundingSphere
       mesh.visible =
         d < reach && (!camera || bounds.center.distanceToSquared(eye) < (reach + bounds.radius) ** 2)
@@ -603,8 +749,9 @@ export function createGrove(scene, route, quality = 1, branch = false) {
       const weights = mesh.geometry.attributes.treeMix
       for (const row of swaps) {
         const batch = trees[row.type]
-        const delta = Math.max(dist(row.s, s), camera ? row.p.distanceTo(eye) - 4 : 0)
-        let fade = smooth(replace, replace - 10, delta)
+        const delta=row.compact&&camera?row.p.distanceTo(eye):
+          Math.max(dist(row.s,s),camera?row.p.distanceTo(eye)-4:0)
+        let fade=smooth(row.reach,row.reach-(row.compact?4.8:10),delta)
         if (fade && camera && !frustum.intersectsSphere(row.sphere)) {
           // Keep the closest rear trees for shadows and reflective paint.
           fade *= quality > 1 ? smooth(19, 10, delta) : smooth(10, 4, delta)
@@ -636,13 +783,16 @@ export function createGrove(scene, route, quality = 1, branch = false) {
   function dispose() {
     scene.remove(forest)
     grass?.dispose()
+    ferns?.dispose()
     for (const mesh of forest.children) {
       mesh.geometry.dispose()
       mesh.dispose()
     }
-    for (const m of [canopy, depth, woody, woodShadow, cross]) m.dispose()
+    for (const m of [canopy, skyline, depth, woody, woodShadow, botanical, leafDepth, cross]) m.dispose()
     if (--ref.users === 0) {
       atlas.dispose()
+      ref.moment.dispose()
+      ref.sprays.dispose()
       twigs.dispose()
       for (const map of ref.bark) map.dispose()
       for (const g of Object.values(ref.meshes)) g.dispose()
@@ -650,5 +800,5 @@ export function createGrove(scene, route, quality = 1, branch = false) {
     }
   }
   update(0)
-  return { update, dispose }
+  return { update, dispose, root:forest }
 }

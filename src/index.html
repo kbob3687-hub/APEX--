@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>APEX IV　|　暮色海岸</title>
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0e1114;color:white}#game{display:block;position:absolute;inset:0}#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#10151b;font:14px 'Microsoft YaHei',sans-serif;color:#d9d9d9;letter-spacing:3px;z-index:10}#load b{font:italic 900 70px Arial;color:white;letter-spacing:-5px}#load i{width:100%;height:2px;background:#f19747;animation:move 1.5s infinite alternate;margin:16px 0 20px;transform-origin:left}@keyframes move{from{transform:scaleX(.08)}to{transform:scaleX(1)}}</style>
-</head><body><canvas id="game"></canvas><div id="sun"></div><div id="ui"></div><div id="load"><b>APEX</b><i></i><span id="progress">正在载入暮色海岸</span></div>
+<title>APEX V　|　暮色海岸</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0e1114;color:white}
+#game{display:block;position:absolute;inset:0}
+#load{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:6.7vh 5.32vw;box-sizing:border-box;
+  background:#11161d center center/cover no-repeat;z-index:10;font:500 clamp(12px,1.03vw,26px) "Microsoft YaHei UI","PingFang SC",sans-serif;
+  --loaded:.016;color:#fff}
+#load::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(139deg,rgba(4,13,22,.61),transparent 32%),
+   linear-gradient(0deg,rgba(4,12,19,.95),rgba(6,17,24,.52) 17%,transparent 34%,transparent 73%,rgba(6,15,24,.22))}
+#load *{box-sizing:border-box}
+#load header,#load footer div{display:flex;align-items:center;justify-content:space-between}
+#load header{align-items:start;text-shadow:0 2px 8px #04131c55}
+#load header svg{width:clamp(105px,11.2vw,300px);height:auto}
+#load header span{letter-spacing:.12em;font-size:.95em;line-height:1.2}
+#load header i{font-style:normal;font-weight:800;color:#ffbd64;letter-spacing:.1em;margin-right:.95em}
+#load footer{grid-row:3}
+#load footer div{gap:2.2vw;align-items:end;margin-bottom:1.55em}
+#load strong{font-size:1.29em;font-weight:600;letter-spacing:.04em}
+#load footer small{margin-right:.86em;font:700 .81em Arial;letter-spacing:.12em;color:#ffbe65;white-space:nowrap}
+#load #progress{letter-spacing:.052em}
+#load footer b{font-weight:400;display:flex;align-items:center;justify-content:end;text-align:right;font-size:.94em}
+#load footer p{display:block;position:relative;height:max(2px,.17vw);background:rgba(207,227,248,.25);overflow:hidden;margin:0}
+#load footer p::before{display:block;content:"";inset:0;position:absolute;transform-origin:left;
+  background:#ffbb60;transform:scaleX(var(--loaded));transition:transform .24s ease}
+#load footer p::after{content:"";display:block;position:absolute;width:17%;inset:0 auto 0 -17%;
+  background:linear-gradient(90deg,transparent,#ffebca9e,transparent);animation:travelling 2s linear infinite}
+#load em{font-style:normal;font-size:.95em;color:#e5e9ec;margin-left:1.55em}
+#load em i{font-style:normal;font-weight:700;display:inline;color:#ffbf6d}
+@keyframes travelling{to{transform:translateX(710%)}}
+@media (max-width:860px),(max-aspect-ratio:6/5){#load em{display:none}#load header span{font-size:.86em}#load strong{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){#load footer p::after{animation:none}}
+#load{background-image:url('data:image/jpeg;base64,<!--COVER-->')}
+</style>
+</head><body><canvas id="game"></canvas><div id="sun"></div><div id="ui"></div>
+<div id="load">
+<header><svg viewBox="0 0 402 82" fill="#fff" aria-label="APEX">
+ <g transform="translate(20 1) skewX(-14)">
+ <path d="M0 79 32 1H65L96 79H70L64 62H30L37 44H58L48 17 24 79Z"/>
+ <path fill-rule="evenodd" d="M101 79V1H169Q190 1 190 21V35Q190 56 169 56H126V79ZM126 20V37H161Q166 37 166 32V25Q166 20 161 20Z"/>
+ <path d="M200 1H279V20H225V31H273V48H225V60H279V79H200Z"/>
+ <path d="M285 1H315L333 23 353 1H381L347 39 382 79H351L332 55 311 79H282L317 39Z"/>
+ </g></svg>
+<span><i>A0</i>落日岬　/　18:00</span></header>
+<footer>
+<div><section><strong>暮色海岸</strong><em>从车库出发　<i>G</i> 选车　<i>Enter</i> 山海之旅　<i>I</i> 点火</em></section>
+<b><small id="step">00 / 11</small><span id="progress" role="status">正在读取本地资源</span></b></div>
+<p aria-hidden="true"></p>
+</footer>
+</div>
 <!--APP--></body></html>

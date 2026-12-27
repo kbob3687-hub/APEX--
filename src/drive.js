@@ -3,33 +3,24 @@
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const smooth = (t) => ((t = clamp(t, 0, 1)), t * t * (3 - 2 * t))
 const damp = (a, b, k, dt) => b + (a - b) * Math.exp(-k * dt)
-const lf = 1.49,
-  lr = 1.23,
-  wheelbase = lf + lr
-const frontLoad = lr / wheelbase,
-  rearLoad = lf / wheelbase
-const cFront = 205,
-  cRear = 238 // Cornering stiffness per supported kg
-const gearSpeed = [0, 27.7, 39.8, 51.5, 63.5, 75.2, 86.7, 98.2]
-const redline = 8600
-const thrust = (gear, rpm) =>
-  gear < 0
-    ? 5.6
-    : Math.min(11.55, (415 * (1.018 - 0.97 * Math.pow(rpm / redline - 0.72, 2))) / gearSpeed[gear])
-const maxTurn = (v2) => (13.7 + 0.00063 * v2) * 0.975
-const assist = (k, v, course) => {
-  const cap = 0.68 * maxTurn(v * v)
+import { cars, motorForce, lateralLimit } from './cars.js'
+const assist = (k, v, course, spec) => {
+  const cap = 0.68 * lateralLimit(v * v, spec)
   return smooth((v - 4) / 12) * clamp(0.41 * k * v * v - 2.75 * v * Math.sin(course), -cap, cap)
 }
 
 export class Drive {
-  constructor() {
+  get spec(){return cars[this.model]}
+  constructor(index=0) {
+    this.model=index
     this.manual = false
     this.reset()
   }
   reset(s = 0, x = 0) {
     this.s = s
     this.x = x
+    this.navEdge=null
+    this.navTurn=0
     this.yaw = this.course = this.yawRate = this.speed = this.distance = 0
     this.roll = this.pitch = this._rollV = this._pitchV = this.ax = this.ay = 0
     this._lock = this.steer = this.drift = this._driftSign = this.slip = 0
@@ -39,12 +30,13 @@ export class Drive {
     this._reverseHold = this.shifting = this._cut = this._regen = 0
     this._load = this._gearHold = 0
     this.hit = this.scrub = this._scrape = this._impactCool = 0
-    this.rpm = 970
+    this.rpm = this.spec.idle
     this.gear = 1
     this.nitro = 1
     this.boosting = this.braking = false
   }
   shift(direction) {
+    const gearSpeed=this.spec.gears
     const g = this.gear + Math.sign(direction)
     if (
       this.shifting > 0 ||
@@ -61,19 +53,21 @@ export class Drive {
   }
   // Advance at a fixed 120 Hz. Automatic clutch and reverse work in both transmission modes.
   step(dt, input, road) {
+    const spec=this.spec
+    const {gears:gearSpeed,redline,lf,lr,base:wheelbase,frontLoad,rearLoad,front:cFront,rear:cRear}=spec
     const gas = clamp(input.throttle, 0, 1)
     const brake = clamp(input.brake, 0, 1)
     const k = road.curve || 0,
-      slope = road.grade || 0,
+      slope = road.slope ?? road.grade ?? 0,
       bank = road.bank || 0
     // Project the corners onto the road normal so a sideways tail reaches the rail
     // earlier than an aligned car. The road limit already includes normal body width.
-    const halfSpan = 2.28 * Math.abs(Math.sin(this.yaw)) + 1.04 * Math.cos(this.yaw)
+    const halfSpan = spec.length * Math.abs(Math.sin(this.yaw)) + spec.width * Math.cos(this.yaw)
     const overhang = Math.max(0, halfSpan - 1.36)
     const left = (road.limitL ?? road.limit ?? 5.5) - overhang
     const right = (road.limitR ?? road.limit ?? 5.5) - overhang
     const wet = clamp(road.wet || 0, 0, 1)
-    const friction = 1 - 0.17 * wet
+    const friction = 1 - spec.wet * wet
     const hand = input.handbrake ? 1 : 0
     const v = Math.abs(this.speed),
       v2 = v * v
@@ -110,7 +104,7 @@ export class Drive {
       else if (v < gearSpeed[this.gear - 1] * (0.48 + power * 0.3)) this.shift(-1)
     }
     const ratio = v / (rev ? 15.5 : gearSpeed[this.gear])
-    const clutchRPM = 970 + 2270 * power
+    const clutchRPM = spec.idle + 2270 * power * (redline/8600)
     const rpmTarget = Math.max(clutchRPM, redline * ratio + this.drift * power * (1 - hand) * 870)
     if (ratio > 1 && this._cut === 0) this._cut = 0.073
     this.rpm = damp(
@@ -126,19 +120,20 @@ export class Drive {
         : turnInput * this._lock < -0.02
           ? 12
           : 7.6 - 2.65 * smooth(v / 48)
-    this._lock = damp(this._lock, turnInput, turnRate, dt)
+    this._lock = damp(this._lock, turnInput, turnRate*spec.rate, dt)
 
     // A tap releases the rear contact patches; the throttle can keep them
     // spinning. Allow a small overlap window so key order is not critical.
     this._tap = hand && !this._hand ? 0.135 : Math.max(0, this._tap - dt)
     this._hand = hand
     this._entry = Math.max(0, this._entry - dt)
-    const rolling = !rev && v > 9 && !this._scrape
+    const threshold=this.model===1?7:9
+    const rolling = !rev && v > threshold && !this._scrape
     const intent = Math.abs(turnInput) > 0.13 ? turnInput : Math.abs(this._lock) > 0.21 ? this._lock : 0
     if (rolling && intent && (this._tap || (hand && !this._driftSign && this._catch === 0))) {
       this._driftSign = Math.sign(intent)
       this._tap = 0
-      this._entry = 0.34
+      this._entry = 0.34*spec.rotate
       this._catch = this._unloaded = 0
     }
     const winding = this._driftSign * this._lock
@@ -150,10 +145,10 @@ export class Drive {
     const light = this._loadSlide < 0.84 && winding < 0.14
     this._unloaded = this._driftSign ? clamp(this._unloaded + dt * (light ? 1 : -2), 0, 1.31) : 0
     const breakaway = this._entry > 0 || hand
-    const sustain = smooth((gas - 0.17) / 0.56) * (1 - smooth((this._unloaded - 0.65) / 0.65))
-    const caught = this._catch > 0.46 || (!breakaway && pedal > 0.25) || !rolling || this._unloaded >= 1.3
+    const sustain = smooth((gas - (this.model===1?.11:.17)) / .56) * (1 - smooth((this._unloaded - 0.65) / 0.65))
+    const caught = this._catch > 0.46*Math.sqrt(spec.rotate) || (!breakaway && pedal > 0.25) || !rolling || this._unloaded >= 1.3
     if (caught) this._entry = this._tap = this._driftSign = 0
-    const skid = this._driftSign ? smooth((v - 9) / 6) * (breakaway ? 1 : sustain) : 0
+    const skid = this._driftSign ? smooth((v - threshold) / 6) * (breakaway ? 1 : sustain) : 0
     this.drift = damp(this.drift, skid, skid > this.drift ? 10.2 : caught ? 8 : 4.7, dt)
     // Once the rear has hooked up, going back on power alone must not
     // resurrect an old drift after the car is already pointing straight.
@@ -176,17 +171,17 @@ export class Drive {
       this._regen = Math.max(0, this._regen - dt)
       if (!this._regen) this.nitro = Math.min(1, this.nitro + dt * (0.05 + 0.095 * this.drift))
     }
-    const traction = thrust(this.gear, this.rpm)
+    const traction = motorForce(spec,this.gear, this.rpm)
     const drive =
       this._cut > 0
         ? 0
-        : (traction * power * (this.shifting > 0.048 ? 0.18 : 1) + (this.boosting ? 6.4 : 0)) *
+        : (traction * power * (this.shifting > 0.048 ? 0.18 : 1) + (this.boosting ? 6.4*1480/spec.mass : 0)) *
           (1 - pedal) *
           (1 - hand * 0.57) *
           (1 - this.drift * 0.44) *
-          (1 - wet * 0.15)
-    const drag = 0.16 + 0.00056 * v2 + (1 - power) * (0.32 + 0.58 * Math.min(1, ratio))
-    const stop = Math.min(14.7, pedal * 13.6 + hand * 7.2) * friction
+          (1 - wet * (spec.drive==='AWD'?.062:.15))
+    const drag = 0.16 + spec.drag * v2 + (1 - power) * (0.32 + 0.58 * Math.min(1, ratio))
+    const stop = Math.min(14.7, pedal * spec.brakes + hand * 7.2) * friction
     const slideLoss = this.drift * (1.16 + 0.092 * v) + Math.abs(this.ay) * 0.038
     // Abrading a rail costs speed even at a shallow contact angle. Separate sustained
     // friction from the collision impulse so rounding at the boundary can't pin the car.
@@ -198,14 +193,14 @@ export class Drive {
 
     // Wheel lock is limited by available lateral acceleration at speed. The neutral
     // steering assist damps heading error without targeting the centre of the lane.
-    const cap = maxTurn(v2) * friction
+    const cap = lateralLimit(v2,spec) * friction
     const lock = rev ? this._lock * 0.87 : this._lock
     const raw = lock * (0.72 + 0.28 * Math.abs(lock))
     const margin = this.x > 0 ? right - this.x : left + this.x
     const away = Math.sign(this.x) * 1.8 * smooth(1 - margin / 0.55)
-    const support = assist(k, this.speed, this.course) - away * smooth((v - 2) / 6)
+    const support = road.free ? 0 : assist(k, this.speed, this.course,spec) - away * smooth((v - 2) / 6)
     const demand = clamp(raw * cap + support * (1 - 0.68 * Math.abs(raw)), -cap, cap)
-    const maxCurv = 0.216
+    const maxCurv=spec.corner
     const curve = demand / Math.sqrt(v2 * v2 + Math.pow(cap / maxCurv, 2))
     const grip = (cap / 0.975) * Math.sqrt(Math.max(0.61, 1 - 0.00133 * aLong * aLong))
     const lat = clamp(demand / grip, -0.972, 0.972)
@@ -227,12 +222,12 @@ export class Drive {
       const control = Math.max(esp, sliding)
       // Rear spin and braking consume the lateral part of the friction circle.
       const ar = bodySlip + wr
-      const rearGrip = grip * (1 - drift * (0.23 + 0.11 * gas + 0.17 * hand))
+      const rearGrip = grip * (1 - drift * spec.rotate * (0.23 + 0.11 * gas + 0.17 * hand))
       const fr = rearLoad * rearGrip * Math.tanh((cRear * ar) / rearGrip)
       const cross = -9.81 * bank
       // Compensate for rear lateral force with front axle countersteer.
       // Curvature feed-forward stabilises heading, never lane position.
-      const chase = k * v2 * 0.72 - 2.9 * v * Math.sin(this.course) - away
+      const chase = road.free ? 0 : k * v2 * 0.72 - 2.9 * v * Math.sin(this.course) - away
       const requested = chase + raw * 0.51 * cap
       const front = clamp((requested - fr - cross) / (frontLoad * grip), -0.972, 0.972)
       const counter = wf - bodySlip + (Math.atanh(lat + sliding * (front - lat)) * grip) / cFront
@@ -240,10 +235,10 @@ export class Drive {
       const af = this.steer + bodySlip - wf
       const ff = frontLoad * grip * Math.tanh((cFront * af) / grip)
       latForce = ff + fr + cross
-      const rFree = this.yawRate + (dt * (lf * ff - lr * fr)) / 1.78
+      const rFree = this.yawRate + (dt * (lf * ff - lr * fr)) / spec.inertia
       const rollingSlip = (Math.atanh(lat) * grip) / cRear - wr
       const loadAngle = 0.074 * smooth((this._loadSlide - 0.3) / 9.8)
-      const slideAngle = 0.28 + 0.018 * wet + loadAngle + (winding < 0 ? 0.177 : 0.136) * winding
+      const slideAngle = 0.28*spec.rotate + 0.018 * wet + loadAngle + (winding < 0 ? 0.177 : 0.136) * winding
       const targetSlip = (1 - drift) * rollingSlip + this._driftSign * drift * slideAngle
       const rTarget = latForce / v + clamp((targetSlip - bodySlip) * 9.7, -1.7, 1.7)
       const rStabilized = damp(this.yawRate, rTarget, 17, dt)
@@ -262,8 +257,9 @@ export class Drive {
     this.distance += d
     this.s += ds
     this.x += dx
-    this.yaw = clamp(this.yaw + dt * this.yawRate - ds * k, -1.25, 1.25)
-    this.course = clamp(this.yaw - bodySlip, -1.35, 1.35)
+    const yaw=this.yaw+dt*this.yawRate-ds*k
+    this.yaw = road.free ? yaw : clamp(yaw, -1.25, 1.25)
+    this.course = road.free ? this.yaw-bodySlip : clamp(this.yaw - bodySlip, -1.35, 1.35)
     const side = Math.sign(this.x)
     const into = side * this.speed * Math.sin(this.course)
     this._scrape = Math.max(0, this._scrape - dt)
@@ -301,8 +297,8 @@ export class Drive {
       dt,
     )
     // Sprung mass response, with a short pass through equilibrium after abrupt weight transfer.
-    this._pitchV += dt * (213 * (clamp(this.ax * 0.0031, -0.046, 0.041) - this.pitch) - 18 * this._pitchV)
-    this._rollV += dt * (166 * (clamp(this.ay * 0.0038, -0.064, 0.064) - this.roll) - 16 * this._rollV)
+    this._pitchV += dt * (213 * (clamp(this.ax * .0031*spec.flex, -.046*spec.flex, .041*spec.flex) - this.pitch) - 18 * this._pitchV)
+    this._rollV += dt * (166 * (clamp(this.ay * .0038*spec.flex, -.064*spec.flex, .064*spec.flex) - this.roll) - 16 * this._rollV)
     this.pitch += dt * this._pitchV
     this.roll += dt * this._rollV
   }
@@ -366,20 +362,21 @@ export function pilot(drive, route, scenic = false) {
     (scenic ? 1.44 : 2.08) * (drive.x - offset) -
     (scenic ? 2.35 : 2.7) * vx +
     9.81 * (road.bank || 0)
-  const feed = assist(road.curve, v, drive.course)
+  const {spec}=drive
+  const feed = assist(road.curve, v, drive.course,spec)
   const diff = lat - feed
-  const raw = clamp(diff / (maxTurn(v * v) - 0.68 * feed * Math.sign(diff)), -1, 1)
+  const raw = clamp(diff / (lateralLimit(v * v,spec) - 0.68 * feed * Math.sign(diff)), -1, 1)
   const steer = (Math.sign(raw) * (Math.sqrt(0.72 * 0.72 + 1.12 * Math.abs(raw)) - 0.72)) / 0.56
-  const goal = Math.sqrt(profile(s)),
+  const goal = Math.sqrt(profile(s)*spec.grip),
     range = scenic ? 7.5 : 5
   const targetAccel = (profile(s + range) - profile(s - range)) / (4 * range)
   const accel = clamp(targetAccel + (goal - v) * (scenic ? 1.35 : 2.2), -13.6, scenic ? 3.15 : 11.5)
-  const engineDrag = 0.32 + 0.58 * Math.min(1, v / gearSpeed[drive.gear])
+  const engineDrag = 0.32 + 0.58 * Math.min(1, v / spec.gears[drive.gear])
   const effort =
-    accel + 0.16 + 0.00056 * v * v + engineDrag + 9.81 * (road.grade || 0) + Math.abs(drive.ay) * 0.038
+    accel + 0.16 + spec.drag * v * v + engineDrag + 9.81 * (road.grade || 0) + Math.abs(drive.ay) * 0.038
   return {
-    throttle: clamp(effort / (thrust(drive.gear, drive.rpm) + engineDrag), 0, 1),
-    brake: clamp(-effort / 13.6, 0, 1),
+    throttle: clamp(effort / (motorForce(spec,drive.gear, drive.rpm) + engineDrag), 0, 1),
+    brake: clamp(-effort / spec.brakes, 0, 1),
     steer,
     boost: false,
     handbrake: false,

@@ -17,3 +17,12 @@ Thumbs.db
 /check/
 /dist/
 *.zip
+
+/Fuji-HD.html
+
+/APEX.html
+/Fuji.html
+/Fuji-Studio.html
+/release-out/
+*.bundle
+*.zip.sha256

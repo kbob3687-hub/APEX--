@@ -77,7 +77,7 @@ export function contactPass(renderer) {
   const panel = new T.Mesh(new T.PlaneGeometry(2, 2), shader)
   panel.frustumCulled = false
   screen.add(panel)
-  return (scene, cam) => {
+  return (scene, cam,output=null) => {
     renderer.getDrawingBufferSize(size)
     target.setSize(size.x, size.y)
     uniforms.pixel.value.set(1 / size.x, 1 / size.y)
@@ -88,7 +88,9 @@ export function contactPass(renderer) {
     try{renderer.render(scene, cam)}
     finally{storeContact.value=0;renderer.setRenderTarget(null)}
     const { calls, triangles } = renderer.info.render
+    if(output)renderer.setRenderTarget(output)
     renderer.render(screen, ortho)
+    if(output)renderer.setRenderTarget(null)
     renderer.info.render.calls += calls
     renderer.info.render.triangles += triangles
   }

@@ -1,0 +1,19 @@
+﻿APEX V   /   暮色海岸
+版本与许可
+
+游戏原创代码使用 MIT 许可，见 LICENSE。再分发时请保留版权与许可声明。
+Three.js 使用 MIT 许可，随附原文在 source/three-LICENSE.txt。
+游戏的引擎、轮胎、天气和周边环境声音均由程序在本地生成。
+
+海岸、林地和天空使用 Poly Haven 的 CC0 素材。
+https://polyhaven.com/license
+Qwantani Sunset (Pure Sky) 与 Kloofendal 48d Partly Cloudy (Pure Sky)
+由 Greg Zaal 与 Jarod Guest 制作。
+地表与植被素材包括 Asphalt 02、Rock Face 03、Sparse Grass、
+Gravel Road、Concrete Wall 004、Pine Bark、Forest Leaves 02、
+Rock 09、Coast Land Rocks 03、Coastal Cliff 02、Marble Cliff 06 和 Aerial Rocks 02。
+部分植被原型来自 tevy 的 CC0 素材。
+https://tevy.dev/
+
+完整工程中的 DEVELOPMENT-V.md、DEVELOPMENT.md 和 source 目录
+保留素材页面、作者、原始文件校验值、烘焙流程及许可说明。

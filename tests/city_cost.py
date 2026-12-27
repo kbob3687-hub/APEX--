@@ -1,0 +1,42 @@
+"""Render-pass census and isolated toggles, same camera and viewport for A/B."""
+from coast_run import Run
+from collections import Counter
+from math import pi
+with Run() as r:
+    r.k.press('Enter')
+    r.wait(470)
+    def cost(name,seconds=3):
+        r.wait(440)
+        r.time(name,int(seconds*1000))
+        calls=r.js("apex.census()")
+        count=Counter()
+        for layer,n,k,m in calls:count[layer]+=k
+        fleet=r.js("(()=>{let t=apex.traffic();return [t.drawn,t.hi]})()")
+        print('Pass triangles',dict(count),'Vehicles total / close',fleet,flush=True)
+        r.save(name+'.json',calls)
+    r.js('apex.street(428.15,-170.46,Math.PI/2,5)')
+    r.wait(1410)
+    cost('departure',5)
+    r.js('apex.meters({fullFleet:true})')
+    cost('full',5)
+    r.js('apex.meters({fullFleet:false})')
+    r.js('apex.meters({mirror:false})')
+    cost('no_mirror')
+    r.js('apex.meters({mirror:true,shadows:false})')
+    cost('reuse_shadow')
+    r.js('apex.meters({shadows:true,reflections:false})')
+    cost('reuse_reflections')
+    r.js('apex.meters({reflections:true})')
+    r.k.press('h')
+    cost('no_hud')
+    r.k.press('h')
+    cost('repeat',5)
+    r.js("apex.density(0)")
+    cost('parked_only')
+    r.js("apex.density(2)")
+    r.k.press('1')
+    cost('chase')
+    r.pose(4,370,5,2.5,18,0)
+    cost('crossing')
+    r.pose(0,28,5,2.5,18,0)
+    cost('coast')

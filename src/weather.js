@@ -1,3 +1,4 @@
+import { wetSources } from './luminous.js'
 import { roadWater } from './pavement.js'
 import * as T from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
@@ -44,6 +45,22 @@ function reflections(renderer, scene, quality, materials, car, uniforms) {
     multisample: 0,
     clipBias: 0.001,
   })
+  if (quality===1){
+    // A fourth layer for narrow water reflections. City decoration and
+    // landscape geometry behind the buildings would be fully submitted to
+    // a 320-wide buffer. Keep the lit silhouette and the moving vehicles.
+    scene.traverse(o=>{
+      if(o.isLight){o.layers.enable(3);return}
+      if(!o.isMesh&&!o.isPoints&&!o.isSprite)return
+      if(o.renderOrder===1000||o.renderOrder===50||o.userData.mirror||
+         o.name==='Canopy'||o.name==='Massif'||o.name==='Inland ridge'||
+         o.name==='Wharf headlands'||o.name==='Palms'||o.name==='Palm trunks'||o.name==='Avenue sign'||o.name==='Waterfront show windows'||o.name.startsWith('Shelter ')||
+         o.name.startsWith('Quay 4 ')&&/ (wall|glass|lit|sign|pane)$/.test(o.name)||
+         /^Network (pool|glow|iron)$/.test(o.name)||
+         /^(V · (Derrick|Shelter)|Quay signals|Bridge|A0 tunnel|Quay \/|Span)/.test(o.name||o.material?.name||''))o.layers.enable(3)
+      if(o.name==='Quay 4 cement'||o.name==='Quay 4 road')o.layers.disable(3)
+    })
+  }
   const toLocal = new T.Matrix4(),
     normal = new T.Vector3()
   const captureTexture = reflector.getRenderTarget().texture
@@ -52,7 +69,7 @@ function reflections(renderer, scene, quality, materials, car, uniforms) {
   uniforms.roadReflection.value = captureTexture
   let skip = 0,
     lastView = -99
-  return function capture(cam, view, amount, mesh) {
+  return function capture(cam, view, amount, mesh, central) {
     if (amount < 0.025) {
       uniforms.sheetEnabled.value = 0
       skip = 0
@@ -84,10 +101,13 @@ function reflections(renderer, scene, quality, materials, car, uniforms) {
           }
       }
       for (const material of materials) material.visible = false
+      if(quality===1)reflector.camera.layers.set(central?3:0)
+      reflector.camera.layers.enable(wetSources)
       reflector.onBeforeRender(renderer, scene, cam)
       toLocal.copy(reflector.matrixWorld).invert()
       uniforms.roadProject.value.multiplyMatrices(reflector.material.uniforms.textureMatrix.value, toLocal)
       uniforms.sheetEnabled.value = 1
+      return true
     } finally {
       materials.forEach((material, i) => {
         material.visible = visibility[i]
@@ -103,7 +123,7 @@ function reflections(renderer, scene, quality, materials, car, uniforms) {
 
 // A deterministic world-space volume. Each drop sweeps out a short
 // exposure-aligned segment; camera speed and wind control its inclination.
-function shower(scene, quality) {
+function shower(scene, quality,roofsGL) {
   const count = [2450, 4400, 6800, 9300][quality],
     rand = random(893)
   const geo = new T.InstancedBufferGeometry()
@@ -122,7 +142,7 @@ function shower(scene, quality) {
     transparent: true,
     depthWrite: false,
     side: T.DoubleSide,
-    vertexShader: `
+    vertexShader: roofsGL+`
       attribute vec4 seed;
       uniform float windTime, density, nightHead;
       uniform vec3 dSpeed;
@@ -141,7 +161,8 @@ function shower(scene, quality) {
         gl_Position=projectionMatrix*vec4(eye,1.);
         float vis=smoothstep(1.1,3.,range)*(1.-smoothstep(13.,20.4,range));
         float head=(1.-smoothstep(.1,.51,length(eye.xy)/max(.01,-eye.z)))*nightHead;
-        a=density*vis*(.061+seed.w*.21+head*.115);
+        float terrace=roofDistance(roofRanges(cameraPosition.xz+rel.xz));
+        a=smoothstep(-.095,.45,terrace)*density*vis*(.061+seed.w*.21+head*.115);
         w=position.x;
       }`,
     fragmentShader: `
@@ -169,9 +190,10 @@ function shower(scene, quality) {
   }
 }
 
-export function createWeather(scene, renderer, quality, sky, m, car) {
+export function createWeather(scene, renderer, quality, sky, m, car, roofsGL) {
   const u = sky.uniforms
   const water = {
+    arcade:m.lighting.sampler,nightPower:m.lighting.lights,
     roadProject: { value: new T.Matrix4() },
     vehicleInverse: { value: new T.Matrix4() },
     roadNoise: u.ripples,
@@ -184,15 +206,15 @@ export function createWeather(scene, renderer, quality, sky, m, car) {
     headGlow: { value: 0 },
   }
   const surfaces = Array.from(new Set([m.road, ...(m.roads || [])]))
-  for (let mat of surfaces) roadWater(mat, water)
+  for (let mat of surfaces) roadWater(mat, water,roofsGL)
   const capture = reflections(renderer, scene, quality, surfaces, car, water)
-  const drops = shower(scene, quality),
+  const drops = shower(scene, quality,roofsGL),
     aim = new T.Vector3()
-  const uniforms = { day: 1, exposure: 0.9, flare: 1 }
+  const uniforms = { day: 1, exposure: 0.9, flare: 1, captured:false }
   const { sun, hemi } = sky
   const tempFog = new T.Color()
   return {
-    update({ hour = 18, rain = 0, wet = rain, lights = false, t = 0, tr = 0, view = 0, cam, d }) {
+    update({ updateRange,horizon,central=false, wetMirror=true, hour = 18, rain = 0, wet = rain, lights = false, t = 0, tr = 0, openBay = false, cityShelter = 0, view = 0, cam, d }) {
       const phase = ((hour - 18) * Math.PI) / 12,
         azimuth = 0.4633 + phase
       const elevation = 0.108 - 0.819 * Math.sin(phase)
@@ -225,22 +247,27 @@ export function createWeather(scene, renderer, quality, sky, m, car) {
         .lerp(sunNoon, noon)
         .lerp(sunIce, 1 - light)
         .lerp(white, overcast * 0.56)
-      const directionality=(1-tr)*(1-overcast)
+      // Outside a garage the facades, trees and pavement still get the full
+      // sky. The workshop shell casts its own direct shadow and damps the
+      // indirect light in the material. Only the vehicle is under the roof.
+      const enclosure=openBay?0:tr
+      const directionality=(1-enclosure)*(1-overcast)
       sun.intensity = directionality<.002 ? 0 : mix(.36,4.32+noon*.73,sunFade)*directionality
+      updateRange?.(horizon,sunFade)
       hemi.color
         .copy(hemiGold)
         .lerp(hemiBlue, noon)
-        .lerp(hemiDark, 1 - light).lerp(gallerySky,tr)
+        .lerp(hemiDark, 1 - light).lerp(gallerySky,enclosure)
       hemi.groundColor
         .copy(groundGold)
         .lerp(groundBlue, noon)
-        .lerp(groundDark, 1 - light).lerp(galleryFloor,tr)
+        .lerp(groundDark, 1 - light).lerp(galleryFloor,enclosure)
       hemi.intensity = mix(0.58, 1.78 + 0.39 * noon, light) * (1 + 0.27 * overcast)
-      hemi.intensity = mix(hemi.intensity, 1.10, tr)
+      hemi.intensity = mix(hemi.intensity, 1.10, enclosure)
       const envPower = mix(0.095, 1, light) * (1 - 0.49 * overcast)
-      const lighting = overcast > 0.62 ? sky.storm.texture : sky.env.texture
+      const lighting = sky.lighting(noon,overcast)
       scene.environment = lighting
-      scene.environmentIntensity = mix(0.38 * envPower, 0.13, tr)
+      scene.environmentIntensity = mix(0.38 * envPower, 0.13, enclosure)
       scene.environmentRotation.y = -phase
       const fog = scene.fog
       fog.color
@@ -249,7 +276,7 @@ export function createWeather(scene, renderer, quality, sky, m, car) {
         .lerp(blueFog, noon)
         .lerp(tempFog.copy(darkRain).lerp(rainFog, day), overcast)
       fog.density = 0.00093 + 0.0011 * (1 - day) + overcast * 0.00089
-      fog.density = mix(fog.density, 0.00113, tr)
+      fog.density = mix(fog.density, 0.00113, enclosure)
       for (let name of ['Paint', 'Glass', 'Alloy', 'Carbon', 'Steel', 'Piano']) {
         const mat = car.materials[name]
         if (!mat) continue
@@ -261,15 +288,18 @@ export function createWeather(scene, renderer, quality, sky, m, car) {
       }
       car.root.updateMatrixWorld()
       water.vehicleInverse.value.copy(car.root.matrixWorld).invert()
-      water.filmWater.value = wet * (1 - 0.82 * tr)
-      water.downpour.value = rain * (1 - tr)
+      // The wet field is spatial in D4. Parked in a dry bay, the view
+      // through the door must not lose rain and pools on the street.
+      const precipitation=cityShelter>0?1:1-tr
+      water.filmWater.value = wet * (.18+.82*precipitation)
+      water.downpour.value = rain * precipitation
       water.brakeGlow.value = (d.braking ? 2.1 : 0.49) * (1 - day * 0.59)
       water.headGlow.value = lights ? 0.81 : 0
-      capture(cam, view, water.filmWater.value, drops.mesh)
-      drops.update(t, rain * (1 - tr), car, d, lights)
+      uniforms.captured=wetMirror&&!!capture(cam,view,water.filmWater.value,drops.mesh,central)
+      drops.update(t, rain * precipitation, car, d, lights)
       uniforms.day = day
       uniforms.flare = (1 - overcast) * sunFade
-      uniforms.exposure = mix(1.04 + overcast * 0.12 + (1 - day) * 0.4, 1.36, tr)
+      uniforms.exposure = mix(1.04 + overcast * 0.12 + (1 - day) * 0.4, openBay ? mix(1.44,1.24,day) : 1.36, tr)
       return uniforms
     },
   }

@@ -1,0 +1,31 @@
+{
+  "asset": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": {
+    "Greg Zaal": "Original",
+    "Jarod Guest": "Sky Edits"
+  },
+  "license": "CC0 1.0",
+  "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+  "files": [
+    {
+      "path": "source/hd/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+      "size": 20674857,
+      "sha256": "3061c00a16ecae748e84fd6c44c04804f539c118bb66325db858bad87b11bf88"
+    },
+    {
+      "path": "source/hd/sky_chroma_4k.jpg",
+      "size": 676618,
+      "sha256": "c193532a0cd5a3ed1aa44172ea2c090d27b4218ac25f63ee5c560bd4b6766021"
+    },
+    {
+      "path": "assets/sky_chroma_2k.jpg",
+      "size": 214436,
+      "sha256": "4f5ecbdf7e63059ae6aeef37bab088d3da89fa527019d0bd3d0f4bedbb68f2d7"
+    }
+  ],
+  "sun": [
+    0.595165,
+    0.532116
+  ]
+}

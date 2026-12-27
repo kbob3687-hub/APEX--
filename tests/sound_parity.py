@@ -1,20 +1,21 @@
 """Check precomputed samples and original real-time generation are byte-identical."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from audio_source import audio_source
 import json, argparse
 root=Path(__file__).resolve().parent.parent
 p=argparse.ArgumentParser()
 p.add_argument('out',type=Path)
-p.add_argument('--reference',type=Path,default=root.parent/'APEX3/src/audio.js')
+p.add_argument('--reference',type=Path,default=root/'tests/fixtures/v8_iv.js')
 args=p.parse_args()
 args.out.mkdir(exist_ok=True,parents=True)
 result=[]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome',headless=True,args=['--autoplay-policy=no-user-gesture-required'])
-    page=browser.new_page()
+    page=browser.new_page(offline=True)
     page.goto((root/'src/index.html').as_uri())
     for name,path in [('A',args.reference),('B',root/'src/audio.js')]:
-        js=path.read_text(encoding='utf8').replace('export class','class')
+        js=audio_source(path)
         data=page.evaluate("""async()=>{"""+js+"""
         const checks=[]
         for(const sr of [48000,44100]){

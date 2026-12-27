@@ -38,6 +38,7 @@ function dropletAtlas() {
 // The clear coat sees a local cubemap in addition to the filtered HDR sky.
 // Refresh by face so a frame never pays for six extra world renders.
 export function reflections(renderer, scene, car, quality) {
+  const studio={value:0}, axes={value:new T.Matrix3()}
   const basePoint={value:new T.Vector4()}
   const roadFrame={value:new T.Vector4()}
   const crown={value:new T.Vector2()}
@@ -56,7 +57,7 @@ export function reflections(renderer, scene, car, quality) {
   if (quality < 2)
     scene.traverse((o) => {
       if (
-        o.name === 'Verge' ||
+        o.name === 'Verge' || o.name === 'Bracken' || o.name === 'Tyre mist' ||
         o.name === 'Highland' ||
         o.name.startsWith('Coastal scan 0') ||
         (o.isInstancedMesh && o.name.startsWith('Coastal scan ') && o.name.endsWith('L0'))
@@ -64,6 +65,8 @@ export function reflections(renderer, scene, car, quality) {
         hide.push(o)
     })
   const routeFaces = [2, 0, 1, 2, 4, 5, 3]
+  const previous=new T.Vector3(1e6,0,0)
+  const status=car.capture={faces:0,weight:0,water:0,revision:0}
   let blend = { value: 0 },
     captured = 0,
     frame = 0,
@@ -77,6 +80,8 @@ export function reflections(renderer, scene, car, quality) {
       glass = name === 'Glass'
     mat.envMap = scene.environment
     mat.onBeforeCompile = (s) => {
+      s.uniforms.softBoxes=studio
+      s.uniforms.toWorkshop=axes
       s.uniforms.basePoint=basePoint
       s.uniforms.roadFrame=roadFrame
       s.uniforms.crown=crown
@@ -98,6 +103,8 @@ export function reflections(renderer, scene, car, quality) {
         )
       s.fragmentShader =
         `
+        uniform float softBoxes;
+        uniform mat3 toWorkshop;
         uniform vec4 basePoint, roadFrame;
         uniform vec2 crown;
         uniform samplerCube localCapture;
@@ -198,6 +205,26 @@ export function reflections(renderer, scene, car, quality) {
           float drift=dot(worldN.xz,right);
           lampFill=crown.y*(.91+.09*segment)*(.252*max(0.,worldN.y)+.073*abs(drift));
         }
+        if(softBoxes>.5){
+          // The workshop has three columns of luminous strips on 3.4 m
+          // centres. Trace the enamel normal to their rectangular faces.
+          vec3 ray=toWorkshop*reflected;
+          vec3 n=toWorkshop*worldN;
+          float t=(5.516-shellPoint.y)/max(.08,ray.y);
+          vec2 uv=shellPoint.xz+ray.xz*t;
+          vec2 bulb=abs(mod(uv+vec2(2.975,1.9),vec2(5.95,3.4))-vec2(2.975,1.7));
+          vec2 penumbra=vec2(clamp(.009*t,.063,.41))+min(fwidth(uv)*.42,vec2(.32));
+          vec2 band=1.-smoothstep(vec2(2.103,.216)-penumbra,vec2(2.103,.216)+penumbra,bulb);
+          float strength=smoothstep(.025,.48,ray.y)*(1.-smoothstep(9.,10.,abs(uv.x)))*(1.-smoothstep(10.,12.,abs(uv.y)));
+          env=mix(env,vec3(5.71,5.39,4.95),band.x*band.y*strength);
+          // Cool door light and a warmer reflection on the opposite wall.
+          float sideT=(10.04-sign(ray.x)*shellPoint.x)/max(.04,abs(ray.x));
+          vec3 sideHit=shellPoint+ray*sideT;
+          float wall=(1.-smoothstep(8.,10.4,abs(sideHit.z)))*(1.-smoothstep(.075,.26,abs(sideHit.y-2.08)));
+          env+=vec3(3.94,2.91,1.82)*wall;
+          reflectedLight.directDiffuse+=material.diffuseColor*(vec3(.302,.349,.46)*max(0.,-n.z)+
+            vec3(.251,.243,.231)*(.56+.46*n.y+.29*abs(n.x)));
+        }
         float filled=mix(.45,1.,shellAO);
         float fresnel=pow(1.-saturate(dot(normal,unitView)),5.);
         reflectedLight.directDiffuse+=lampFill*material.diffuseColor*vec3(1.,.79,.575);
@@ -236,12 +263,29 @@ export function reflections(renderer, scene, car, quality) {
             : `
           // Replace the infinite HDR reflection of the clear film as the
           // nearby environment becomes available. Keep direct highlights.
-          float coatF=.073+.81*fresnel;
+          float coatF=.053+.895*fresnel;
           clearcoatSpecularIndirect=mix(clearcoatSpecularIndirect,env*coatF,localBlend)*filled;
           float metallicFlip=pow(saturate(dot(normal,unitView)),2.);
-          reflectedLight.indirectDiffuse*=mix(.74,1.19,metallicFlip);
-          reflectedLight.indirectSpecular*=mix(1.,.81,localBlend);
-          reflectedLight.indirectSpecular+=env*localBlend*(.057+.051*fresnel)*material.specularColor*filled;
+          reflectedLight.indirectDiffuse*=mix(.608,1.12,metallicFlip);
+          // The aluminium layer below the film has a wider reflection lobe.
+          // Combine a handful of area samples from the actual moving probe
+          // with the convolved far environment. Do not add another sharp sun.
+          if(localBlend>.001){
+            vec3 v=normalize(reflected);
+            vec3 across=normalize(cross(v,abs(v.y)<.93?vec3(0.,1.,0.):vec3(1.,0.,0.)));
+            vec3 other=cross(v,across);
+            float spread=clamp(roughnessFactor*roughnessFactor,.029,.128);
+            vec3 ua=(across*.918+other*.397)*spread;
+            vec3 ub=(other*.918-across*.397)*spread;
+            vec3 wide=.25*(textureCube(localCapture,v+ua).rgb+textureCube(localCapture,v-ua).rgb+
+                            textureCube(localCapture,v+ub).rgb+textureCube(localCapture,v-ub).rgb);
+            wide=wide/(1.+wide*.193);
+            vec3 broad=mix(wide,env,.279);
+            vec3 reflectance=mix(material.specularColor,vec3(.95),.72*fresnel);
+            vec3 local=broad*reflectance*filled*(.89-.19*fresnel);
+            float amount=.691-.34*max(crown.y,softBoxes);
+            reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,local,localBlend*amount);
+          }
         `
         }
       `,
@@ -272,17 +316,31 @@ export function reflections(renderer, scene, car, quality) {
   return function (view, d, dt, hour = 18, rain = 0,p,tr) {
     basePoint.value.set(p.x,p.y,p.z,p.s-bay.start)
     roadFrame.value.set(p.fx,p.fz,p.bank,p.grade)
-    crown.value.set(p.curve,tr)
-    const targetRain = quality ? clamp(rain) : 0
-    film.value = mix(film.value, targetRain, 1 - Math.exp(-dt * (targetRain > film.value ? 3.3 : 0.32)))
+    crown.value.set(p.curve,Math.abs(d.s)>bay.start-9?tr:0)
+    studio.value=car.sys.studio?1:0
+    if(studio.value){
+      car.root.updateMatrix()
+      axes.value.setFromMatrix4(car.root.matrix).transpose()
+    }
+    const targetRain = quality&&!car.sys.studio ? clamp(rain*(1-tr)) : 0
+    const jumped=previous.distanceToSquared(car.root.position)>144
+    previous.copy(car.root.position)
+    // Shutter time and the vehicle dynamics freeze in photo mode. Probe
+    // capture is render work and must still finish after moving the camera.
+    const portrait=view===4
+    const captureDt=portrait?Math.max(1/30,dt):dt
+    if(car.sys.studio||portrait&&(jumped||Math.abs(lastRain-rain)>.035))film.value=targetRain
+    else film.value=mix(film.value,targetRain,1-Math.exp(-dt*(targetRain>film.value?3.3:tr>.5?.029:.32)))
+    status.water=film.value
     rim.value.setRGB(0.74, 0.84, 1).multiplyScalar(0.048 + scene.fog.color.g * 1.07)
     // Compare against the last refreshed sky so slow day cycles also update
     // the cubemap while parked. Rapid jumps invalidate stale bright faces.
     const hourDiff = Math.abs(hour - lastHour)
     const change = Math.min(hourDiff, 24 - hourDiff)
     const weatherDiff = Math.abs(rain - lastRain)
-    if (change > 0.08 || weatherDiff > 0.06 || Math.abs(lastS - d.s) > 4 || view !== lastView) {
-      if (change > 0.7 || weatherDiff > 0.36 || Math.abs(lastS - d.s) > 12) {
+    if (jumped||change > 0.08 || weatherDiff > 0.06 || Math.abs(lastS - d.s) > 4 || view !== lastView) {
+      if (jumped||change > 0.7 || weatherDiff > 0.36 || Math.abs(lastS - d.s) > 12 ||
+          (portrait&&view!==lastView)) {
         blend.value = 0
         captured = 0
       }
@@ -295,7 +353,9 @@ export function reflections(renderer, scene, car, quality) {
     const stationary = view < 0 || view === 4 || Math.abs(d.speed) < 1
     if (!stationary) staticFrames = 0
     if (view === 2 || view === 3 || view === 5) {
-      blend.value = 0
+      blend.value=status.weight=0
+      status.faces=0
+      captured=0
       return
     }
     const active = quality >= 1 || stationary
@@ -326,12 +386,14 @@ export function reflections(renderer, scene, car, quality) {
         renderer.shadowMap.needsUpdate = shadows
       }
       captured++
+      status.revision++
       if (stationary) staticFrames++
     }
-    blend.value = mix(
+    status.faces=Math.min(captured,6)
+    status.weight=blend.value = portrait&&captured>=6 ? 1 : mix(
       blend.value,
       active && captured >= 6 ? (stationary ? 1 : [0, 0.8, 0.95, 1][quality]) : 0,
-      1 - Math.exp(-dt * 5.7),
+      1 - Math.exp(-captureDt * 5.7),
     )
   }
 }
@@ -549,7 +611,7 @@ export function drivingEffects(scene, car) {
     prev = [null, null],
     mark = 0
   function wheel(side) {
-    return new T.Vector3(0.84 * side, 0.015, 1.35).applyQuaternion(car.root.quaternion).add(car.root.position)
+    return new T.Vector3((car.spec?.track??.84) * side, .015, car.spec?.wheel??1.35).applyQuaternion(car.root.quaternion).add(car.root.position)
   }
   return function (d, dt, t, view, reset, wet = 0) {
     if (reset) {

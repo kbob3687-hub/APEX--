@@ -2,6 +2,10 @@ import * as T from 'three'
 import asphalt from '../assets/cycles/aggregate_base.png'
 import grain from '../assets/cycles/aggregate_nra.png'
 import { contactMask,sampleTex, registerBake, bakePreamble, decoding, cavity } from './baked.js'
+import { railLights, lookoutCenter } from './headlands.js'
+import { bay, avenues, deck } from './streets.js'
+import { stopRadius } from './traffic.js'
+import { surfaceGL } from './footprint.js'
 import { floorLight, lampTexture, roadIllumination } from './gallery.js'
 
 // The colour and data tiles are aligned. Both projections sample all channels
@@ -24,8 +28,69 @@ export function pavement(texture, quality) {
   return mat
 }
 
-const declarations = `
- varying vec2 lane;
+// Use the same stations and setbacks as the individual lights. At night
+// the corners splay out with the road, so a periodic texture would slide.
+const pools=railLights.map(s=>`
+    delta=vec2(s-${s}.,x-${(6.261+bay(s)).toFixed(4)});
+    spill+=2.24/(1.+dot(delta,delta*vec2(.943,1.124)));`).join('\n')
+// Signed distance down a real approach in metres, and the coordinate of the
+// stop bar across the driver's own lane. Use the geometry's continuous UVs;
+// these markings cannot float above tyre occlusion or a water reflection.
+function crossingPaint(){
+  const scale=avenues.map(s=>deck(s,-76).toFixed(7))
+  return `
+  float meters=500.;
+  float lengthAA=clamp(fwidth(l)*.54,.003,.54);
+  bool citySide=streetBand>0.&&streetBand<2.5;
+  if(citySide||abs(l-32870.)<131.){
+    // Inner streets wrap a convex bay. Each one traverses a different
+    // physical distance for the same increment of the D4 station.
+    float ds=l-(citySide?52430.:32870.);
+    float off=clamp(floor(.5+ds*.01),-1.,1.);
+    float bend=off<-.5?${scale[0]}:off>.5?${scale[2]}:${scale[1]};
+    float extend=citySide?mix(1.,156./76.,step(1.5,streetBand)):0.;
+    float scaleX=1.+(bend-1.)*extend;
+    meters=(ds-off*100.)*scaleX;
+    lengthAA*=scaleX;
+  }else if(l>51750.&&l<52000.){
+    meters=l-(l<51884.?51844.:l<51962.?51924.:52000.);
+  }else if(abs(l-9283.)<27.||abs(l-9026.)<27.){
+    meters=l-(l<9150.?9026.:9283.);
+  }
+  // The garage apron and the little square share the same road material
+  // with the cross streets. They are not approaches.
+  if(streetBand>2.5)meters=500.;
+  float dst=abs(meters);
+  if(dst<400.){
+    float us=-sign(meters)*lane.x;
+    if(l>50000.){
+      float faded=1.-smoothstep(27.,29.,dst);
+      float edgeWear=stroke(.052,x-5.184+erosion,aa);
+      line=.74*edgeWear*smoothstep(10.9,12.,dst);
+      float dotted=stroke(1.72,mod(dst,5.7)-2.85,min(1.,lengthAA+.062));
+      center=stroke(.062,x+erosion,aa)*mix(dotted,1.,faded);
+    }
+    if(dst<10.76){
+      center=0.;
+      if(citySide||l<52000.&&l>51750.||l>32000.&&l<33000.&&lane.x<0.)line=0.;
+    }
+    if(dst<24.){
+      float gate=stroke(2.447,us-2.581,aa);
+      float worn=erosion+(.5-stains.b)*.018;
+      float zebra=stroke(1.10,dst-8.44+worn,lengthAA)*
+                  stroke(.215,mod(lane.x+.395,.79)-.395+erosion,aa)*
+                  stroke(5.045,x,aa);
+      float stopBar=gate*stroke(.182,dst-${stopRadius} + worn,lengthAA);
+      float shaft=stroke(1.69,dst-21.071+worn,lengthAA)*stroke(.143,us-2.49+erosion,aa);
+      float tip=stroke(.797,dst-19.301+worn,lengthAA)*
+         stroke(.155,abs(us-2.49)-.39*(dst-18.52)+erosion,aa+.328*lengthAA);
+      line=max(line,max(max(zebra,stopBar),.91*max(shaft,tip)));
+    }
+  }`
+}
+
+const declarations = surfaceGL+`
+ varying float streetBand; varying vec2 lane;
  varying vec3 roadWorld;
  uniform mat4 roadProject,vehicleInverse;
  uniform sampler2D roadReflection,roadNoise,fixedIrradiance;
@@ -35,6 +100,7 @@ const declarations = `
  }
 `
 const substrate = `
+  vec3 groundLights=sidewalkData(roadWorld);
   float x=abs(lane.x);
   float l=lane.y;
   vec2 ground=roadWorld.xz;
@@ -88,8 +154,31 @@ const substrate = `
       abs(l-2729.)<58. || abs(l-3997.)<58. ||
       abs(l-4259.)<58. || abs(l-5087.)<58. ||
       abs(l-8805.)<58. || abs(l-9589.)<58.))line*=dash;
-  if(abs(l-9104.)<1.87||abs(l-32797.)<1.87)
-   line=max(line,.65*step(x,4.89)*smoothstep(.16,.23,abs(fract((lane.x+.3)*1.25)-.5)));
+  if(l>24640. && l<25185.) line=max(line,dash*stroke(.064,x-2.7,aa));
+  if(l>50000.) {line=0.;center=0.;}
+  /*crossingPaint*/
+  if(l>56390.&&l<56520.){
+    // Summit lot. Keep the aggregate, wear and wet specular under every
+    // parking stripe instead of floating a second layer of paint geometry.
+    float s=l-56000.;
+    float sa=clamp(.487*fwidth(l),.004,.22);
+    float bayMark=abs(mod(s-454.,2.64)-1.32);
+    float apron=stroke(21.27,s-447.4,sa);
+    line=apron*max(stroke(.053,bayMark+erosion,sa)*stroke(3.23,x-18.72,aa),
+                   stroke(.053,x-21.826+erosion,aa));
+    float boxEdge=stroke(6.074,s-474.5,sa)*stroke(3.12,x-18.61,aa);
+    float diagonal=stroke(.087,mod(s+x*.661,1.444)-.722+erosion,sa+.044);
+    center=boxEdge*(.23+.77*diagonal);
+    float side=sign(454.-s);
+    float u=(10.769-x)*side;
+    float v=38.274-abs(s-454.);
+    float letter=max(stroke(.145,u+.721,aa)*stroke(1.5,v,sa),
+       max(stroke(.141,abs(v-.644)-.706,sa)*stroke(.676,u,aa),
+           stroke(.139,u-.59,aa)*stroke(.667,v-.63,sa)));
+    float arrow=max(stroke(.121,u,aa)*stroke(1.21,v-5.39,sa),
+           stroke(.207,abs(u)-.61*(6.959-v),aa+sa)*stroke(.644,v-6.24,sa));
+    line=max(line,max(arrow,letter));
+  }
   line=max(line,.81*stroke(.073,l+152.,aa));
   float pigment=clamp(.28+chip*.51+fines.b*.27+(stains.b-.49)*.57,.1,.98);
   float paint=clamp(max(line,center)*pigment,0.,1.);
@@ -100,12 +189,16 @@ const substrate = `
   // coherent water surface. Wheel paths and the gutter collect it first.
   float water=0., pool=0., ripple=0.;
   vec2 splatter=vec2(0.);
-  if(filmWater>.001){
+  vec3 canopy=vec3(500.);
+  if(l>51700.&&l<52700.)canopy=roofRanges(ground);
+  float covered=1.-smoothstep(-1.8,1.45,roofDistance(canopy)+.73*(stains.b-.5));
+  float film=filmWater*(1.-covered*.981);
+  if(film>.001){
     float rut=texture2D(roadNoise,vec2(lane.x*.116,l*(137./5884.08533))).b;
     float depression=baseField.b*.32+rut*.34+stains.b*.24+fines.b*.10+.09*polish+.108*edge-.041*paint;
-    float threshold=.662+.21*(1.-filmWater);
-    pool=smoothstep(threshold-.168,threshold+.081,depression)*smoothstep(.14,.84,filmWater);
-    water=clamp(filmWater*(.61+.78*smoothstep(.26,.69,depression)),0.,1.);
+    float threshold=.662+.21*(1.-film);
+    pool=smoothstep(threshold-.168,threshold+.081,depression)*smoothstep(.14,.84,film);
+    water=clamp(film*(.61+.78*smoothstep(.26,.69,depression)),0.,1.);
     vec2 rainSlope=texture2D(roadNoise,ground*.69+wetClock*vec2(.071,-.093)).rg-.5;
     splatter=(fines.rg-.5)*.79+(stains.rg-.5)*.38+rainSlope*downpour*.33;
     ripple=rainSlope.r;
@@ -170,24 +263,54 @@ const specular = `
  #include <opaque_fragment>
 `
 
-export function roadWater(mat, uniforms) {
-  mat.customProgramCacheKey = () => 'aggregate-v4-' + mat.defines.APEX_TIER
+export function roadWater(mat, uniforms,roofsGL) {
+  mat.customProgramCacheKey = () => 'aggregate-v5-' + mat.defines.APEX_TIER
   mat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
     shader.uniforms.fixedIrradiance={value:lampTexture()}
     shader.vertexShader =
-      'varying vec2 lane; varying vec3 roadWorld;\n' +
+      'varying float streetBand; varying vec2 lane; varying vec3 roadWorld;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\nlane=uv;roadWorld=(modelMatrix*vec4(transformed,1.)).xyz;',
+        '#include <begin_vertex>\nlane=uv;streetBand=0.;if(uv.y>52300.&&uv.y<54500.){streetBand=uv.y<52800.?1.:uv.y<53500.?2.:3.;lane.y-=900.*(streetBand-1.);}roadWorld=(modelMatrix*vec4(transformed,1.)).xyz;',
       )
     shader.fragmentShader =
-      bakePreamble(shader,'aggregate')+decoding+declarations +
+      bakePreamble(shader,'aggregate')+decoding+declarations+roofsGL +
       shader.fragmentShader
-        .replace('#include <map_fragment>', substrate)
+        .replace('#include <map_fragment>', substrate.replace('/*crossingPaint*/',crossingPaint()))
         .replace('#include <roughnessmap_fragment>', shine)
         .replace('#include <normal_fragment_maps>', surfaceNormal)
-        .replace('#include <aomap_fragment>',cavity+roadIllumination)
+        .replace('#include <aomap_fragment>',cavity+roadIllumination+`
+          reflectedLight.indirectDiffuse*=1.-groundLights.r*.79;
+          if(covered>.0){
+            float service=1.-smoothstep(-4.,1.2,canopy.z);
+            float lamp=1.-smoothstep(-6.,1.7,canopy.y);
+            float intensity=lamp*.16+service*(.089+.39*nightPower);
+            reflectedLight.directDiffuse+=intensity*diffuseColor.rgb*vec3(1.2,1.08,.918);
+          }
+          reflectedLight.directDiffuse+=shopLight(groundLights)*diffuseColor.rgb*(1.+water*.52);
+          if(l>56390.&&l<56520.){
+            float s=l-56000.;
+            float dx=max(.0,abs(s-${lookoutCenter})-5.);
+            float dz=x-22.431;
+            float contact=smoothstep(18.,22.73,x);
+            reflectedLight.indirectDiffuse*=1.-.33*contact;
+            if(nightPower>.001){
+              vec2 delta;
+              float spill=2.546/(1.+.138*dx*dx+.157*dz*dz);
+              ${pools}
+              reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.796,.907,.346)*nightPower*spill;
+            }
+          }
+          // The handrail lamps are fitted every twelve metres on A0.
+          // Direct light on aggregate fades in at twilight. Reflected light
+          // remains view-dependent in the separate wet-film calculation.
+          if(l>184.597&&l<649.652&&nightPower>.004){
+            float ds=mod(l-188.597+6.,12.)-6.;
+            float sideLight=1./(1.+.338*ds*ds+1.167*(5.976-x)*(5.976-x));
+            reflectedLight.directDiffuse+=vec3(3.28,1.97,.866)*nightPower*sideLight*diffuseColor.rgb;
+          }
+        `)
         .replace('#include <opaque_fragment>', specular)
     contactMask(shader,'localVisibility*(1.-atBay)')
   }

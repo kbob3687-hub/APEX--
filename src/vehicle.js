@@ -4,16 +4,20 @@ import sidewallPaint from '../assets/cycles/sidewall_base.png'
 import sidewallFields from '../assets/cycles/sidewall_nra.png'
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { Electrics } from './electrics.js'
 import { cabin } from './cabin.js'
 import rotorPaint from '../assets/cycles/rotor_base.png'
 import rotorFields from '../assets/cycles/rotor_nra.png'
 import { bakedSurface,contactMask } from './baked.js'
 import glb from '../assets/vela_ao.glb'
+import tourGLB from '../assets/touring_ao.glb'
+import {drivingShadows} from './casters.js'
+import {cars} from './cars.js'
 import { clamp, mix, angle, sin, cos, abs, smooth } from './route.js'
 export const paints = [0xf85c21, 0x157794, 0xbfc2bf, 0x383942, 0xb21829, 0xe9a82f]
 // Ground occlusion is separate from sun shadows. A low diffuser produces
 // short, broad occlusion, but each contact patch has a much shorter penumbra.
-function shade() {
+export function shade() {
   const w = 256,
     h = 384,
     data = new Uint8Array(w * h * 4)
@@ -205,13 +209,70 @@ function castingUV(o) {
   }
   g.setAttribute('uv',uv)
 }
+// Conform the turn repeaters to the actual curved strips authored in Blender.
+// Surface patches retain the glTF triangles so they also track body pitch.
+function repeaters(body,dedicated=false) {
+  const sides=[[],[]], glass=[0,1].map(()=>new T.MeshBasicMaterial({
+    color:new T.Color(1,.322,.007),toneMapped:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,
+    side:T.DoubleSide
+  }))
+  body.traverse(o=>{
+    if(!o.isMesh||!(dedicated?['Signal']:['Tail','Head','Amber']).includes(o.material.name))return
+    const geo=o.geometry,p=geo.attributes.position,idx=geo.index
+    for(let side=0;side<2;side++){
+      const list=[]
+      for(let i=0;i<(idx?.count??p.count);i+=3) {
+        const a=idx?idx.getX(i):i
+        if(p.getX(a)*(side?1:-1)<(dedicated?.2:o.material.name==='Head'?.728:.621)) continue
+        list.push(a,idx?idx.getX(i+1):i+1,idx?idx.getX(i+2):i+2)
+      }
+      if(!list.length)continue
+      const sub=new T.BufferGeometry()
+      sub.setAttribute('position',p)
+      sub.setIndex(list)
+      const part=new T.Mesh(sub,glass[side])
+      part.visible=false
+      sides[side].push({o,part})
+    }
+  })
+  for(const list of sides)for(const {o,part} of list)o.add(part)
+  return (sys)=>{
+    for(const {part} of sides[0])part.visible=sys.left
+    for(const {part} of sides[1])part.visible=sys.right
+  }
+}
+function plate(o,index) {
+  const canvas=document.createElement('canvas')
+  canvas.width=512
+  canvas.height=160
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='#e9e8df';ctx.fillRect(0,0,512,160)
+  ctx.lineWidth=5;ctx.strokeStyle='#222930';ctx.strokeRect(6,6,500,148)
+  ctx.fillStyle='#223645';ctx.fillRect(7,7,498,31)
+  ctx.font='bold 24px Arial';ctx.fillStyle='#e5e8eb';ctx.textAlign='center'
+  ctx.fillText('A P E X     /     C O A S T',256,31)
+  ctx.fillStyle='#162431';ctx.font='bold 106px Arial'
+  ctx.fillText(['KT-082','AS-491','TX-619'][index],256,132,403)
+  const geo=o.geometry,pos=geo.attributes.position
+  geo.computeBoundingBox()
+  const {min,max}=geo.boundingBox
+  const uv=new T.BufferAttribute(new Float32Array(pos.count*2),2)
+  for(let j=0;j<pos.count;j++)
+    uv.setXY(j,(pos.getX(j)-min.x)/(max.x-min.x),(pos.getY(j)-min.y)/(max.y-min.y))
+  geo.setAttribute('uv',uv)
+  const tex=new T.CanvasTexture(canvas)
+  tex.colorSpace=T.SRGBColorSpace
+  tex.anisotropy=4
+  o.material=new T.MeshStandardMaterial({name:'Plate',map:tex,metalness:.08,roughness:.46,side:T.DoubleSide})
+}
 export async function vehicle(scene, quality) {
-  let asset = await new GLTFLoader().parseAsync(glb.buffer, '')
+  const [asset,tour]=await Promise.all([glb,tourGLB].map(source=>new GLTFLoader().parseAsync(source.buffer,'')))
   const root = new T.Group(),
     body = asset.scene,
     materials = {}
   scene.add(root)
-  root.add(body, shade())
+  const contact=shade()
+  root.add(body, contact)
   body.traverse((o) => {
     if (!o.isMesh) return
     o.receiveShadow = true
@@ -245,10 +306,10 @@ export async function vehicle(scene, quality) {
         new T.MeshPhysicalMaterial({
           name: 'Paint',
           color: paints[0],
-          metalness: 0.49,
-          roughness: 0.31,
+          metalness: 0.572,
+          roughness: 0.287,
           clearcoat: 1,
-          clearcoatRoughness: 0.083,
+          clearcoatRoughness: 0.097,
         })
     if (name === 'Glass') {
       o.material.metalness = 0.12
@@ -313,30 +374,96 @@ export async function vehicle(scene, quality) {
     lean = 0,
     flare = 0
   const cam = new T.PerspectiveCamera(50, 1, 0.11, 6900)
-  const dashboard = await cabin(cam)
-  function update(p, d, tunnel, time, dt, mode, aspect, orbit, lookBack, lights = false) {
+  const dashboard = await cabin(cam,quality)
+  const sys = new Electrics()
+  const shells=[body,...[0,1,2].map(i=>tour.scene.getObjectByName('Car'+i))]
+  for(const shell of shells.slice(1)){
+    root.add(shell)
+    shell.traverse(o=>{
+      if(!o.isMesh)return
+      const name=o.material.name
+      if(!o.geometry.getAttribute('_visibility'))throw Error('Missing body bake for '+o.name)
+      o.castShadow=quality>1||['Paint','Glass','Piano','Shadow'].includes(name)
+      o.receiveShadow=true
+      if(name==='Plate')plate(o,shells.indexOf(shell)-1)
+      else if(['Paint','Glass','Brake','Head','Tail','Carbon','Shadow','Seal','Piano'].includes(name))
+        o.material=materials[name]
+      else if(name==='Signal'){
+        o.material.emissiveIntensity=.038
+        o.material.color.set(0x6e3119)
+      } else if(!o.material.userData.finished){
+        finish(o.material,name)
+        o.material.userData.finished=true
+      }
+    })
+  }
+  const indicators=shells.map((o,i)=>repeaters(o,i>0))
+  // Only the original Vela has fixed rear callipers in its body. Duplicate
+  // the hub-mounted front castings for the new wheelbase positions.
+  const rearCast=brakes.map(o=>o.clone())
+  root.add(...rearCast)
+  const shadowLOD=quality<=1?drivingShadows(root,shells,wheels):null
+  let active=-1,spec,activeBody
+  function use(id) {
+    if(id===active)return
+    spec=cars[id]
+    active=id
+    activeBody=shells[id]
+    for(const shell of shells)shell.visible=shell===activeBody
+    for(let j=0;j<4;j++) {
+      const rear=j>=2
+      const x=spec.track+(rear?(active?.004:.01):0)
+      for(const node of [wheels[j],rear?rearCast[j-2]:brakes[j]]){
+        node.position.set((j&1?1:-1)*x,spec.radius,rear?spec.wheel:-spec.wheel)
+        const r=spec.radius/.358
+        node.scale.set(!active?1:(rear?.87:.98)*(.996+(id===3?.073:0)),r,r)
+      }
+      if(rear)rearCast[j-2].visible=!!active
+    }
+    contact.scale.set(spec.track/.851,1,spec.wheel/1.35)
+    sys.eye=spec.eye
+    yaw=null
+  }
+  use(0)
+  function update(p, d, tunnel, time, dt, mode, aspect, orbit, lookBack, lights = false, walls=null) {
     const interior = mode === 5 && !lookBack
     root.visible = !interior
-    dashboard(d, interior, tunnel)
+    sys.inside=interior
+    sys.lights=lights
+    use(d.model)
+    shadowLOD?.(mode)
+    indicators[active](sys)
     root.position.set(p.x - p.fz * d.x, p.y + p.bank * d.x + 0.002, p.z + p.fx * d.x)
     root.rotation.set(Math.atan(p.grade), -p.heading, Math.atan(p.bank), 'YXZ')
     root.rotateY(-d.yaw)
-    body.rotation.set(d.pitch, 0, d.roll, 'YXZ')
+    activeBody.rotation.set(d.pitch, 0, d.roll, 'YXZ')
     for (let j = 0; j < 4; j++)
       if (wheels[j]) {
-        wheels[j].rotation.set(-d.distance / 0.358, j < 2 ? -d.steer : 0, 0, 'YXZ')
+        wheels[j].rotation.set(-d.distance / spec.radius, j < 2 ? -d.steer : 0, 0, 'YXZ')
         if (brakes[j]) brakes[j].rotation.y = -d.steer
       }
     materials.Tail.emissiveIntensity = d.braking ? 5.3 : lights ? 1.75 : 0.83
     materials.Brake.emissiveIntensity = d.braking ? 22 : 0.08
     materials.Paint.envMapIntensity = 0.82 - tunnel * 0.65
     materials.Glass.envMapIntensity = 0.98 - tunnel * 0.91
-    lamp.position.set(0, 0.93, -1.8).applyQuaternion(root.quaternion).add(root.position)
+    lamp.position.set(0, .93+(spec.eye-1.069)*.57, -spec.length+.48).applyQuaternion(root.quaternion).add(root.position)
     lamp.target.position
-      .set(d.steer * 5, -0.24, -16)
+      .set(d.steer * 5, sys.high ? .42 : -.24, -16)
       .applyQuaternion(root.quaternion)
       .add(root.position)
-    lamp.intensity = lights ? 260 - 60 * tunnel : 0
+    lamp.distance = sys.high ? 126 : 65
+    lamp.angle = sys.high ? .327 : .43
+    lamp.intensity = lights ? (sys.high ? 590 : 260) - 60 * tunnel : 0
+    if(sys.studio){
+      // Reuse the headlamp slot in the workshop, with the key suspended
+      // above the front quarter. The same shader variants remain resident.
+      lamp.position.set(3.4,5.21,-2.31).applyQuaternion(root.quaternion).add(root.position)
+      lamp.target.position.copy(root.position)
+      lamp.angle=1.18
+      lamp.color.set(0xfff2e6)
+      lamp.intensity=18.2
+      lamp.distance=15
+    }else lamp.color.set(0xffe8bd)
     if (materials.Head) materials.Head.emissiveIntensity = lights ? 5.1 : 0.58
     const snap = yaw === null,
       menu = mode === -1,
@@ -355,31 +482,52 @@ export async function vehicle(scene, quality) {
     let wanted = 52 + k * 8 + (d.boosting ? 5 : 0)
     if (menu || photo) {
       let theta = menu ? 0.525 + 0.043 * sin(time * 0.2) : orbit.a
-      let rad = menu ? 7.25 : orbit.r
+      let rad = menu ? 7.25 : orbit.r*(orbit.offset?clamp(1.78/aspect,1,1.32):1)
       pos.copy(local(sin(theta) * rad, menu ? 1.33 + 0.065 * sin(time * 0.31) : orbit.h, cos(theta) * rad))
-      tgt.copy(local(0, menu ? 0.73 : 0.69, 0))
-      wanted = menu ? 36 : orbit.fov
+      tgt.copy(local(0, (menu ? .73 : .69)+(spec.eye-1.069)*.55, 0))
+      // Keep a photo orbit on the visible side of the tunnel lining.
+      // The chord is shortened before the near plane hits a wall.
+      if(photo&&tunnel>.979&&!p.free&&!sys.studio){
+        const outX=d.x+(pos.z-zero.z)*p.fx-(pos.x-zero.x)*p.fz
+        const limit=5.59*Math.sqrt(Math.max(.1,1-Math.max(0,orbit.h-2.87)**2/26.7))
+        if(Math.abs(outX)>limit){
+          const t=clamp((outX-Math.sign(outX)*limit)/(outX-d.x),0,.715)
+          pos.lerp(tgt,t)
+        }
+      }
+      if(photo&&!sys.studio&&tunnel<.02){
+        const shift=(pos.z-zero.z)*p.fx-(pos.x-zero.x)*p.fz
+        if(Math.abs(shift+d.x)>5.98&&Math.abs(d.x)<4.73){
+          const at=(Math.sign(shift)*5.98-d.x)/shift
+          const baseHeight=p.bank*at*shift+p.grade*at*((pos.x-zero.x)*p.fx+(pos.z-zero.z)*p.fz)
+          if(at>.12)pos.y=Math.max(pos.y,tgt.y+(1.39+baseHeight+zero.y-tgt.y)/at)
+        }
+      }
+      wanted = menu ? 36 : orbit.fov+(orbit.offset?1.13*(spec.length-2.22)*4:0)
+      if(photo&&orbit.offset)cam.setViewOffset(aspect*1000,1000,-aspect*1000*orbit.offset,0,aspect*1000,1000)
       if (menu) cam.setViewOffset(aspect * 1000, 1000, -aspect * 1000 * 0.175, 4, aspect * 1000, 1000)
     } else if (lookBack) {
       pos.copy(local(0.02, 1.78, -6.3))
       tgt.copy(local(0, 0.78, 0))
       wanted = 50
     } else if (interior) {
-      pos.copy(local(-0.37, 1.04, 0.12))
-      tgt.copy(local(-0.37, 0.38 + d.pitch * 7, -19))
-      wanted = 63 + 6 * k
+      const eye=spec.eye+sys.seat
+      pos.copy(local(-.37-d.ay*.0011,eye,.135+d.ax*.0015))
+      tgt.copy(local(-.37,eye-.74+d.pitch*9,-19))
+      wanted = 65 + 3.6*k
     } else if (mode === 2 || mode === 3) {
-      pos.copy(mode === 2 ? local(-0.28, 1.06, -0.73) : local(0, 0.47, -2.37))
+      pos.copy(mode === 2 ? local(-.28,spec.eye-.009,-.73) : local(0,.47,-spec.length-.09))
       tgt.copy(local(mode === 2 ? -0.28 : 0, mode === 2 ? 0.39 : 0.16, -16))
       wanted = 66 + k * 9
     } else {
-      let dist = (mode === 0 ? 6.25 : 8.38) + k * 0.61 + (d.boosting ? 0.37 : 0)
-      let rise = (mode === 0 ? 2.18 : 3.59) + k * 0.13
-      pos.copy(zero).addScaledVector(new T.Vector3(-sin(yaw), -p.grade, cos(yaw)), dist)
+      let dist = (mode === 0 ? 6.25 : 8.38)+.9*(spec.eye-1.069) + k * 0.61 + (d.boosting ? 0.37 : 0)
+      let rise = (mode === 0 ? 2.18 : 3.59)+1.1*(spec.eye-1.069) + k * 0.13
+      const camGrade=p.free?p.grade*cos(yaw-p.heading)+p.bank*sin(yaw-p.heading):p.grade
+      pos.copy(zero).addScaledVector(new T.Vector3(-sin(yaw), -camGrade, cos(yaw)), dist)
       pos.y += rise
       let ahead = mode === 0 ? 5.8 : 6.8
-      tgt.copy(zero).addScaledVector(new T.Vector3(sin(yaw), p.grade, -cos(yaw)), ahead)
-      tgt.y += mode === 0 ? 0.24 : 0.06
+      tgt.copy(zero).addScaledVector(new T.Vector3(sin(yaw), camGrade, -cos(yaw)), ahead)
+      tgt.y += (mode === 0 ? .24 : .06)+.46*(spec.eye-1.069)
       lean = mix(lean, clamp(-d.ay * 0.00155, -0.045, 0.045), 1 - Math.exp(-dt * 4))
     }
     fov = snap || mode === 4 ? wanted : mix(fov, wanted, 1 - Math.exp(-dt * 8))
@@ -387,14 +535,26 @@ export async function vehicle(scene, quality) {
     let jiggle = menu || photo ? 0 : d.hit * 0.094 + k * k * 0.015 + (d.boosting ? 0.021 : 0)
     pos.x += jiggle * sin(time * 81)
     pos.y += jiggle * sin(time * 63)
+    if(walls&&!sys.studio&&(photo||lookBack||mode===0||mode===1))
+      cam.fov+=walls.move(pos,tgt,zero,spec.eye,dt,snap,photo)
     cam.lookAt(tgt)
     cam.rotateZ(mode >= 0 && mode <= 1 ? lean - p.bank * 0.24 : 0)
+    if(interior){
+      const ease=snap?1:1-Math.exp(-dt*12)
+      sys.look=mix(sys.look,sys.pan+clamp(d.yawRate*.073,-.061,.061),ease)
+      sys.lean=clamp(d.ay*.0015-d.roll*.39,-.046,.046)
+      cam.rotateZ(-sys.lean)
+      cam.rotateY(-sys.look)
+      cam.rotateX(sys.tilt)
+    } else sys.look=0
+    dashboard.update(d,interior,tunnel,sys,dt,p)
     cam.updateProjectionMatrix()
     return cam
   }
   return {
     root,
-    materials,
+    materials, sys, use, rear:dashboard.rear,
+    get spec(){return spec},
     cam,
     update,
     cut() {

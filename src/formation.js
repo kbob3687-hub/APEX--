@@ -41,7 +41,7 @@ function geometry(bytes) {
   g.setIndex(new T.BufferAttribute(new Uint16Array(bytes.buffer, bytes.byteOffset + 8 + n * 32, k), 1))
   return g
 }
-export function placements(r, fit = slopeFit) {
+export function placements(r, fit = slopeFit, foreshore=[], viaduct=null) {
   const rng = random(7181),
     all = []
   function place(kind, p, x, y, z, angle, tilt = 0, tone = 1, station = null) {
@@ -117,10 +117,40 @@ export function placements(r, fit = slopeFit) {
     const a = 2 + 12 * rng() ** 2
     place(i % 5 ? 1 : 2, p, a, a * (0.24 + 0.27 * rng()), a * 0.57, angle + rng() * 0.62, 0.08, 1.22)
   }
+  // Eroded granite outcrops break up the regular bridge-foot profile.
+  // Keep the upper extent below the deck and behind the shoulder.
+  if(viaduct){
+    const n=viaduct
+    for(const dir of [-1,1]){
+      for(let i=0;i<63;i++){
+        const x=(i%10-5.42)*7.4+2.74*rng()
+        const row=Math.floor(i/10)
+        const z=1.9+row*3.83+2.48*rng()+5*noise(x*.079,dir)
+        const s=dir>0?160+z:n.length-160-z
+        const p=n.flat(s,x)
+        const plane=p.y
+        const w=4.75+3.424*rng()
+        const h=5.4+5.5*rng()
+        p.y-=4.65+row*6.13+.33*Math.abs(x)+3.44*rng()
+        p.y=Math.min(p.y,plane-h*1.37-1.9)
+        place(i%5<3?2:1,p,w,h,w*.78,rng()*6.28,(rng()-.5)*.49,.99)
+      }
+    }
+  }
+  for(const [X,Z] of foreshore){
+    const a=rng()*Math.PI*2
+    const size=3.38+12*rng()**2
+    const n=1+Math.floor(rng()*3)
+    for(let i=0;i<n;i++){
+      const sc=size*(i?.29+.31*rng():1)
+      const p=new T.Vector3(X+i*size*(rng()-.44),-sc*.11,Z+i*size*(rng()-.44))
+      place((i+Math.floor(3*rng()))%3,p,sc,.297*sc+sc*.23*rng(),sc*.74,a+.43*i,-.14+rng()*.47,1.25)
+    }
+  }
   return all
 }
-export function formation(scene, r, q) {
-  const list = placements(r)
+export function formation(scene, r, q, shore,viaduct) {
+  const list = placements(r,slopeFit,shore,viaduct)
   const batches = surfaces.map(([tex, nor, ...arrays], i) => {
     const rock=bakedSurface('stone'+i,tex,nor,{rough:1.,strength:[.64,.75,.79][i],ao:.71,
       baseMean:.083,roughMean:.806,aniso:q>1?8:4})

@@ -1,3 +1,7 @@
+import { streetLightmap, sidewalkLight } from './footprint.js'
+import { cutSurface } from './roadcut.js'
+import { fittings } from './stays.js'
+import { cityOpening,summitOpening } from './streets.js'
 import { barrier } from './galvanized.js'
 import * as T from 'three'
 import { width, taper } from './network.js'
@@ -12,7 +16,7 @@ function lampHaze(scene, net) {
   for (let r of net.roads.slice(1))
     for (let s = 32; s < r.length; s += 32)
       for (let side of [-1, 1]) {
-        if (r.gap(s) < 109 || (!r.urban(s) && !r.bridge(s)) || (side < 0 && r.clearance(s, -6))) continue
+        if (r.gap(s) < 109 || (!r.urban(s) && !r.bridge(s)) || (side < 0 && (cityOpening(r,s)||r.clearance(s, -6)))) continue
         const v = r.flat(s, 4.5 * side, 8.1)
         positions.push(...v.toArray())
       }
@@ -43,7 +47,7 @@ function lampHaze(scene, net) {
 }
 function batches() {
   const out = {}
-  for (const key of ['zinc', 'iron', 'cement', 'fill', 'glow', 'pool', 'rock', 'land', 'road', 'shoulder'])
+  for (const key of ['zinc', 'iron', 'cement', 'walk', 'fill', 'glow', 'pool', 'rock', 'land', 'road', 'shoulder'])
     out[key] = new Parts()
   out.zinc.flatStock=true
   return out
@@ -133,7 +137,41 @@ function turnout(b, e, dir) {
     b.cement.quad(A(x - 0.22, -11), A(x - 0.22, 0), B(z - 0.22, 0), B(z - 0.22, -11), 0xb6b0a7, 2, 3)
   }
 }
-function bridge(b, r) {
+// Lower the exposed cross-sections at each end of C3 into a rocky
+// abutment. The first row uses exactly the deck-approach edge samples.
+function bridgeFoot(b,r,dir){
+  const s=dir>0?160:r.length-160
+  const p=r.sample(s)
+  const rings=[0,.078,.213,.424,.57,.71,.802,.91,1]
+  const north=[6.52,7.8,9,11,15,21,29,41,58]
+  const span=[...north.map(x=>-x).reverse(),-4,-1,2,4,...north.slice(0,7)]
+  const initial=span.map(x=>{
+    const u=Math.min(Math.abs(x),x>0?26:58)
+    const a=r.at(s,Math.sign(x)*u)
+    if(u>=6.52)a.y-=smooth(159,162,r.gap(s))*.99*(u-6)
+    else a.y-=1.483
+    return a
+  })
+  const cols=span.length
+  for(const t of rings){
+    const j=b.rock.p.length/3
+    for(let i=0;i<cols;i++){
+      const x=span[i],v=initial[i].clone()
+      const ravine=noise(v.x*.188+t*2.7,v.z*.144)
+      const run=(16.7+6.1*noise(x*.042,s)+3.1*ravine)*t
+      v.x+=dir*run*p.fx
+      v.z+=dir*run*p.fz
+      v.y=mix(v.y,-8,t)+(3.04*ravine-1.93)*Math.sin(t*Math.PI)
+      if(i===0||i===cols-1)v.y=mix(v.y,-9,smooth(0,.14,t))
+      b.rock.add(v,x/7,v.y/8,0xbbc0b9,.91+ravine*.25)
+    }
+    if(t)b.rock.strip(j-cols,cols,dir<0)
+  }
+}
+function bridge(b, r, scene, m) {
+  const kit=fittings(Parts,scene,r,m,true)
+  bridgeFoot(b,r,1)
+  bridgeFoot(b,r,-1)
   const start = 195,
     end = r.length - 195,
     half = (start + end) / 2
@@ -142,11 +180,11 @@ function bridge(b, r) {
   for (const u of [start, half, end]) {
     for (let side of [-1, 1]) {
       const x = side * 8.9
-      b.iron.bar(r.flat(u, x, -3), r.flat(u, x * 0.81, 38), 1.32, 1.62, paint)
+      kit.tower(r.flat(u,x,-3),r.flat(u,x*.81,38),1.32,1.62)
       b.iron.bar(r.flat(u, x * 0.81, 38), r.flat(u, x * 0.81, 43), 1.28, 1.59, paint)
-      b.glow.bar(r.flat(u, x * 0.81, 43), r.flat(u, x * 0.81, 43.6), 0.59, 0.61, 0xff3121)
+      kit.aircraft(r.flat(u,x*.81,43.17))
     }
-    for (let h of [28, 36]) b.iron.bar(r.flat(u, -7.8, h), r.flat(u, 7.8, h), 1.38, 1.31, paint)
+    for (let h of [28, 36]) kit.crossbar(r.flat(u, -7.8, h), r.flat(u, 7.8, h), 1.38, 1.31, paint)
     b.cement.bar(r.flat(u, -11.2, -2), r.flat(u, 11.2, -2), 4, 2.6, 0xa79d95)
     b.cement.bar(r.flat(u, 0, -66), r.flat(u, 0, -2), 14.5, 4.3, 0x99887e)
   }
@@ -162,14 +200,20 @@ function bridge(b, r) {
       const P = (a, h = mix(ya, yb, a) - (ya && yb ? 125 : 14) * a * (1 - a)) => r.flat(mix(s, t, a), X(a), h)
       for (let i = 0; i < n; i++) {
         let v = i / n
-        b.iron.bar(P(v), P((i + 1) / n), 0.38, 0.38, paint)
-        if (i) b.iron.bar(P(v, 0), P(v), 0.086, 0.086, white)
+        kit.beam(P(v),P((i+1)/n),.38,.38,paint,3)
+        if(i&&i%2===1){
+          const eye=P(v)
+          b.glow.bar(eye,eye.clone().add(new T.Vector3(0,.362,0)),.207,.207,0xffd093)
+          kit.optic(eye.add(new T.Vector3(0,.396,0)),true,1.037)
+        }
+        if(i)kit.beam(P(v,0),P(v),.086,.086,white,2)
       }
     }
   }
+  kit.install()
 }
 
-function chunk(b, r, start, end) {
+function chunk(b, r, start, end, sheet) {
   const S = (t) => mix(start, end, t),
     n = Math.ceil((end - start) / 2)
   ribbon(
@@ -198,9 +242,20 @@ function chunk(b, r, start, end) {
           let s = S(t),
             u = Math.min(x, right ? 26 + 32 * smooth(180, 260, r.gap(s)) : 58),
             v = r.at(s, side * u)
+          // Round the ridge away from the cut. The closure drops to the
+          // seabed only behind the summit, never at the highest sample.
+          if(right&&r.id===2&&x>21){
+            const limit=26+32*smooth(180,260,r.gap(s))
+            const u2=21+(limit-21)*Math.min(1,(x-21)/37)
+            v=r.at(s,u2)
+            const base=r.sample(s).y
+            v.y-=smooth(21,56,x)*Math.max(0,v.y-base+10.68+4.7*noise(v.x*.063,v.z*.041))
+          }
           if (r.type === 'ocean') v.y -= smooth(159, 162, r.gap(s)) * 0.99 * Math.max(0, u - 6)
           if (x > 58) v.y = -9
+          if (!right && (cityOpening(r,s)||summitOpening(r,s))) v.y-=smooth(6.4,7.4,u)*Math.max(4,(u-6)*.6)
           if (r.id === 4 && right) v.y -= Math.max(0, u - 16) * 1.48
+          if(r.id===4&&!right)v.y=Math.min(v.y,r.flat(s,-u).y-.06-Math.max(0,u-6.55)*1.42)
           let k = 0.9 + 0.18 * noise(v.x * 0.11, v.z * 0.11)
           if (r.urban(s)) v.y -= smooth(6, 14, u) * 3
           return [v, s / 11, (u + v.y * 0.49) / 10, right ? 0xc8c1ab : 0xb7b994, k]
@@ -218,10 +273,28 @@ function chunk(b, r, start, end) {
         x = side * 6.18
       let A = (x, h) => r.flat(s, side * x, h),
         B = (x, h) => r.flat(t, side * x, h)
-      if (side < 0 && r.widen(mid) > 0) continue
+      if (side < 0 && (r.widen(mid) > 0 ||cityOpening(r,mid)||summitOpening(r,mid))) continue
       const urban = r.urban(mid) && r.gap(mid) > 103
       if (urban && !(side < 0 && r.clearance(s, -8))) {
-        b.cement.quad(A(5.82, 0.18), B(5.82, 0.18), B(16, 0.18), A(16, 0.18), 0xbfb6aa, 1, 2)
+        const first=b.walk.p.length/3
+        for(const u of [s,t])for(const dx of [5.82,6.16,9,14.5,18.1]){
+          const pos=sheet.local(r,u,side*dx)
+          b.walk.add(r.flat(u,side*dx,.18),pos.x/5,pos.z/6,dx<6?0xd1cbc1:0xb5a899,dx>14?.85:1)
+        }
+        b.walk.strip(first,5,side<0)
+        const lamp=sheet.local(r,s,side*6.23)
+        sheet.ground(lamp,0,.16,.16,.84,.68)
+        sheet.pool(lamp,0,.084,.084,.148,1.94)
+        // The seaward walk stops at the three intersecting avenues. Avoid
+        // advertising a crossing or closing a street with a length of rail.
+        if(side<0&&(r.id===4||r.id===1)&&!(r.id===4&&mid>283&&mid<585)){
+          const dx=12.53
+          b.cement.bar(A(dx,.272),B(dx,.272),.31,.264,0xab9e8e)
+          b.iron.bar(A(dx,.385),A(dx,1.24),.092,.091,0x47535b)
+          b.iron.bar(A(dx,1.22),B(dx,1.22),.112,.08,0x656d69)
+          for(const y of [.667,.915])b.iron.bar(A(dx,y),B(dx,y),.036,.045,0x555e65)
+          sheet.ground(sheet.local(r,mid,-dx),0,t-s,.23,.74,.86)
+        }
         b.cement.quad(A(5.82, -0.05), B(5.82, -0.05), B(5.82, 0.18), A(5.82, 0.18), 0xddd6c7)
         b.iron.bar(A(6.23, 0.16), A(6.23, 0.98), 0.13, 0.13, 0x363d41)
         b.glow.bar(A(6.23, 0.89), A(6.23, 0.96), 0.139, 0.139, 0xffca77)
@@ -233,7 +306,11 @@ function chunk(b, r, start, end) {
       }
     }
     for (let s = Math.ceil(start / 32) * 32; s < end; s += 32) {
-      if (r.gap(s) < 109 || (!r.urban(s) && !r.bridge(s)) || (side < 0 && r.clearance(s, -6))) continue
+      if (r.gap(s) < 109 || (!r.urban(s) && !r.bridge(s)) || (side < 0 && (cityOpening(r,s)||r.clearance(s, -6)))) continue
+      if(r.urban(s)){
+        sheet.pool(sheet.local(r,s,side*5.8),0,.44,.37,.44,10.2)
+        sheet.ground(sheet.local(r,s,side*6.35),0,.24,.28,.8,.96)
+      }
       let v = (x, y) => r.flat(s, x * side, y),
         k = 0x4d5356
       b.iron.bar(v(6.35, 0), v(6.35, 7.87), 0.132, 0.132, k)
@@ -262,6 +339,7 @@ function falloff() {
   return new T.CanvasTexture(c)
 }
 export function districts(scene, net, m, q, far) {
+  const strip=m.esplanade=streetLightmap(q,true)
   const parts = [],
     verges = [],
     city = town(scene, net, m, q),
@@ -274,21 +352,24 @@ export function districts(scene, net, m, q, far) {
     depthWrite: false,
     blending: T.AdditiveBlending,
   })
-  const materials = { ...m, glow, pool }
-  function add(b, c, extent = 120) {
+  const materials = { ...m, glow, pool, walk:sidewalkLight(m.cement,strip) }
+  function add(b, c, extent = 120,hillside=null) {
     const root = new T.Group()
     scene.add(root)
     parts.push({ root, c, extent })
-    for (let k of Object.keys(b))
-      b[k].mesh(
-        root,
-        materials[k],
-        k === 'zinc' || k === 'iron' || k === 'cement',
-        !['pool', 'glow', 'fill'].includes(k),
-      )
+    for(const [key,part] of Object.entries(b)){
+      if(key==='rock'&&hillside){
+        cutSurface(...hillside,part,root,m.bank,q)
+        continue
+      }
+      const item=part.mesh(root,materials[key],['zinc','iron','cement'].includes(key),!['pool','glow','fill'].includes(key))
+      if(item){
+        item.name='Network '+key
+        if(extent<220&&['iron','zinc','fill'].includes(key))item.userData.detailRadius=196
+      }
+    }
   }
   for (let r of net.roads.slice(1)) {
-    if (r.type !== 'downtown') verges.push([r, createVerge(scene, r, q)])
     for (let dir of [-1, 1]) {
       sign(scene, r, dir)
       const b = batches()
@@ -297,7 +378,7 @@ export function districts(scene, net, m, q, far) {
     }
     if (r.type === 'ocean') {
       const b = batches()
-      bridge(b, r)
+      bridge(b,r,scene,m)
       add(b, r.flat(r.length / 2), 470)
     }
     const L = r.length
@@ -310,15 +391,17 @@ export function districts(scene, net, m, q, far) {
         const a = mix(from, to, i / count),
           z = mix(from, to, (i + 1) / count),
           b = batches()
-        chunk(b, r, a, z)
-        add(b, r.flat((a + z) / 2))
+        chunk(b, r, a, z, strip)
+        add(b, r.flat((a + z) / 2),120,r.id===2?[r,a,z]:null)
       }
     }
+    if (r.type !== 'downtown') verges.push([r, createVerge(scene, r, q)])
   }
   return (s, day, cam, pos) => {
     for (let { root, c, extent } of parts)
       root.visible = c.distanceToSquared(pos) < (far * (q < 2 ? 0.61 : 1) + extent) ** 2
-    city(day, pos)
+    strip.lights.value=(1-day)**1.6
+    city(day, pos, cam)
     haze(day)
     glow.color.setScalar(0.87 + 3 * (1 - day))
     pool.visible = day < 0.97

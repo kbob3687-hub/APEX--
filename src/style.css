@@ -422,6 +422,7 @@ input {
   font: italic 900 7rem Arial;
   letter-spacing: -0.035em;
 }
+#status { position:absolute;left:50%;bottom:4.7%;transform:translate(-50%);font-weight:700;letter-spacing:.09em;color:#91ffbb;white-space:pre;text-shadow:0 1px 5px #000,0 0 13px #000 }
 #notice {
   position: absolute;
   left: 50%;
@@ -471,6 +472,9 @@ input {
   cursor: grab;
   pointer-events: auto;
 }
+#photo:has(#phint[hidden]) { box-shadow: none; }
+/* The photo viewport previews the same colour transform as its PNG. */
+.exposing #film, .exposing #vignette, .exposing #sun { display: none; }
 #photo div {
   background: #060c15a3;
   border-radius: 0.3rem;
@@ -514,7 +518,6 @@ input {
   color: var(--gold);
   font: italic 700 1.24rem Arial;
 }
-.atlas,
 .tuning {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -540,58 +543,6 @@ input {
 .tuning h3 {
   font-size: 0.92rem;
   letter-spacing: 0.14em;
-  color: var(--gold);
-}
-.atlas {
-  grid-template-columns: 1fr 0.97fr;
-  gap: 1.8rem;
-  align-items: center;
-}
-.atlas svg {
-  max-height: 52vh;
-  width: 100%;
-  background: #10212b;
-  border: 1px solid #ffffff12;
-  border-radius: 0.2rem;
-}
-.pins {
-  cursor: pointer;
-  fill: #ffc677;
-  font: 700 11px Arial;
-  text-anchor: middle;
-}
-.pins text {
-  fill: #091820;
-}
-.pins circle {
-  stroke: #15242c;
-  stroke-width: 1.5px;
-}
-.pins .focus {
-  fill: #62ffed;
-}
-.jump {
-  display: flex;
-  width: 100%;
-  gap: 1.5rem;
-  text-align: left;
-  align-items: center;
-  font-weight: 650;
-  padding: 1.34vh 1rem;
-  border-bottom: 1px solid #ffffff18;
-  font-size: 1rem;
-}
-.jump small {
-  margin-left: auto;
-  color: #adbfcb;
-  font-size: 0.78rem;
-}
-.jump b {
-  font: italic 800 1.1rem Arial;
-  color: var(--gold);
-}
-.jump.focus {
-  background: #ffffff0f;
   color: var(--gold);
 }
 #mentor {
@@ -633,14 +584,113 @@ input {
   .tuning {
     display: block;
   }
-  .atlas {
-    gap: 0.5rem;
-  }
-  .jump {
-    gap: 0.38rem;
-    padding: 0.5rem;
-  }
-  .jump small {
-    display: none;
-  }
+}
+
+/* World map. The geography stays visible while the destination index scrolls. */
+.explorer {
+  width: min(71rem,96vw);
+  padding: 1.6rem 1.75rem 1.8rem;
+  background: #16212bf7;
+  overflow:hidden;
+  position:relative;
+}
+.explorer h2 { font-size:1.9rem; margin:.17rem 0 1.15rem; line-height:1.25 }
+#mapHead { position:absolute; right:1.65rem; top:2.36rem; display:flex; align-items:center; gap:2rem; font-size:.87rem; color:#b4c7cf }
+#mapHead strong { color:var(--ice);font-size:1.17em }
+#mapHead button { color:#fff }
+#atlas { display:grid; grid-template-columns:minmax(0,1fr) 22.1rem; gap:1.45rem; user-select:none }
+#chart,#atlas aside { height:min(35.5rem,calc(92vh - 8rem)); min-height:0 }
+#chart { position:relative; background:#112c39; overflow:hidden; border:1px solid #adcbd020 }
+#chart canvas { width:100%; height:100%; touch-action:none; display:block; cursor:grab }
+#north,#legend,#zoom { position:absolute; text-shadow:0 1px 4px #0b1922 }
+#zoom { display:flex; top:1rem; left:1rem; gap:1px }
+#zoom button { min-width:2.14rem; padding:0 .75rem; height:2.12rem; color:#efefee; background:#0c1924e0; font-size:.81rem }
+#zoom button:nth-child(-n+2) { font-size:1rem; padding:0 }
+#zoom button:hover { color:var(--gold); background:#101a24 }
+#north { right:1.35rem; top:1.2rem; text-align:center; font:700 .79rem/1.2 Arial; pointer-events:none }
+#legend { right:1.35rem; bottom:1.38rem; font-size:.78rem; color:#cfdfde; pointer-events:none }
+#atlas aside { display:flex; flex-direction:column; gap:.72rem }
+#destList { overflow:auto; flex:1; scrollbar-color:#51616a transparent; scrollbar-width:thin; padding:0 .58rem 0 0 }
+#destList h4 { font-size:.8rem; font-weight:500; letter-spacing:.17em; color:#aabbc4; margin:.22rem 0 .7rem }
+#destList h4:not(:first-child) { margin-top:1.25rem }
+.destination { display:flex; text-align:left; align-items:center; padding:0 .64rem; gap:.9rem; height:2.7rem; width:100%; font-size:.97rem; font-weight:600; border-bottom:1px solid #ffffff11 }
+.destination span { width:1.71rem; text-align:center; font:700 .87rem/1.61rem "Segoe UI", Arial; border:1px solid #c3d2d344; color:#e4f0f2; border-radius:50% }
+.destination.visited span { color:var(--ice); border-color:#72eee786 }
+.destination small { margin-left:auto; color:#a4b4bd; font-weight:400; font-size:.76rem }
+.destination:hover { background:#ffffff0e }
+.destination[aria-pressed=true] { background:#ffffff0e; color:var(--gold) }
+.destination[aria-pressed=true] span { color:#14222b; background:var(--gold); border-color:var(--gold) }
+#destInfo { border-top:1px solid #ffffff45; padding-top:.92rem }
+#dist { float:right; color:var(--gold); font-weight:650; font-size:1.05rem }
+#placeName { font-size:1.27rem }
+#itinerary { font-size:.78rem; color:#b7c9d0; margin:.35rem 0 .86rem; line-height:1.25rem; min-height:1.25rem }
+#navigate { width:100%; padding:.7rem; color:#191d20; background:var(--gold); font-weight:750 }
+#navigate:hover { background:#ffd698 }
+#navigate:disabled { background:#344048; color:#c3d2db; cursor:default }
+#alternatives { display:flex; gap:1.5rem; font-size:.88rem; margin-top:.68rem; align-items:center }
+#alternatives button { padding:0 }
+#cancelRoute { margin-left:auto }
+#discovery { position:absolute; right:3.65%; top:5.1%; padding:.56rem .88rem; background:#10202ad9; border-right:3px solid var(--ice); color:#fff; font-size:.9rem }
+#nav b { display:block; color:var(--gold); font-size:1.09rem; margin-bottom:.27rem; font-family:inherit }
+#nav small { display:block; font-size:.82rem; font-weight:500; color:#dcebea }
+#nav span { color:var(--ice) }
+#status:not(:empty) ~ #hint { display:none }
+@media(max-width:760px) {
+  #atlas { grid-template-columns:minmax(0,1fr) 19rem; gap:1rem }
+  #legend,.destination small { display:none }
+  .explorer { padding:1rem }
+  #mapHead { top:1.8rem }
+}
+@media(max-aspect-ratio:4/5){
+  #atlas { grid-template-columns:1fr }
+  #chart {height:35vh}
+  #atlas aside {height:37vh}
+  #destList {min-height:5rem}
+}
+
+#showroom,#booth {position:absolute; inset:0; pointer-events:auto}
+#showroom { background:linear-gradient(90deg,#081520fc,#091621ed 21%,#091621ce 29%,transparent 43%),linear-gradient(0deg,#090f19d6,transparent 26%,transparent 75%,#06101999) }
+#booth { cursor:grab; touch-action:none }
+#booth:active {cursor:grabbing}
+#pitHead,#fleet {position:absolute;left:5.2%; right:5.2%; display:flex; align-items:center; gap:1rem}
+#pitHead .mark {display:flex;gap:.19rem; transform:skew(-26deg)}
+#pitHead .mark i {display:block}
+#pitHead {top:5.8%; font-size:1.15rem; letter-spacing:.06em}
+#rotateHint {margin-left:auto; opacity:.85; font-size:.84rem}
+#exitGarage {margin-left:1.4rem; font-size:.91rem}
+#sheet {position:absolute; left:5.35%; top:16.2%; width:21.7rem}
+#specName {font:italic 900 3.88rem/.99 'Arial Black',Arial,sans-serif;letter-spacing:-.056em; margin:.45rem 0 .9rem; text-transform:uppercase}
+#specType {font-size:.94rem;letter-spacing:.23em;color:var(--gold);font-weight:650}
+#specs {display:flex; justify-content:space-between; padding:.72rem 0; border-top:1px solid #eaf0f04a; border-bottom:1px solid #eaf0f04a}
+#specs span {font:700 1.24rem 'Segoe UI',Arial; line-height:1.22}
+#specs small {display:block; margin-top:.24rem; font:400 .77rem 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif; color:#c2d1dc}
+#tuningNote,#voyage {font-size:.87rem; line-height:1.75; color:#d2dee5; margin:.8rem 0 0}
+#tuningNote {min-height:3.02rem;max-width:20.5rem}
+#paintRow {display:flex; align-items:center; gap:.65rem; margin:1.39rem 0 1.9rem .21rem}
+#paintRow button {position:relative; width:1.68rem; height:1.68rem; border-radius:50%;
+ background:linear-gradient(166deg,#fff7,transparent 41%,#0004 56%,transparent),var(--paint); border:1px solid #fffa}
+#paintRow button[aria-pressed=true]::after {content:''; position:absolute; inset:-.29rem; border-radius:50%; border:.12rem solid var(--gold)}
+#paintRow button:hover {transform:scale(1.09)}
+#coatName {font-size:.87rem; letter-spacing:.1em; margin-left:.56rem}
+#sheet .entry {width:100%; margin-top:.33rem; padding:.78rem 1.12rem; font-size:1.1rem}
+#localDrive {background:#101b26b8;border-left-color:#fff5}
+#localDrive:hover {background:#26323ed9}
+#voyage {font-size:.78rem; letter-spacing:.01em; color:#cad8dd}
+#fleet {bottom:5.6%;gap:.2rem; justify-content:center}
+.bay {padding:.78rem 1.17rem; text-align:left; flex:1; background:#0d161cc4; border-bottom:.17rem solid transparent}
+.bay span {font:italic 700 1.25rem Arial,sans-serif; text-transform:uppercase; letter-spacing:.025em}
+.bay small {margin-left:1.02rem; opacity:.79; font-size:.79rem}
+.bay[aria-pressed=true] {color:var(--gold); border-color:var(--gold); background:#14222ced}
+.bay:hover {background:#243641d9}
+#prevCar,#nextCar {font:400 2.28rem/.98 Arial; color:white; padding:.05rem 1.01rem .27rem}
+#prevCar:hover,#nextCar:hover {color:var(--gold)}
+@media (max-width:920px) {
+ #sheet {width:20rem}
+ .bay small {display:none}
+}
+@media (max-height:520px) {
+ #voyage,#tuningNote {display:none}
+ #fleet {bottom:3%}
+ #paintRow {margin-block:1.12rem}
+ #specName {font-size:2.91rem}
 }
