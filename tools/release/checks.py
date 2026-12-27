@@ -16,4 +16,22 @@ class Gate(unittest.TestCase):
             d=Path(tmp)
             (d/'manifest.json').write_text('{"tag":"v5.0.1","assets":{}}')
             with self.assertRaises(RuntimeError):verify(d,d)
+    @unittest.skipUnless(shutil.which('curl'),'curl unavailable')
+    def test_range_retry(self):
+        from segments import ranged
+        import collections
+        attempts=collections.Counter()
+        data=b'abcdefghijklmnopq'
+        def mock(cmd,capture_output):
+            start,end=map(int,cmd[-2].split('-'))
+            attempts[start]+=1
+            bad=start==4 and attempts[start]==1
+            return subprocess.CompletedProcess(cmd,0,b'xxxx' if bad else data[start:end+1])
+        with tempfile.TemporaryDirectory() as tmp:
+            src=Path(tmp)/'original'
+            src.write_bytes(data)
+            dest=Path(tmp)/'result'
+            ranged('https://github.com/test',src,dest,sha(src),4,runner=mock)
+            self.assertEqual(dest.read_bytes(),data)
+            self.assertEqual(dict(attempts),{0:1,4:2,8:1,12:1,16:1})
 if __name__=='__main__':unittest.main()

@@ -168,7 +168,13 @@ def download(dest,folder):
         check_name(name)
         target=folder/name
         if not target.exists():
-            github('release','download',tag,'--pattern',name,'--dir',str(folder))
+            original=dest/'assets'/name
+            if name.endswith('.zip') and original.is_file() and shutil.which('curl'):
+                from segments import ranged
+                must(sha(original)==digest,'local ZIP has changed')
+                ranged(URL+'/releases/download/'+tag+'/'+name,original,target,digest)
+            else:
+                github('release','download',tag,'--pattern',name,'--dir',str(folder))
         must(sha(target)==digest,'download hash mismatch '+name)
     verify(dest,folder)
     stem='APEX-'+tag
