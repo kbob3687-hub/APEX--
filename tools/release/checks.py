@@ -34,4 +34,24 @@ class Gate(unittest.TestCase):
             ranged('https://github.com/test',src,dest,sha(src),4,runner=mock)
             self.assertEqual(dest.read_bytes(),data)
             self.assertEqual(dict(attempts),{0:1,4:2,8:1,12:1,16:1})
+    @unittest.skipUnless(shutil.which('curl'),'curl unavailable')
+    def test_partial_range(self):
+        from segments import ranged
+        data=b'012345678'
+        calls=[]
+        def mock(cmd,capture_output):
+            start,end=map(int,cmd[-2].split('-'))
+            calls.append(start)
+            if start==3:return subprocess.CompletedProcess(cmd,28,data[3:5])
+            return subprocess.CompletedProcess(cmd,0,data[start:end+1])
+        with tempfile.TemporaryDirectory() as tmp:
+            src=Path(tmp)/'original'
+            src.write_bytes(data)
+            dest=Path(tmp)/'result'
+            dest.write_bytes(data[:3])
+            ranged('https://github.com/test',src,dest,sha(src),8,runner=mock)
+            self.assertEqual(dest.read_bytes(),data)
+            self.assertEqual(calls,[3,5])
+            dest.write_bytes(b'wrong')
+            with self.assertRaises(ValueError):ranged('https://github.com/test',src,dest,sha(src),8,runner=mock)
 if __name__=='__main__':unittest.main()

@@ -34,4 +34,6 @@ python tools/release/ship.py verify v5.2.0
 
 ## 弱网回验
 
-保留审核通过的 ZIP 且可用 curl 时，工具会从公开直链分段回下载。每段 2 MiB，最多并行四段，失败的分段单独重试，逐段及整包校验后才允许解压。如果本地只剩清单或未安装 curl，使用 GitHub CLI 全量下载。运行 `python tools/release/checks.py` 可执行离线自检。
+保留审核通过的 ZIP 且可用 curl 时，工具会从公开直链分段回下载。每段 2 MiB，最多并行三段，失败的分段单独重试，逐段及整包校验后才允许解压。如果本地只剩清单或未安装 curl，使用 GitHub CLI 全量下载。运行 `python tools/release/checks.py` 可执行离线自检。
+
+网络慢时可在第一次 `publish` 和后续 `verify` 命令上追加 `--keep-check`。该选项保留当前版本的 `recheck` 目录，已有文件必须是同一成品的正确前缀。中断后再次执行带此选项的 `verify` 可以从验证过的前缀继续。已有完整文件将直接复核，若要全新回下载请省略该选项。默认不保留临时目录。

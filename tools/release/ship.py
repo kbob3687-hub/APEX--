@@ -167,13 +167,14 @@ def download(dest,folder):
     for name,digest in m['assets'].items():
         check_name(name)
         target=folder/name
-        if not target.exists():
+        if not target.exists() or sha(target)!=digest:
             original=dest/'assets'/name
-            if name.endswith('.zip') and original.is_file() and shutil.which('curl'):
+            if original.is_file() and shutil.which('curl'):
                 from segments import ranged
-                must(sha(original)==digest,'local ZIP has changed')
+                must(sha(original)==digest,'local artifact has changed')
                 ranged(URL+'/releases/download/'+tag+'/'+name,original,target,digest)
             else:
+                must(not target.exists(),'existing file does not match')
                 github('release','download',tag,'--pattern',name,'--dir',str(folder))
         must(sha(target)==digest,'download hash mismatch '+name)
     verify(dest,folder)
@@ -195,6 +196,7 @@ def main():
     parser.add_argument('command',choices=['prepare','publish','verify'])
     parser.add_argument('tag')
     parser.add_argument('--game',choices=['coast','fuji'],default='coast')
+    parser.add_argument('--keep-check',action='store_true',help='keep a version-specific download directory for resume')
     parser.add_argument('--title')
     parser.add_argument('--description')
     parser.add_argument('--out',type=Path,default=Path('release-out'))
@@ -224,7 +226,9 @@ def main():
     elif args.command=='publish':
         must(json.loads((dest/'manifest.json').read_bytes())['tag']==args.tag,'wrong tag')
         upload(dest)
-        with tempfile.TemporaryDirectory(prefix='apex-check-') as tmp:download(dest,Path(tmp))
-    else:
-        with tempfile.TemporaryDirectory(prefix='apex-check-') as tmp:download(dest,Path(tmp))
+    if args.command!='prepare':
+        must(json.loads((dest/'manifest.json').read_bytes())['tag']==args.tag,'wrong tag')
+        if args.keep_check:download(dest,dest/'recheck')
+        else:
+            with tempfile.TemporaryDirectory(prefix='apex-check-') as tmp:download(dest,Path(tmp))
 if __name__=='__main__':main()
