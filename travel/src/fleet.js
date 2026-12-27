@@ -37,7 +37,7 @@ export function stationary(map){
     const step=Math.max(3,Math.round(n*.495))
     for(let i=-n+1;i<n;i+=step){
       if(Math.abs(i)<3||Math.abs(i*2.65)>span-3.28)continue
-      if(l.id==='deck'&&i>0)continue
+      if(l.id==='deck'&&i<0)continue
       const type=Math.floor(rnd()*5),f=rnd()>.34?1:-1
       const a=point(p,i*2.65,sign*(depth-3.75),.008)
       const heading=p.heading-sign*f*Math.PI*.5

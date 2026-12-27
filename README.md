@@ -4,6 +4,7 @@
 
 |版本|内容|下载|
 |---|---|---|
+|世界旅行 · 富士北麓光影版|保留富士路网，改善车漆反射、路肩草木和山地光照|[v5.1.1](https://github.com/kbob3687-hub/APEX--/releases/tag/v5.1.1)|
 |世界旅行 · 富士北麓|日本左侧通行、导航、景点和相册|[v5.1.0](https://github.com/kbob3687-hub/APEX--/releases/tag/v5.1.0)|
 |APEX V · 城市与海岸|四款车、城市车流、车库和驾驶舱|[coast-v5.0.0](https://github.com/kbob3687-hub/APEX--/releases/tag/coast-v5.0.0)|
 |APEX IV · 暮色海岸|原版海岸、漂移、计时与动态天气|[v4.0.0](https://github.com/kbob3687-hub/APEX--/releases/tag/v4.0.0)|

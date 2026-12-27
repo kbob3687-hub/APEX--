@@ -89,7 +89,7 @@ function lotPaving(road,kerb,l){
     const b=a===1.2?-.15:a===len-5.5?1.2:a===len?len-5.5:len
     for(const pos of [b,a])for(const s of [-side*w,side*w]){
       const q=point(p,s,pos*side,pos<5?-.033:-.007)
-      road.dot(q,s,len-pos,0xffffff,{x:0,y:1,z:0});road.custom.push(80,-2,1,0)
+      road.dot(q,s,len-pos,0xffffff,{x:0,y:1,z:0});road.custom.push(w,-2,(l.id==='deck'||l.id==='oishi')?0:1,0)
     }
     road.id.push(i,i+2,i+1,i+2,i+3,i+1)
   }
@@ -102,17 +102,27 @@ function lotPaving(road,kerb,l){
   const v=point(p,0,side*h,.04)
   kerb.beam(point(p,-w,side*h,.04),point(p,w,side*h,.04),.218,.131,0x9c998f)
 }
-function sidewalks(g,p,a,b,x,y,outer,lift,c){
-  const t=p===1
+// Continuous coordinates across segment boundaries for expansion joints,
+// storm drains and tactile guide blocks. Kind 0 is a gravel shoulder.
+function skirt(soup,a,b,side,x,y,z,w,c,kind=0){
+  const i=soup.dot(point(a,0,x*side,z),a.s,0,c)
+  soup.dot(point(b,0,x*side,z),b.s,0,c)
+  soup.dot(point(b,0,y*side,w),b.s,y-x,c)
+  soup.dot(point(a,0,y*side,w),a.s,y-x,c)
+  for(let v=0;v<4;v++)soup.custom.push(y-x,kind,side,0)
+  soup.tris(i,side>0)
+}
+function sidewalks(g,apron,p,a,b,x,y,outer,lift,c,tactile){
   const q=(a,dx,h)=>point(a,0,dx*p,h)
   const u=q(a,x,-.35),v=q(b,x,-.35),U=q(a,x,lift),V=q(b,x,lift)
-  g.quad(u,v,V,U,0x867f77)
-  g.quad(U,V,q(b,y,lift),q(a,y,lift),0xb6b1a6)
-  g.quad(q(a,y,lift-.016),q(b,y,lift-.016),q(b,outer,lift-.027),q(a,outer,lift-.027),c)
-  g.quad(q(a,outer,lift-.027),q(b,outer,lift-.027),q(b,outer,-.59),q(a,outer,-.59),0x77766e)
+  g.quad(u,v,V,U,0x867f77,1,1,p>0)
+  skirt(apron,a,b,p,x,y,lift,lift,0xb6b1a6,1)
+  g.quad(q(a,y,lift),q(b,y,lift),q(b,y,lift-.016),q(a,y,lift-.016),0x685e50,1,1,p>0)
+  skirt(apron,a,b,p,y,outer,lift-.016,lift-.027,c,tactile?3:2)
+  g.quad(q(a,outer,lift-.027),q(b,outer,lift-.027),q(b,outer,-.59),q(a,outer,-.59),0x77766e,1,1,p>0)
 }
 function infrastructure(set,r,a,b,j,full,city){
-  const {kerb,civil,lamps,steel}=set
+  const {kerb,civil,lamps,steel,apron}=set
   const s=(a.s+b.s)*.5,wide=r.half,gap=Math.min(s-r.startCut,r.length-r.endCut-s)
   const bridge=r.bridge(s),tunnel=r.tunnel(s)>.20
   const ss=b.s-a.s
@@ -149,8 +159,8 @@ function infrastructure(set,r,a,b,j,full,city){
     const d=wide+1.74
     for(const side of [-1,1]){
       const h=d*side
-      kerb.quad(extra(a,h,-1.58),extra(b,h,-1.58),extra(b,h,.074),extra(a,h,.074),0x89847b)
-      kerb.quad(extra(a,wide*side,.01),extra(b,wide*side,.01),extra(b,h,.01),extra(a,h,.01),0xa3a096)
+      kerb.quad(extra(a,h,-1.58),extra(b,h,-1.58),extra(b,h,.074),extra(a,h,.074),0x89847b,1,1,side<0)
+      skirt(apron,a,b,side,wide,d,.01,.01,0xa3a096,2)
       for(let k=0;k<3;k++){
         const y=.36+k*.427
         kerb.beam(extra(a,h,y),extra(b,h,y),.068,.106,0x777e84,false)
@@ -165,19 +175,12 @@ function infrastructure(set,r,a,b,j,full,city){
     if(!bridge&&city){
       const c=(j%5===0?0x9c958b:0x988f86)
       const walk=wide+(r.i===24||r.i===26?1.87:1.46)
-      sidewalks(kerb,side,a,b,wide,wide+.164,walk,.104,c)
-      if(full){
-        kerb.beam(extra(a,side*(wide+.178),.073),extra(b,side*(wide+.178),.073),.036,.033,0x4d4943)
-        if((r.i===24||r.i===26||r.i===28)&&gap>2){
-          const db=wide+1.11
-          kerb.quad(extra(a,side*db,.091),extra(b,side*db,.091),extra(b,side*(db+.219),.091),extra(a,side*(db+.219),.091),0xb7975f)
-        }
-      }
+      sidewalks(kerb,apron,side,a,b,wide,wide+.164,walk,.104,c,(r.i===24||r.i===26||r.i===28)&&gap>2)
       continue
     }
     if(!bridge){
       const shade=j%7===0?0x847963:0x827968
-      kerb.quad(extra(a,wide*side,-.018),extra(b,wide*side,-.018),extra(b,side*(wide+.97),-.066),extra(a,side*(wide+.97),-.066),shade)
+      skirt(apron,a,b,side,wide,wide+1.08,-.009,-.072,shade)
     }
     const bend=Math.abs(a.curve)>.012
     const exposed=r.i===0||r.i===35||r.i===34||r.i===33||r.i===4
@@ -201,7 +204,7 @@ function builder(ctx,tiles,m,group,k,full){
     add:(p,u,v,c)=>post.dot(p,u,v,c),strip:(i,n,rev)=>rev?post.id.push(i,i+2,i+1,i+1,i+2,i+3):post.id.push(i,i+1,i+2,i+2,i+1,i+3)
   }
   lamps.bar=(...a)=>lamps.beam(...a)
-  const set={road,kerb,civil,post,lamps,steel}
+  const apron=new Soup(),set={road,kerb,civil,post,lamps,steel,apron}
   for(const node of bucket.nodes)junction(road,kerb,node)
   for(const lot of bucket.lots)lotPaving(road,kerb,lot)
   for(const {r,s,t,j} of bucket.sections){
@@ -211,6 +214,7 @@ function builder(ctx,tiles,m,group,k,full){
   }
   road.mesh(group,m.road,'国道 • lane',false,true,true)
   kerb.mesh(group,m.kerb,'Road furniture',full,true,true)
+  apron.mesh(group,m.apron,'歩道 • 路肩',false,true,true)
   civil.mesh(group,m.civil,'隧道',true,true,true)
   lamps.mesh(group,m.seam,'Way lights',false,false,false)
   post.mesh(group,m.rail,'亜鉛ガードレール',true,true,false)

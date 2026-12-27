@@ -45,6 +45,7 @@ export function lakes(ctx) {
       float f=.026+.84*pow(1.-clamp(dot(n,dir),.0,1.),4.5);
       vec3 calm=mix(vec3(.006,.038,.071),vec3(.028,.117,.137),a.g);
       calm*=.19+.82*day;
+      float ruffles=texture2D(wave,p*vec2(.00046,.00132)+vec2(time*.000135,0.)).b;
       float sparkle=pow(max(0.,dot(sky,sunXYZ)),630.);
       vec3 glaze=lightTint*irradiance*2.4*sparkle;
       float valid=1.-step(1.,abs(w.y-heightHere));
@@ -54,8 +55,9 @@ export function lakes(ctx) {
       float mask=valid*step(.0,screen.w)*smoothstep(-.02,.02,min(min(sampleUV.x,sampleUV.y),min(1.-sampleUV.x,1.-sampleUV.y)));
       vec3 skyTint=air*vec3(.42,.595,.63)*mix(.55,.91,c.g);
       vec3 reflection=mix(skyTint,bounced,mask);
-      vec3 rgb=mix(calm,reflection*vec3(.727,.878,.915),f*(.546+.247*fade+.072*c.g))+glaze;
-      rgb=mix(rgb,air*.68,1.-exp(-d*(.000052+.00022*cloud)));
+      vec3 rgb=mix(calm*(.722+ruffles*.58),reflection*vec3(.633,.771,.835),f*(.422+.335*fade+.093*c.g))+glaze;
+      rgb*=.811+.286*ruffles+.198*(c.r-.50);
+      rgb=mix(rgb,air*.43,1.-exp(-d*(.000052+.00022*cloud)));
       gl_FragColor=vec4(rgb,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

@@ -72,9 +72,9 @@ export function parcels(ctx,add){
       }
     }
     if(l.id==='deck'){
-      const a=point(p,-sign*18.32,sign*15,-.12)
+      const a=point(p,sign*19.27,sign*19.35,-.427)
       add('shelter',a,267*rad,[1,1,1],0xffffff,{limit:2})
-      reserve({...bearing(a,267*rad),d:2.6,w:5.4})
+      reserve({...bearing(a,267*rad),d:2.63,w:5.52})
     }
     if(['oishi','lake','pass','deck','quay','oike','birch','village'].includes(l.id)){
       for(let k=-1;k<=1;k+=2){

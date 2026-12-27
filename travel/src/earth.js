@@ -159,7 +159,13 @@ void main(){
   vec3 greenwood=vec3(.021,.035,.023);
   // Trees on distant mountain faces have many self-shadowed gaps. A bark
   // brown understorey is blended with the foliage, including the tree line.
-  base=mix(base,mix(greenwood,base,.442),trees*.966);
+  base=mix(base,mix(greenwood,base,.364),trees*.975);
+  vec2 crags=(w.xz+vec2(.55,.87)*w.y)*.0051;
+  vec3 contrast=texture2D(scatter,crags,-1.48).rgb-.5;
+  float canopy=clamp(trees*1.19,0.,1.);
+  base*=mix(vec3(.63,.67,.712),vec3(1.),smoothstep(1570.,2640.,w.y));
+  base*=max(.326,1.+canopy*(.91*contrast.b+.73*grain.x-.17));
+  n=normalize(n+vec3(contrast.r,0.,contrast.g)*canopy*.47);
   base*=mix(vec3(.50,.535,.592),vec3(.77,.80,.84),smoothstep(1480.,2650.,w.y));
   base*=clamp(.529+data.b*.68+varied*(.52+.44*trees),.27,1.37);
   n=normalize(n+vec3(grain.x,0.,grain.y)*(.061+.28*trees));
@@ -168,8 +174,8 @@ void main(){
   float roofTone=fract(193.19*fract(dot(fract(block.xyx*.1031),fract(block.yxy*.1331))));
   vec2 a=abs(fract(ridgeBlock)-.5);
   float house=(1.-smoothstep(.13,.30,max(a.x,a.y)))*smoothstep(.125,.87,roofTone);
-  float street=roofs*(1.-smoothstep(5200.,13200.,d));
-  base=mix(base,vec3(.10,.099,.103)*(.6+roofTone*3.),street*house*.93);
+  float street=roofs*(1.-smoothstep(4700.,12000.,d));
+  base=mix(base,vec3(.081,.078,.08)*(.49+roofTone*1.68),street*house*.49);
   base=mix(base,vec3(.024,.046,.040),roofs*(1.-house)*.738);
   vec2 uv=(w.xz-vec2(-6400.,9600.))/10240.+.5;
   float m=max(abs(uv.x-.5),abs(uv.y-.5));
@@ -195,8 +201,8 @@ void main(){
   roll=mix(roll,ice,snow);
   float bright=pow(max(0.,dot(dir/d,sunXYZ)),6.);
   float high=smoothstep(1090.,3600.,w.y);
-  float haze=1.-exp(-d*(.000034+.000115*cloud)*mix(1.31,.49,high));
-  vec3 lightAir=mix(air*mix(.52,.88,cloud),vec3(.184,.32,.592)*(.08+.88*day),high*.69);
+  float haze=1.-exp(-d*(.000033+.000127*cloud)*mix(1.26,.61,high));
+  vec3 lightAir=mix(air*mix(.412,.78,cloud),vec3(.163,.292,.559)*(.08+.88*day),high*.69);
   roll+=vec3(1.,.56,.245)*street*house*(.28+2.24*smoothstep(.81,.92,roofTone))*night;
   lightAir+=bright*lightTint*(.12+.14*dusk)*day;
   vec3 col=mix(roll,lightAir,haze);
@@ -207,7 +213,7 @@ void main(){
 const layout=new Map()
 function lattice(n){
   if(layout.has(n))return layout.get(n)
-  const i=new Uint16Array(n*n*6)
+  const i=(n>254?new Uint32Array(n*n*6):new Uint16Array(n*n*6))
   for(let row=0,k=0;row<n;row++)for(let col=0;col<n;col++){
     const u=row*(n+1)+col,v=u+1,w=u+n+1,y=w+1
     i[k++]=u;i[k++]=w;i[k++]=v;i[k++]=v;i[k++]=w;i[k++]=y
@@ -268,6 +274,8 @@ export function landscape(ctx){
     const x=(i+.5)*size,z=(j+.5)*size
     const crest=Math.max(Math.abs(x+6400),Math.abs(z-9600))
     const onLake=(Math.abs(x+4260)<5450&&Math.abs(z+6920)<2820)||(Math.abs(x-6790)<5100&&Math.abs(z-3340)<3230)
+    if(i===-2&&j===-3)return [96,128,192,256][q]
+    if(i===2&&j===1)return [48,64,96,128][q]
     return crest<3700?[48,64,96,128][q]:crest<6200||onLake?[24,32,48,64][q]:steps[q]
   }
   for(let j=-8;j<8;j++)for(let i=-8;i<8;i++){

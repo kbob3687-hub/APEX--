@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {width,cell} from './civil.js'
 import {disposeTree,fixed,visits} from './graphics.js'
+import {midland} from './midland.js'
 import {clamp} from './region.js'
 
 // A separate lifetime for the earth, roads, houses and plants. All positions
@@ -10,8 +11,8 @@ import {clamp} from './region.js'
 export function streaming(ctx){
   const {scene,config,earth,road,town,forest,q}=ctx
   const layers=[]
-  function add(name,levels,create,present=()=>true,priority=0){
-    layers.push({name,levels,create,present,priority,active:new Map})
+  function add(name,levels,create,present=()=>true,priority=0,pitch=width){
+    layers.push({name,levels,create,present,priority,pitch,active:new Map})
   }
   add('terrain',[config.distance+45],(g,i,j)=>{
     const data=earth.tile(i*width,j*width,width/config.ground)
@@ -25,6 +26,8 @@ export function streaming(ctx){
     (g,i,j,k,lod)=>town.build(g,k,lod),k=>town.tiles.has(k),10)
   if(forest)add('forest',[config.detail,config.veg,config.distance*.91],
     (g,i,j,k,lod)=>forest.build(g,i,j,k,lod),k=>true,33)
+  const distant=midland(ctx)
+  add('midland',[distant.distance],distant.build,()=>true,85,distant.step)
   const todo=[]
   const last=new T.Vector2(-1e6,-1e6),pos=new T.Vector2()
   let created=0,largest=0,worst=0,ms=0
@@ -33,7 +36,7 @@ export function streaming(ctx){
     if(!initial&&pos.distanceToSquared(last)<14*14)return
     last.copy(pos);todo.length=0
     for(const layer of layers){
-      const {levels,active}=layer
+      const {levels,active,pitch:width}=layer
       const needed=new Set(),span=levels.at(-1)+27
       for(let i=Math.floor((x-span)/width);i<=Math.floor((x+span)/width);i++)
        for(let j=Math.floor((z-span)/width);j<=Math.floor((z+span)/width);j++){

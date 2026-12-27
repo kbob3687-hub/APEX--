@@ -182,5 +182,5 @@ export function botany(ctx){
       fade.needsUpdate=true
     }
   }
-  return {batch,tiles,update,get count(){return active.length}}
+  return {atlas,batch,tiles,update,get count(){return active.length}}
 }

@@ -22,12 +22,13 @@ bench=r"""async ([opts,n,duration,omit])=>{
     if(omit==='car'&&o===car.root)skip(o.layers,'mask',0)
     if((omit==='car'&&o.isMesh&&car.root.getObjectById(o.id))||
        (omit==='land'&&/Fuji|近地形/.test(o.name))||
-       (omit==='plants'&&/里山|近景|下草|花|芒/.test(o.name))||
+       (omit==='plants'&&/里山|近景|下草|花|芒|薄と/.test(o.name))||
        (omit==='town'&&/街並み|街角|配電線/.test(o.name))){
       skip(o.layers,'mask',0);skip(o,'castShadow',false)
     }
   })
   if(omit==='reflections')skip(w.water,'draw',()=>false)
+  if(omit==='probe')skip(w.coach,'draw',()=>0)
   if(omit==='shadow')skip(renderer.shadowMap,'enabled',false)
   if(omit==='pixels'){w.resize(innerWidth,innerHeight,.6);restore.push(()=>w.resize(innerWidth,innerHeight,1))}
   const raf=()=>new Promise(r=>requestAnimationFrame(()=>r(performance.now())))

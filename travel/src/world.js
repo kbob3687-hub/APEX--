@@ -12,6 +12,7 @@ import {lakes} from './lake.js'
 import {roads} from './civil.js'
 import {models} from './models.js'
 import {fleet} from './fleet.js'
+import {bodywork} from './coachwork.js'
 import {town} from './town.js'
 import {vegetation} from './vegetation.js'
 import {streaming} from './stream.js'
@@ -97,6 +98,7 @@ export async function world(canvas,options={},stage=()=>{}){
   trav.place(place,options.dir||place.dir)
   trav.seconds=options.time??4.95
   ctx.traffic=await fleet(ctx,options.traffic??2)
+  ctx.coach=bodywork(ctx)
   ctx.resize=(w,h,scale=settings.scale,unlimited=false)=>{
     aspect=w/h
     const r=unlimited?1:Math.min(devicePixelRatio,config.pixel,config.width/w,config.width*.76/h)*scale
@@ -158,6 +160,8 @@ export async function world(canvas,options={},stage=()=>{}){
     pos.copy(car.root.position)
     const lake=ctx.water.draw(cam,dt,change)
     if(s.mirror)rear.draw(dt,lake,change)
+    ctx.coach.draw(dt,change,lake||cast&&q===1)
+    stats.probe=ctx.coach.faces
     renderer.render(scene,cam)
     const info=renderer.info
     stats.frame++;stats.calls=info.render.calls;stats.tris=info.render.triangles

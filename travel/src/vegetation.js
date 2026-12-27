@@ -3,6 +3,7 @@ import {seed,clamp,point,turn,rad,sq,smooth,mix} from './region.js'
 import {key,cell,width,urban} from './civil.js'
 import {colour} from './graphics.js'
 import {botany} from './botany.js'
+import {field} from './field.js'
 
 // Fit a plant to the actual TWO triangles emitted by the streamed ground
 // sector. A height look-up on the original DEM can be metres too high where
@@ -20,7 +21,7 @@ export function plantBase(ctx,x,z){
 }
 const pine='scots-pine',fir='norway-spruce',cedar='italian-cypress-mature',birch='silver-birch',maple='plane-tree'
 const young='young-spruce',hazel='hazel-shrub',ground='meadow-grass-patch',juniper='juniper-shrub'
-const reed='red-oat-grass-clump',flowers='wildflower-patch',herb='lavender-clump'
+const reed='miscanthus',flowers='wildflower-patch'
 const sides=['oishi','quay','lake','deck','birch','pass']
 const deciduous=[0xb4a769,0xcf965a,0xd0bf84,0xb69561,0xf3a15c,0xbdbf78,0xa38254]
 function autumn(r){
@@ -59,12 +60,12 @@ function excluded(ctx,x,z,margin,habitat){
 }
 export function vegetation(ctx){
   const {q,terrain,map,relief,config}=ctx
-  const bot=botany(ctx)
+  const bot=botany(ctx),fieldSet=field(ctx)
   const tileKinds=bot.tiles
   const debug={trees:0,low:0}
   function build(group,i,j,k,lod){
     const x0=i*width,z0=j*width
-    const trees=[],shrubs=[]
+    const trees=[],shrubs=[],tufts=[]
     const rnd=seed(0x36c2d8^Math.imul(i,0xdf1727)^Math.imul(j,0xa41c1f1))
     function grow(list,name,p,height,root,width=1,tint,random=rnd){
       const data=tileKinds[name]
@@ -132,7 +133,12 @@ export function vegetation(ctx){
             const v=shrubby?.78+local()*2.11:meadow?.8+local()*.73:.285+local()*.596
             const tint=shrubby&&local()<.69?forestColour(local,k):autumnGrass?
               new T.Color(1.17,.826,.508).multiplyScalar(.724+local()*.548):new T.Color(.721,.739,.49).multiplyScalar(.67+local()*.55)
-            grow(shrubs,k,p,v,.04,1+local()*.5,tint,local)
+            const span=1+local()*.5
+            if(k===reed){
+              const yaw=local()*6.283
+              const index=Math.floor(t0*91)%4
+              tufts.push({p,index,h:v,w:v*span,yaw,tint:tint.lerp(new T.Color(.795,.82,.746),.58)})
+            }else grow(shrubs,k,p,v,.04,span,tint,local)
           }
         }
       }
@@ -143,28 +149,39 @@ export function vegetation(ctx){
         if(!sides.includes(l.id)||Math.abs(l.p.x-x0-96)>209||Math.abs(l.p.z-z0-96)>209)continue
         const isPark=l.id==='oishi',isLookout=l.id==='deck'
         const r=seed(197477*(l.edge+1)+l.s)
-        const n=isLookout?1441:isPark?1757:381
+        const n=isLookout?1130:isPark?1810:334
         for(let h=0;h<n;h++){
-          const a=isLookout?l.span+1.2+r()**1.85*38:(r()-.5)*(l.span*2+27)
-          const b=isLookout?5+r()*47:l.depth+1.48+r()*(isPark?37:16)
+          const a=isLookout?-l.span-.37-r()**1.521*53.52:(r()-.5)*(l.span*2+27)
+          const b=isLookout?-18+r()*67:l.depth+1.04+r()**1.39*(isPark?35:16)
           const g=point(l.p,a,b*l.sign)
           const x=g.x,z=g.z
           if(key(x,z)!==k||!terrain.free(x,z,1)||!ctx.town.estate.free(x,z,.63))continue
           const p=plantBase(ctx,x,z)
           const spr=seed(13391*h+48177)
-          const patch=isPark&&b<l.depth+9.3
-          if(patch&&Math.abs(a)<2.86)continue
-          const size=patch?.485+spr()*.21:.539+spr()*(isLookout?1.056:.631)
-          const red=patch&&Math.abs(a)<31&&b>l.depth+5
-          const col=red?new T.Color(2.413,.251,.19):patch?new T.Color(1.13,.926,.647):new T.Color(1.206,.885,.572)
-          col.multiplyScalar(.812+spr()*.52)
-          grow(shrubs,red?hazel:patch?herb:reed,p,size,.029,.95+spr()*.441,col,spr)
+          const wave=.44*Math.sin(.461*x-.163*z)+.376*Math.sin(.551*z+.156*x)+.237*Math.sin(.924*x+.371*z)
+          const d=b-l.depth-.86*Math.sin(a*.297)
+          const yaw=spr()*6.283
+          if(isPark&&d<16.31){
+            if(Math.abs(a-.387*Math.sin(d*.769))<1.87)continue
+            const front=d<5.72,back=d>11.51
+            const index=front?8:back?7:spr()<.124?6:4+Number(wave+spr()*.537>.27)
+            const size=(front?.45:back?.69:.866)+spr()*.177+wave*.112
+            const tint=new T.Color(.966,.941,.948).multiplyScalar(.703+spr()*.322)
+            tufts.push({p,index,h:size*(front?1.385:1),w:size*(front?1.74:1.309),tint,yaw})
+          }else{
+            if(wave<-.19&&spr()>.396||isPark&&spr()>.52)continue
+            const index=Math.floor(spr()*4)
+            const size=(isLookout?.86:isPark?.44:.61)+spr()*(isLookout?.74:.485)+wave*.332
+            const tint=new T.Color(1.082,1.014,.919).multiplyScalar(.714+spr()*.476)
+            tufts.push({p,index,h:size,w:size*(1.04+spr()*.55),tint,yaw})
+          }
         }
       }
     }
     bot.batch(group,trees,lod)
     bot.batch(group,shrubs,lod,true)
-    debug.trees+=trees.length;debug.low+=shrubs.length
+    fieldSet.batch(group,tufts,lod)
+    debug.trees+=trees.length;debug.low+=shrubs.length+tufts.length
   }
   return {build,update:bot.update,bot,debug}
 }

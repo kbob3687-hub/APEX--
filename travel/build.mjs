@@ -16,6 +16,7 @@ const result=await esbuild.build({
   plugins:[{name:'fuji-assets',setup(b){
     if(draft)b.onResolve({filter:/\/japan\.gz$/},()=>({path:path.resolve('travel/assets/japan-draft.gz')}))
     if(hd){
+      b.onResolve({filter:/\/miscanthus\.webp$/},()=>({path:path.resolve('travel/art/miscanthus.webp')}))
       b.onResolve({filter:/\/terrain\/ground\.gz$/},()=>({path:path.resolve('travel/assets/terrain/height.gz')}))
       b.onResolve({filter:/\/(grove|cycles)\/[^/]+\.(webp|png|bin)$/},a=>{
         const p=path.resolve(a.path.includes('/grove/')?'source/hd':'source/cycles/master',path.basename(a.path))
